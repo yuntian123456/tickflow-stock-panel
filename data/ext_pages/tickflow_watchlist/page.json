@@ -1,0 +1,10 @@
+{
+  "id": "tickflow_watchlist",
+  "enabled": true,
+  "label": "自选股行情",
+  "path": "/watchlist-quotes",
+  "size": 170892,
+  "sha256": "5260195fcd187a77d36c6870f8de2ffab06be14225e489425c33723bf6490c21",
+  "uploaded_at": 1793983388.1276693,
+  "error": ""
+}

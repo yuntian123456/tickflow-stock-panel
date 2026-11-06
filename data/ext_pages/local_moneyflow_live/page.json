@@ -1,0 +1,10 @@
+{
+  "id": "local_moneyflow_live",
+  "enabled": true,
+  "label": "实时资金流",
+  "path": "/moneyflow",
+  "size": 254777,
+  "sha256": "ca432e8e0971cc4a067ff4d6f94c060a491634b474027e3c61c9bc86277445b8",
+  "uploaded_at": 1793983388.1342068,
+  "error": ""
+}
