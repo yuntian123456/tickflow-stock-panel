@@ -3,8 +3,8 @@
   "enabled": true,
   "label": "外盘行情",
   "path": "/intl-quotes",
-  "size": 80340,
-  "sha256": "a3fe2f66dee63e563d17c55df472c538c3e15f9df07c7738b35238418db0a1d8",
-  "uploaded_at": 1794067910.935532,
+  "size": 83894,
+  "sha256": "6e6c34eaf1dad9796e8730777a5c6f73531efd0182d603ed01a1b6000186f83f",
+  "uploaded_at": 1794069864.9340951,
   "error": ""
 }
