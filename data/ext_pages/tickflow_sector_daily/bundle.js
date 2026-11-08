@@ -6002,7 +6002,7 @@ function Eh(e) {
     }
     h = `${Math.round(g.left)},${Math.round(g.top)},${Math.round(g.width)},${Math.round(g.height)}`;
   }, m = () => {
-    if (t || i) return;
+    if (t || i || e.offsetWidth === 0 || e.offsetHeight === 0) return;
     const g = s(), j = e.getBoundingClientRect();
     Math.abs(j.left - g.left) + Math.abs(j.top - g.top) + Math.abs(j.width - g.width) + Math.abs(j.height - g.height) > 6 && (i = !0, S(), e.style.position = "relative", e.style.left = "", e.style.top = "", e.style.width = "", e.style.height = "", e.style.maxHeight = "", n = xh(e));
   };
