@@ -951,7 +951,7 @@ function mn(e, t) {
     });
   }
   function s() {
-    var p = e === "N225" || e === "KS11", f = p ? "100." + e : isHkC ? "116." + e.split(".")[0] : (e.indexOf(".SH") > 0 ? "1." : "0.") + e.split(".")[0], g = i ? Jr(f, "101").then(function(h) {
+    var p = e === "N225" || e === "KS11", f = p ? "100." + e : n ? "116." + e.split(".")[0] : (e.indexOf(".SH") > 0 ? "1." : "0.") + e.split(".")[0], g = i ? Jr(f, "101").then(function(h) {
       return h && h.length ? h : Zr(f);
     }) : ur(f, "101", "1");
     return p ? g.then(function(h) {
