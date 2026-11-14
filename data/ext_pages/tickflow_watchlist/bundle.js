@@ -1091,7 +1091,8 @@ function kn(e, t) {
   }
   var s = n ? ["https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/hkfqkline/get?param="] : ["https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=", "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param="], u = 0;
   function c() {
-    if (u >= s.length) return l();
+    if (u >= s.length)
+      return klinePathFail.tx = Date.now() + 18e4, l();
     var p = s[u++] + a + "," + t + ",,,500,qfq&_=" + Date.now(), f = typeof AbortController < "u" ? new AbortController() : null, g = f ? setTimeout(function() {
       try {
         f.abort();
