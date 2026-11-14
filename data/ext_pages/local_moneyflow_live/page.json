@@ -3,8 +3,8 @@
   "enabled": true,
   "label": "实时资金流",
   "path": "/moneyflow",
-  "size": 410336,
-  "sha256": "fb3ec6a4c3d3ec2bc02ca0c32cfbbb8eee006b14efdfc2f993cb5ba9dcc141ea",
-  "uploaded_at": 1794191317.0367467,
+  "size": 412261,
+  "sha256": "d7d449d53572c84135854d2e496d3482212ea200de5b531961b2897341f42369",
+  "uploaded_at": 1794639189.2381492,
   "error": ""
 }

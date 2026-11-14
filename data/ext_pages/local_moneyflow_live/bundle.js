@@ -8,8 +8,8 @@ var cd = { exports: {} }, sa = {}, fd = { exports: {} }, ce = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var Do = Symbol.for("react.element"), v0 = Symbol.for("react.portal"), g0 = Symbol.for("react.fragment"), y0 = Symbol.for("react.strict_mode"), x0 = Symbol.for("react.profiler"), w0 = Symbol.for("react.provider"), k0 = Symbol.for("react.context"), S0 = Symbol.for("react.forward_ref"), E0 = Symbol.for("react.suspense"), T0 = Symbol.for("react.memo"), C0 = Symbol.for("react.lazy"), Bc = Symbol.iterator;
-function _0(e) {
+var Bo = Symbol.for("react.element"), g0 = Symbol.for("react.portal"), y0 = Symbol.for("react.fragment"), x0 = Symbol.for("react.strict_mode"), w0 = Symbol.for("react.profiler"), k0 = Symbol.for("react.provider"), S0 = Symbol.for("react.context"), E0 = Symbol.for("react.forward_ref"), T0 = Symbol.for("react.suspense"), C0 = Symbol.for("react.memo"), _0 = Symbol.for("react.lazy"), Bc = Symbol.iterator;
+function M0(e) {
   return e === null || typeof e != "object" ? null : (e = Bc && e[Bc] || e["@@iterator"], typeof e == "function" ? e : null);
 }
 var dd = { isMounted: function() {
@@ -18,26 +18,26 @@ var dd = { isMounted: function() {
 }, enqueueReplaceState: function() {
 }, enqueueSetState: function() {
 } }, pd = Object.assign, hd = {};
-function bl(e, t, n) {
+function Fl(e, t, n) {
   this.props = e, this.context = t, this.refs = hd, this.updater = n || dd;
 }
-bl.prototype.isReactComponent = {};
-bl.prototype.setState = function(e, t) {
+Fl.prototype.isReactComponent = {};
+Fl.prototype.setState = function(e, t) {
   if (typeof e != "object" && typeof e != "function" && e != null) throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");
   this.updater.enqueueSetState(this, e, t, "setState");
 };
-bl.prototype.forceUpdate = function(e) {
+Fl.prototype.forceUpdate = function(e) {
   this.updater.enqueueForceUpdate(this, e, "forceUpdate");
 };
 function md() {
 }
-md.prototype = bl.prototype;
+md.prototype = Fl.prototype;
 function mu(e, t, n) {
   this.props = e, this.context = t, this.refs = hd, this.updater = n || dd;
 }
 var vu = mu.prototype = new md();
 vu.constructor = mu;
-pd(vu, bl.prototype);
+pd(vu, Fl.prototype);
 vu.isPureReactComponent = !0;
 var Rc = Array.isArray, vd = Object.prototype.hasOwnProperty, gu = { current: null }, gd = { key: !0, ref: !0, __self: !0, __source: !0 };
 function yd(e, t, n) {
@@ -50,15 +50,15 @@ function yd(e, t, n) {
     l.children = s;
   }
   if (e && e.defaultProps) for (r in a = e.defaultProps, a) l[r] === void 0 && (l[r] = a[r]);
-  return { $$typeof: Do, type: e, key: o, ref: i, props: l, _owner: gu.current };
+  return { $$typeof: Bo, type: e, key: o, ref: i, props: l, _owner: gu.current };
 }
-function M0(e, t) {
-  return { $$typeof: Do, type: e.type, key: t, ref: e.ref, props: e.props, _owner: e._owner };
+function I0(e, t) {
+  return { $$typeof: Bo, type: e.type, key: t, ref: e.ref, props: e.props, _owner: e._owner };
 }
 function yu(e) {
-  return typeof e == "object" && e !== null && e.$$typeof === Do;
+  return typeof e == "object" && e !== null && e.$$typeof === Bo;
 }
-function I0(e) {
+function P0(e) {
   var t = { "=": "=0", ":": "=2" };
   return "$" + e.replace(/[=:]/g, function(n) {
     return t[n];
@@ -66,9 +66,9 @@ function I0(e) {
 }
 var Ac = /\/+/g;
 function Na(e, t) {
-  return typeof e == "object" && e !== null && e.key != null ? I0("" + e.key) : t.toString(36);
+  return typeof e == "object" && e !== null && e.key != null ? P0("" + e.key) : t.toString(36);
 }
-function mi(e, t, n, r, l) {
+function vi(e, t, n, r, l) {
   var o = typeof e;
   (o === "undefined" || o === "boolean") && (e = null);
   var i = !1;
@@ -80,31 +80,31 @@ function mi(e, t, n, r, l) {
       break;
     case "object":
       switch (e.$$typeof) {
-        case Do:
-        case v0:
+        case Bo:
+        case g0:
           i = !0;
       }
   }
-  if (i) return i = e, l = l(i), e = r === "" ? "." + Na(i, 0) : r, Rc(l) ? (n = "", e != null && (n = e.replace(Ac, "$&/") + "/"), mi(l, t, n, "", function(u) {
+  if (i) return i = e, l = l(i), e = r === "" ? "." + Na(i, 0) : r, Rc(l) ? (n = "", e != null && (n = e.replace(Ac, "$&/") + "/"), vi(l, t, n, "", function(u) {
     return u;
-  })) : l != null && (yu(l) && (l = M0(l, n + (!l.key || i && i.key === l.key ? "" : ("" + l.key).replace(Ac, "$&/") + "/") + e)), t.push(l)), 1;
+  })) : l != null && (yu(l) && (l = I0(l, n + (!l.key || i && i.key === l.key ? "" : ("" + l.key).replace(Ac, "$&/") + "/") + e)), t.push(l)), 1;
   if (i = 0, r = r === "" ? "." : r + ":", Rc(e)) for (var a = 0; a < e.length; a++) {
     o = e[a];
     var s = r + Na(o, a);
-    i += mi(o, t, n, s, l);
+    i += vi(o, t, n, s, l);
   }
-  else if (s = _0(e), typeof s == "function") for (e = s.call(e), a = 0; !(o = e.next()).done; ) o = o.value, s = r + Na(o, a++), i += mi(o, t, n, s, l);
+  else if (s = M0(e), typeof s == "function") for (e = s.call(e), a = 0; !(o = e.next()).done; ) o = o.value, s = r + Na(o, a++), i += vi(o, t, n, s, l);
   else if (o === "object") throw t = String(e), Error("Objects are not valid as a React child (found: " + (t === "[object Object]" ? "object with keys {" + Object.keys(e).join(", ") + "}" : t) + "). If you meant to render a collection of children, use an array instead.");
   return i;
 }
-function Qo(e, t, n) {
+function Yo(e, t, n) {
   if (e == null) return e;
   var r = [], l = 0;
-  return mi(e, r, "", "", function(o) {
+  return vi(e, r, "", "", function(o) {
     return t.call(n, o, l++);
   }), r;
 }
-function P0(e) {
+function F0(e) {
   if (e._status === -1) {
     var t = e._result;
     t = t(), t.then(function(n) {
@@ -116,33 +116,33 @@ function P0(e) {
   if (e._status === 1) return e._result.default;
   throw e._result;
 }
-var St = { current: null }, vi = { transition: null }, b0 = { ReactCurrentDispatcher: St, ReactCurrentBatchConfig: vi, ReactCurrentOwner: gu };
+var St = { current: null }, gi = { transition: null }, b0 = { ReactCurrentDispatcher: St, ReactCurrentBatchConfig: gi, ReactCurrentOwner: gu };
 function xd() {
   throw Error("act(...) is not supported in production builds of React.");
 }
-ce.Children = { map: Qo, forEach: function(e, t, n) {
-  Qo(e, function() {
+ce.Children = { map: Yo, forEach: function(e, t, n) {
+  Yo(e, function() {
     t.apply(this, arguments);
   }, n);
 }, count: function(e) {
   var t = 0;
-  return Qo(e, function() {
+  return Yo(e, function() {
     t++;
   }), t;
 }, toArray: function(e) {
-  return Qo(e, function(t) {
+  return Yo(e, function(t) {
     return t;
   }) || [];
 }, only: function(e) {
   if (!yu(e)) throw Error("React.Children.only expected to receive a single React element child.");
   return e;
 } };
-ce.Component = bl;
-ce.Fragment = g0;
-ce.Profiler = x0;
+ce.Component = Fl;
+ce.Fragment = y0;
+ce.Profiler = w0;
 ce.PureComponent = mu;
-ce.StrictMode = y0;
-ce.Suspense = E0;
+ce.StrictMode = x0;
+ce.Suspense = T0;
 ce.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = b0;
 ce.act = xd;
 ce.cloneElement = function(e, t, n) {
@@ -159,10 +159,10 @@ ce.cloneElement = function(e, t, n) {
     for (var u = 0; u < s; u++) a[u] = arguments[u + 2];
     r.children = a;
   }
-  return { $$typeof: Do, type: e.type, key: l, ref: o, props: r, _owner: i };
+  return { $$typeof: Bo, type: e.type, key: l, ref: o, props: r, _owner: i };
 };
 ce.createContext = function(e) {
-  return e = { $$typeof: k0, _currentValue: e, _currentValue2: e, _threadCount: 0, Provider: null, Consumer: null, _defaultValue: null, _globalName: null }, e.Provider = { $$typeof: w0, _context: e }, e.Consumer = e;
+  return e = { $$typeof: S0, _currentValue: e, _currentValue2: e, _threadCount: 0, Provider: null, Consumer: null, _defaultValue: null, _globalName: null }, e.Provider = { $$typeof: k0, _context: e }, e.Consumer = e;
 };
 ce.createElement = yd;
 ce.createFactory = function(e) {
@@ -173,22 +173,22 @@ ce.createRef = function() {
   return { current: null };
 };
 ce.forwardRef = function(e) {
-  return { $$typeof: S0, render: e };
+  return { $$typeof: E0, render: e };
 };
 ce.isValidElement = yu;
 ce.lazy = function(e) {
-  return { $$typeof: C0, _payload: { _status: -1, _result: e }, _init: P0 };
+  return { $$typeof: _0, _payload: { _status: -1, _result: e }, _init: F0 };
 };
 ce.memo = function(e, t) {
-  return { $$typeof: T0, type: e, compare: t === void 0 ? null : t };
+  return { $$typeof: C0, type: e, compare: t === void 0 ? null : t };
 };
 ce.startTransition = function(e) {
-  var t = vi.transition;
-  vi.transition = {};
+  var t = gi.transition;
+  gi.transition = {};
   try {
     e();
   } finally {
-    vi.transition = t;
+    gi.transition = t;
   }
 };
 ce.unstable_act = xd;
@@ -248,15 +248,15 @@ var X = fd.exports;
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var F0 = X, N0 = Symbol.for("react.element"), L0 = Symbol.for("react.fragment"), z0 = Object.prototype.hasOwnProperty, D0 = F0.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner, B0 = { key: !0, ref: !0, __self: !0, __source: !0 };
+var N0 = X, L0 = Symbol.for("react.element"), z0 = Symbol.for("react.fragment"), D0 = Object.prototype.hasOwnProperty, B0 = N0.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner, R0 = { key: !0, ref: !0, __self: !0, __source: !0 };
 function wd(e, t, n) {
   var r, l = {}, o = null, i = null;
   n !== void 0 && (o = "" + n), t.key !== void 0 && (o = "" + t.key), t.ref !== void 0 && (i = t.ref);
-  for (r in t) z0.call(t, r) && !B0.hasOwnProperty(r) && (l[r] = t[r]);
+  for (r in t) D0.call(t, r) && !R0.hasOwnProperty(r) && (l[r] = t[r]);
   if (e && e.defaultProps) for (r in t = e.defaultProps, t) l[r] === void 0 && (l[r] = t[r]);
-  return { $$typeof: N0, type: e, key: o, ref: i, props: l, _owner: D0.current };
+  return { $$typeof: L0, type: e, key: o, ref: i, props: l, _owner: B0.current };
 }
-sa.Fragment = L0;
+sa.Fragment = z0;
 sa.jsx = wd;
 sa.jsxs = wd;
 cd.exports = sa;
@@ -289,9 +289,9 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
     if (R !== M) {
       L[0] = R;
       e: for (var B = 0, W = L.length, fe = W >>> 1; B < fe; ) {
-        var Q = 2 * (B + 1) - 1, Y = L[Q], ne = Q + 1, $ = L[ne];
-        if (0 > l(Y, R)) ne < W && 0 > l($, Y) ? (L[B] = $, L[ne] = R, B = ne) : (L[B] = Y, L[Q] = R, B = Q);
-        else if (ne < W && 0 > l($, R)) L[B] = $, L[ne] = R, B = ne;
+        var Q = 2 * (B + 1) - 1, Y = L[Q], re = Q + 1, $ = L[re];
+        if (0 > l(Y, R)) re < W && 0 > l($, Y) ? (L[B] = $, L[re] = R, B = re) : (L[B] = Y, L[Q] = R, B = Q);
+        else if (re < W && 0 > l($, R)) L[B] = $, L[re] = R, B = re;
         else break e;
       }
     }
@@ -312,7 +312,7 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
       return i.now() - a;
     };
   }
-  var s = [], u = [], d = 1, f = null, c = 3, h = !1, g = !1, m = !1, x = typeof setTimeout == "function" ? setTimeout : null, v = typeof clearTimeout == "function" ? clearTimeout : null, p = typeof setImmediate < "u" ? setImmediate : null;
+  var s = [], u = [], p = 1, f = null, c = 3, h = !1, g = !1, m = !1, w = typeof setTimeout == "function" ? setTimeout : null, v = typeof clearTimeout == "function" ? clearTimeout : null, d = typeof setImmediate < "u" ? setImmediate : null;
   typeof navigator < "u" && navigator.scheduling !== void 0 && navigator.scheduling.isInputPending !== void 0 && navigator.scheduling.isInputPending.bind(navigator.scheduling);
   function y(L) {
     for (var M = n(u); M !== null; ) {
@@ -322,11 +322,11 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
       M = n(u);
     }
   }
-  function w(L) {
+  function x(L) {
     if (m = !1, y(L), !g) if (n(s) !== null) g = !0, N(C);
     else {
       var M = n(u);
-      M !== null && te(w, M.startTime - L);
+      M !== null && ne(x, M.startTime - L);
     }
   }
   function C(L, M) {
@@ -345,16 +345,16 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
       if (f !== null) var fe = !0;
       else {
         var Q = n(u);
-        Q !== null && te(w, Q.startTime - M), fe = !1;
+        Q !== null && ne(x, Q.startTime - M), fe = !1;
       }
       return fe;
     } finally {
       f = null, c = R, h = !1;
     }
   }
-  var S = !1, T = null, _ = -1, F = 5, I = -1;
+  var S = !1, T = null, _ = -1, b = 5, I = -1;
   function k() {
-    return !(e.unstable_now() - I < F);
+    return !(e.unstable_now() - I < b);
   }
   function P() {
     if (T !== null) {
@@ -364,27 +364,27 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
       try {
         M = T(!0, L);
       } finally {
-        M ? b() : (S = !1, T = null);
+        M ? F() : (S = !1, T = null);
       }
     } else S = !1;
   }
-  var b;
-  if (typeof p == "function") b = function() {
-    p(P);
+  var F;
+  if (typeof d == "function") F = function() {
+    d(P);
   };
   else if (typeof MessageChannel < "u") {
     var ue = new MessageChannel(), H = ue.port2;
-    ue.port1.onmessage = P, b = function() {
+    ue.port1.onmessage = P, F = function() {
       H.postMessage(null);
     };
-  } else b = function() {
-    x(P, 0);
+  } else F = function() {
+    w(P, 0);
   };
   function N(L) {
-    T = L, S || (S = !0, b());
+    T = L, S || (S = !0, F());
   }
-  function te(L, M) {
-    _ = x(function() {
+  function ne(L, M) {
+    _ = w(function() {
       L(e.unstable_now());
     }, M);
   }
@@ -393,7 +393,7 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
   }, e.unstable_continueExecution = function() {
     g || h || (g = !0, N(C));
   }, e.unstable_forceFrameRate = function(L) {
-    0 > L || 125 < L ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : F = 0 < L ? Math.floor(1e3 / L) : 5;
+    0 > L || 125 < L ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : b = 0 < L ? Math.floor(1e3 / L) : 5;
   }, e.unstable_getCurrentPriorityLevel = function() {
     return c;
   }, e.unstable_getFirstCallbackNode = function() {
@@ -453,7 +453,7 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
       default:
         W = 5e3;
     }
-    return W = R + W, L = { id: d++, callback: M, priorityLevel: L, startTime: R, expirationTime: W, sortIndex: -1 }, R > B ? (L.sortIndex = R, t(u, L), n(s) === null && L === n(u) && (m ? (v(_), _ = -1) : m = !0, te(w, R - B))) : (L.sortIndex = W, t(s, L), g || h || (g = !0, N(C))), L;
+    return W = R + W, L = { id: p++, callback: M, priorityLevel: L, startTime: R, expirationTime: W, sortIndex: -1 }, R > B ? (L.sortIndex = R, t(u, L), n(s) === null && L === n(u) && (m ? (v(_), _ = -1) : m = !0, ne(x, R - B))) : (L.sortIndex = W, t(s, L), g || h || (g = !0, N(C))), L;
   }, e.unstable_shouldYield = k, e.unstable_wrapCallback = function(L) {
     var M = c;
     return function() {
@@ -468,7 +468,7 @@ var D = cd.exports, kd = { exports: {} }, Ut = {}, Sd = { exports: {} }, Ed = {}
   };
 })(Ed);
 Sd.exports = Ed;
-var R0 = Sd.exports;
+var A0 = Sd.exports;
 /**
  * @license React
  * react-dom.production.min.js
@@ -478,23 +478,23 @@ var R0 = Sd.exports;
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var A0 = X, Wt = R0;
+var O0 = X, Wt = A0;
 function z(e) {
   for (var t = "https://reactjs.org/docs/error-decoder.html?invariant=" + e, n = 1; n < arguments.length; n++) t += "&args[]=" + encodeURIComponent(arguments[n]);
   return "Minified React error #" + e + "; visit " + t + " for the full message or use the non-minified dev environment for full errors and additional helpful warnings.";
 }
-var Td = /* @__PURE__ */ new Set(), uo = {};
+var Td = /* @__PURE__ */ new Set(), co = {};
 function $r(e, t) {
   Sl(e, t), Sl(e + "Capture", t);
 }
 function Sl(e, t) {
-  for (uo[e] = t, e = 0; e < t.length; e++) Td.add(t[e]);
+  for (co[e] = t, e = 0; e < t.length; e++) Td.add(t[e]);
 }
-var Rn = !(typeof window > "u" || typeof window.document > "u" || typeof window.document.createElement > "u"), us = Object.prototype.hasOwnProperty, O0 = /^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/, Oc = {}, jc = {};
-function j0(e) {
-  return us.call(jc, e) ? !0 : us.call(Oc, e) ? !1 : O0.test(e) ? jc[e] = !0 : (Oc[e] = !0, !1);
+var An = !(typeof window > "u" || typeof window.document > "u" || typeof window.document.createElement > "u"), us = Object.prototype.hasOwnProperty, j0 = /^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/, Oc = {}, jc = {};
+function H0(e) {
+  return us.call(jc, e) ? !0 : us.call(Oc, e) ? !1 : j0.test(e) ? jc[e] = !0 : (Oc[e] = !0, !1);
 }
-function H0(e, t, n, r) {
+function K0(e, t, n, r) {
   if (n !== null && n.type === 0) return !1;
   switch (typeof t) {
     case "function":
@@ -506,8 +506,8 @@ function H0(e, t, n, r) {
       return !1;
   }
 }
-function K0(e, t, n, r) {
-  if (t === null || typeof t > "u" || H0(e, t, n, r)) return !0;
+function W0(e, t, n, r) {
+  if (t === null || typeof t > "u" || K0(e, t, n, r)) return !0;
   if (r) return !1;
   if (n !== null) switch (n.type) {
     case 3:
@@ -524,34 +524,34 @@ function K0(e, t, n, r) {
 function Et(e, t, n, r, l, o, i) {
   this.acceptsBooleans = t === 2 || t === 3 || t === 4, this.attributeName = r, this.attributeNamespace = l, this.mustUseProperty = n, this.propertyName = e, this.type = t, this.sanitizeURL = o, this.removeEmptyString = i;
 }
-var it = {};
+var at = {};
 "children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(e) {
-  it[e] = new Et(e, 0, !1, e, null, !1, !1);
+  at[e] = new Et(e, 0, !1, e, null, !1, !1);
 });
 [["acceptCharset", "accept-charset"], ["className", "class"], ["htmlFor", "for"], ["httpEquiv", "http-equiv"]].forEach(function(e) {
   var t = e[0];
-  it[t] = new Et(t, 1, !1, e[1], null, !1, !1);
+  at[t] = new Et(t, 1, !1, e[1], null, !1, !1);
 });
 ["contentEditable", "draggable", "spellCheck", "value"].forEach(function(e) {
-  it[e] = new Et(e, 2, !1, e.toLowerCase(), null, !1, !1);
+  at[e] = new Et(e, 2, !1, e.toLowerCase(), null, !1, !1);
 });
 ["autoReverse", "externalResourcesRequired", "focusable", "preserveAlpha"].forEach(function(e) {
-  it[e] = new Et(e, 2, !1, e, null, !1, !1);
+  at[e] = new Et(e, 2, !1, e, null, !1, !1);
 });
 "allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(e) {
-  it[e] = new Et(e, 3, !1, e.toLowerCase(), null, !1, !1);
+  at[e] = new Et(e, 3, !1, e.toLowerCase(), null, !1, !1);
 });
 ["checked", "multiple", "muted", "selected"].forEach(function(e) {
-  it[e] = new Et(e, 3, !0, e, null, !1, !1);
+  at[e] = new Et(e, 3, !0, e, null, !1, !1);
 });
 ["capture", "download"].forEach(function(e) {
-  it[e] = new Et(e, 4, !1, e, null, !1, !1);
+  at[e] = new Et(e, 4, !1, e, null, !1, !1);
 });
 ["cols", "rows", "size", "span"].forEach(function(e) {
-  it[e] = new Et(e, 6, !1, e, null, !1, !1);
+  at[e] = new Et(e, 6, !1, e, null, !1, !1);
 });
 ["rowSpan", "start"].forEach(function(e) {
-  it[e] = new Et(e, 5, !1, e.toLowerCase(), null, !1, !1);
+  at[e] = new Et(e, 5, !1, e.toLowerCase(), null, !1, !1);
 });
 var xu = /[\-:]([a-z])/g;
 function wu(e) {
@@ -562,28 +562,28 @@ function wu(e) {
     xu,
     wu
   );
-  it[t] = new Et(t, 1, !1, e, null, !1, !1);
+  at[t] = new Et(t, 1, !1, e, null, !1, !1);
 });
 "xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(e) {
   var t = e.replace(xu, wu);
-  it[t] = new Et(t, 1, !1, e, "http://www.w3.org/1999/xlink", !1, !1);
+  at[t] = new Et(t, 1, !1, e, "http://www.w3.org/1999/xlink", !1, !1);
 });
 ["xml:base", "xml:lang", "xml:space"].forEach(function(e) {
   var t = e.replace(xu, wu);
-  it[t] = new Et(t, 1, !1, e, "http://www.w3.org/XML/1998/namespace", !1, !1);
+  at[t] = new Et(t, 1, !1, e, "http://www.w3.org/XML/1998/namespace", !1, !1);
 });
 ["tabIndex", "crossOrigin"].forEach(function(e) {
-  it[e] = new Et(e, 1, !1, e.toLowerCase(), null, !1, !1);
+  at[e] = new Et(e, 1, !1, e.toLowerCase(), null, !1, !1);
 });
-it.xlinkHref = new Et("xlinkHref", 1, !1, "xlink:href", "http://www.w3.org/1999/xlink", !0, !1);
+at.xlinkHref = new Et("xlinkHref", 1, !1, "xlink:href", "http://www.w3.org/1999/xlink", !0, !1);
 ["src", "href", "action", "formAction"].forEach(function(e) {
-  it[e] = new Et(e, 1, !1, e.toLowerCase(), null, !0, !0);
+  at[e] = new Et(e, 1, !1, e.toLowerCase(), null, !0, !0);
 });
 function ku(e, t, n, r) {
-  var l = it.hasOwnProperty(t) ? it[t] : null;
-  (l !== null ? l.type !== 0 : r || !(2 < t.length) || t[0] !== "o" && t[0] !== "O" || t[1] !== "n" && t[1] !== "N") && (K0(t, n, l, r) && (n = null), r || l === null ? j0(t) && (n === null ? e.removeAttribute(t) : e.setAttribute(t, "" + n)) : l.mustUseProperty ? e[l.propertyName] = n === null ? l.type === 3 ? !1 : "" : n : (t = l.attributeName, r = l.attributeNamespace, n === null ? e.removeAttribute(t) : (l = l.type, n = l === 3 || l === 4 && n === !0 ? "" : "" + n, r ? e.setAttributeNS(r, t, n) : e.setAttribute(t, n))));
+  var l = at.hasOwnProperty(t) ? at[t] : null;
+  (l !== null ? l.type !== 0 : r || !(2 < t.length) || t[0] !== "o" && t[0] !== "O" || t[1] !== "n" && t[1] !== "N") && (W0(t, n, l, r) && (n = null), r || l === null ? H0(t) && (n === null ? e.removeAttribute(t) : e.setAttribute(t, "" + n)) : l.mustUseProperty ? e[l.propertyName] = n === null ? l.type === 3 ? !1 : "" : n : (t = l.attributeName, r = l.attributeNamespace, n === null ? e.removeAttribute(t) : (l = l.type, n = l === 3 || l === 4 && n === !0 ? "" : "" + n, r ? e.setAttributeNS(r, t, n) : e.setAttribute(t, n))));
 }
-var Wn = A0.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED, Yo = Symbol.for("react.element"), tl = Symbol.for("react.portal"), nl = Symbol.for("react.fragment"), Su = Symbol.for("react.strict_mode"), cs = Symbol.for("react.profiler"), Cd = Symbol.for("react.provider"), _d = Symbol.for("react.context"), Eu = Symbol.for("react.forward_ref"), fs = Symbol.for("react.suspense"), ds = Symbol.for("react.suspense_list"), Tu = Symbol.for("react.memo"), qn = Symbol.for("react.lazy"), Md = Symbol.for("react.offscreen"), Hc = Symbol.iterator;
+var Wn = O0.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED, Go = Symbol.for("react.element"), tl = Symbol.for("react.portal"), nl = Symbol.for("react.fragment"), Su = Symbol.for("react.strict_mode"), cs = Symbol.for("react.profiler"), Cd = Symbol.for("react.provider"), _d = Symbol.for("react.context"), Eu = Symbol.for("react.forward_ref"), fs = Symbol.for("react.suspense"), ds = Symbol.for("react.suspense_list"), Tu = Symbol.for("react.memo"), qn = Symbol.for("react.lazy"), Md = Symbol.for("react.offscreen"), Hc = Symbol.iterator;
 function Rl(e) {
   return e === null || typeof e != "object" ? null : (e = Hc && e[Hc] || e["@@iterator"], typeof e == "function" ? e : null);
 }
@@ -654,7 +654,7 @@ function Da(e, t) {
   }
   return (e = e ? e.displayName || e.name : "") ? Yl(e) : "";
 }
-function W0(e) {
+function U0(e) {
   switch (e.tag) {
     case 5:
       return Yl(e.type);
@@ -713,7 +713,7 @@ function ps(e) {
   }
   return null;
 }
-function U0(e) {
+function $0(e) {
   var t = e.type;
   switch (e.tag) {
     case 24:
@@ -780,7 +780,7 @@ function Id(e) {
   var t = e.type;
   return (e = e.nodeName) && e.toLowerCase() === "input" && (t === "checkbox" || t === "radio");
 }
-function $0(e) {
+function V0(e) {
   var t = Id(e) ? "checked" : "value", n = Object.getOwnPropertyDescriptor(e.constructor.prototype, t), r = "" + e[t];
   if (!e.hasOwnProperty(t) && typeof n < "u" && typeof n.get == "function" && typeof n.set == "function") {
     var l = n.get, o = n.set;
@@ -797,8 +797,8 @@ function $0(e) {
     } };
   }
 }
-function Go(e) {
-  e._valueTracker || (e._valueTracker = $0(e));
+function Xo(e) {
+  e._valueTracker || (e._valueTracker = V0(e));
 }
 function Pd(e) {
   if (!e) return !1;
@@ -807,7 +807,7 @@ function Pd(e) {
   var n = t.getValue(), r = "";
   return e && (r = Id(e) ? e.checked ? "true" : "false" : e.value), e = r, e !== n ? (t.setValue(e), !0) : !1;
 }
-function Li(e) {
+function zi(e) {
   if (e = e || (typeof document < "u" ? document : void 0), typeof e > "u") return null;
   try {
     return e.activeElement || e.body;
@@ -823,11 +823,11 @@ function Kc(e, t) {
   var n = t.defaultValue == null ? "" : t.defaultValue, r = t.checked != null ? t.checked : t.defaultChecked;
   n = mr(t.value != null ? t.value : n), e._wrapperState = { initialChecked: r, initialValue: n, controlled: t.type === "checkbox" || t.type === "radio" ? t.checked != null : t.value != null };
 }
-function bd(e, t) {
+function Fd(e, t) {
   t = t.checked, t != null && ku(e, "checked", t, !1);
 }
 function ms(e, t) {
-  bd(e, t);
+  Fd(e, t);
   var n = mr(t.value), r = t.type;
   if (n != null) r === "number" ? (n === 0 && e.value === "" || e.value != n) && (e.value = "" + n) : e.value !== "" + n && (e.value = "" + n);
   else if (r === "submit" || r === "reset") {
@@ -845,7 +845,7 @@ function Wc(e, t, n) {
   n = e.name, n !== "" && (e.name = ""), e.defaultChecked = !!e._wrapperState.initialChecked, n !== "" && (e.name = n);
 }
 function vs(e, t, n) {
-  (t !== "number" || Li(e.ownerDocument) !== e) && (n == null ? e.defaultValue = "" + e._wrapperState.initialValue : e.defaultValue !== "" + n && (e.defaultValue = "" + n));
+  (t !== "number" || zi(e.ownerDocument) !== e) && (n == null ? e.defaultValue = "" + e._wrapperState.initialValue : e.defaultValue !== "" + n && (e.defaultValue = "" + n));
 }
 var Gl = Array.isArray;
 function hl(e, t, n, r) {
@@ -883,7 +883,7 @@ function Uc(e, t) {
   }
   e._wrapperState = { initialValue: mr(n) };
 }
-function Fd(e, t) {
+function bd(e, t) {
   var n = mr(t.value), r = mr(t.defaultValue);
   n != null && (n = "" + n, n !== e.value && (e.value = n), t.defaultValue == null && e.defaultValue !== n && (e.defaultValue = n)), r != null && (e.defaultValue = "" + r);
 }
@@ -904,7 +904,7 @@ function Nd(e) {
 function ys(e, t) {
   return e == null || e === "http://www.w3.org/1999/xhtml" ? Nd(t) : e === "http://www.w3.org/2000/svg" && t === "foreignObject" ? "http://www.w3.org/1999/xhtml" : e;
 }
-var Xo, Ld = function(e) {
+var Jo, Ld = function(e) {
   return typeof MSApp < "u" && MSApp.execUnsafeLocalFunction ? function(t, n, r, l) {
     MSApp.execUnsafeLocalFunction(function() {
       return e(t, n, r, l);
@@ -913,11 +913,11 @@ var Xo, Ld = function(e) {
 }(function(e, t) {
   if (e.namespaceURI !== "http://www.w3.org/2000/svg" || "innerHTML" in e) e.innerHTML = t;
   else {
-    for (Xo = Xo || document.createElement("div"), Xo.innerHTML = "<svg>" + t.valueOf().toString() + "</svg>", t = Xo.firstChild; e.firstChild; ) e.removeChild(e.firstChild);
+    for (Jo = Jo || document.createElement("div"), Jo.innerHTML = "<svg>" + t.valueOf().toString() + "</svg>", t = Jo.firstChild; e.firstChild; ) e.removeChild(e.firstChild);
     for (; t.firstChild; ) e.appendChild(t.firstChild);
   }
 });
-function co(e, t) {
+function fo(e, t) {
   if (t) {
     var n = e.firstChild;
     if (n && n === e.lastChild && n.nodeType === 3) {
@@ -971,9 +971,9 @@ var ql = {
   strokeMiterlimit: !0,
   strokeOpacity: !0,
   strokeWidth: !0
-}, V0 = ["Webkit", "ms", "Moz", "O"];
+}, Q0 = ["Webkit", "ms", "Moz", "O"];
 Object.keys(ql).forEach(function(e) {
-  V0.forEach(function(t) {
+  Q0.forEach(function(t) {
     t = t + e.charAt(0).toUpperCase() + e.substring(1), ql[t] = ql[e];
   });
 });
@@ -987,10 +987,10 @@ function Dd(e, t) {
     n === "float" && (n = "cssFloat"), r ? e.setProperty(n, l) : e[n] = l;
   }
 }
-var Q0 = Re({ menuitem: !0 }, { area: !0, base: !0, br: !0, col: !0, embed: !0, hr: !0, img: !0, input: !0, keygen: !0, link: !0, meta: !0, param: !0, source: !0, track: !0, wbr: !0 });
+var Y0 = Re({ menuitem: !0 }, { area: !0, base: !0, br: !0, col: !0, embed: !0, hr: !0, img: !0, input: !0, keygen: !0, link: !0, meta: !0, param: !0, source: !0, track: !0, wbr: !0 });
 function xs(e, t) {
   if (t) {
-    if (Q0[e] && (t.children != null || t.dangerouslySetInnerHTML != null)) throw Error(z(137, e));
+    if (Y0[e] && (t.children != null || t.dangerouslySetInnerHTML != null)) throw Error(z(137, e));
     if (t.dangerouslySetInnerHTML != null) {
       if (t.children != null) throw Error(z(60));
       if (typeof t.dangerouslySetInnerHTML != "object" || !("__html" in t.dangerouslySetInnerHTML)) throw Error(z(61));
@@ -1020,7 +1020,7 @@ function Cu(e) {
 }
 var Ss = null, ml = null, vl = null;
 function Vc(e) {
-  if (e = Ao(e)) {
+  if (e = Oo(e)) {
     if (typeof Ss != "function") throw Error(z(280));
     var t = e.stateNode;
     t && (t = pa(t), Ss(e.stateNode, e.type, t));
@@ -1050,7 +1050,7 @@ function jd(e, t, n) {
     Ba = !1, (ml !== null || vl !== null) && (Od(), Rd());
   }
 }
-function fo(e, t) {
+function po(e, t) {
   var n = e.stateNode;
   if (n === null) return null;
   var r = pa(n);
@@ -1078,7 +1078,7 @@ function fo(e, t) {
   return n;
 }
 var Es = !1;
-if (Rn) try {
+if (An) try {
   var Al = {};
   Object.defineProperty(Al, "passive", { get: function() {
     Es = !0;
@@ -1086,27 +1086,27 @@ if (Rn) try {
 } catch {
   Es = !1;
 }
-function Y0(e, t, n, r, l, o, i, a, s) {
+function G0(e, t, n, r, l, o, i, a, s) {
   var u = Array.prototype.slice.call(arguments, 3);
   try {
     t.apply(n, u);
-  } catch (d) {
-    this.onError(d);
+  } catch (p) {
+    this.onError(p);
   }
 }
-var eo = !1, zi = null, Di = !1, Ts = null, G0 = { onError: function(e) {
-  eo = !0, zi = e;
+var eo = !1, Di = null, Bi = !1, Ts = null, X0 = { onError: function(e) {
+  eo = !0, Di = e;
 } };
-function X0(e, t, n, r, l, o, i, a, s) {
-  eo = !1, zi = null, Y0.apply(G0, arguments);
-}
 function J0(e, t, n, r, l, o, i, a, s) {
-  if (X0.apply(this, arguments), eo) {
+  eo = !1, Di = null, G0.apply(X0, arguments);
+}
+function Z0(e, t, n, r, l, o, i, a, s) {
+  if (J0.apply(this, arguments), eo) {
     if (eo) {
-      var u = zi;
-      eo = !1, zi = null;
+      var u = Di;
+      eo = !1, Di = null;
     } else throw Error(z(198));
-    Di || (Di = !0, Ts = u);
+    Bi || (Bi = !0, Ts = u);
   }
 }
 function Vr(e) {
@@ -1130,7 +1130,7 @@ function Hd(e) {
 function Qc(e) {
   if (Vr(e) !== e) throw Error(z(188));
 }
-function Z0(e) {
+function q0(e) {
   var t = e.alternate;
   if (!t) {
     if (t = Vr(e), t === null) throw Error(z(188));
@@ -1189,7 +1189,7 @@ function Z0(e) {
   return n.stateNode.current === n ? e : t;
 }
 function Kd(e) {
-  return e = Z0(e), e !== null ? Wd(e) : null;
+  return e = q0(e), e !== null ? Wd(e) : null;
 }
 function Wd(e) {
   if (e.tag === 5 || e.tag === 6) return e;
@@ -1200,18 +1200,18 @@ function Wd(e) {
   }
   return null;
 }
-var Ud = Wt.unstable_scheduleCallback, Yc = Wt.unstable_cancelCallback, q0 = Wt.unstable_shouldYield, em = Wt.unstable_requestPaint, $e = Wt.unstable_now, tm = Wt.unstable_getCurrentPriorityLevel, _u = Wt.unstable_ImmediatePriority, $d = Wt.unstable_UserBlockingPriority, Bi = Wt.unstable_NormalPriority, nm = Wt.unstable_LowPriority, Vd = Wt.unstable_IdlePriority, ua = null, wn = null;
-function rm(e) {
+var Ud = Wt.unstable_scheduleCallback, Yc = Wt.unstable_cancelCallback, em = Wt.unstable_shouldYield, tm = Wt.unstable_requestPaint, $e = Wt.unstable_now, nm = Wt.unstable_getCurrentPriorityLevel, _u = Wt.unstable_ImmediatePriority, $d = Wt.unstable_UserBlockingPriority, Ri = Wt.unstable_NormalPriority, rm = Wt.unstable_LowPriority, Vd = Wt.unstable_IdlePriority, ua = null, wn = null;
+function lm(e) {
   if (wn && typeof wn.onCommitFiberRoot == "function") try {
     wn.onCommitFiberRoot(ua, e, void 0, (e.current.flags & 128) === 128);
   } catch {
   }
 }
-var un = Math.clz32 ? Math.clz32 : im, lm = Math.log, om = Math.LN2;
-function im(e) {
-  return e >>>= 0, e === 0 ? 32 : 31 - (lm(e) / om | 0) | 0;
+var un = Math.clz32 ? Math.clz32 : am, om = Math.log, im = Math.LN2;
+function am(e) {
+  return e >>>= 0, e === 0 ? 32 : 31 - (om(e) / im | 0) | 0;
 }
-var Jo = 64, Zo = 4194304;
+var Zo = 64, qo = 4194304;
 function Xl(e) {
   switch (e & -e) {
     case 1:
@@ -1261,7 +1261,7 @@ function Xl(e) {
       return e;
   }
 }
-function Ri(e, t) {
+function Ai(e, t) {
   var n = e.pendingLanes;
   if (n === 0) return 0;
   var r = 0, l = e.suspendedLanes, o = e.pingedLanes, i = n & 268435455;
@@ -1274,7 +1274,7 @@ function Ri(e, t) {
   if (r & 4 && (r |= n & 16), t = e.entangledLanes, t !== 0) for (e = e.entanglements, t &= r; 0 < t; ) n = 31 - un(t), l = 1 << n, r |= e[n], t &= ~l;
   return r;
 }
-function am(e, t) {
+function sm(e, t) {
   switch (e) {
     case 1:
     case 2:
@@ -1315,27 +1315,27 @@ function am(e, t) {
       return -1;
   }
 }
-function sm(e, t) {
+function um(e, t) {
   for (var n = e.suspendedLanes, r = e.pingedLanes, l = e.expirationTimes, o = e.pendingLanes; 0 < o; ) {
     var i = 31 - un(o), a = 1 << i, s = l[i];
-    s === -1 ? (!(a & n) || a & r) && (l[i] = am(a, t)) : s <= t && (e.expiredLanes |= a), o &= ~a;
+    s === -1 ? (!(a & n) || a & r) && (l[i] = sm(a, t)) : s <= t && (e.expiredLanes |= a), o &= ~a;
   }
 }
 function Cs(e) {
   return e = e.pendingLanes & -1073741825, e !== 0 ? e : e & 1073741824 ? 1073741824 : 0;
 }
 function Qd() {
-  var e = Jo;
-  return Jo <<= 1, !(Jo & 4194240) && (Jo = 64), e;
+  var e = Zo;
+  return Zo <<= 1, !(Zo & 4194240) && (Zo = 64), e;
 }
 function Ra(e) {
   for (var t = [], n = 0; 31 > n; n++) t.push(e);
   return t;
 }
-function Bo(e, t, n) {
+function Ro(e, t, n) {
   e.pendingLanes |= t, t !== 536870912 && (e.suspendedLanes = 0, e.pingedLanes = 0), e = e.eventTimes, t = 31 - un(t), e[t] = n;
 }
-function um(e, t) {
+function cm(e, t) {
   var n = e.pendingLanes & ~t;
   e.pendingLanes = t, e.suspendedLanes = 0, e.pingedLanes = 0, e.expiredLanes &= t, e.mutableReadLanes &= t, e.entangledLanes &= t, t = e.entanglements;
   var r = e.eventTimes;
@@ -1355,7 +1355,7 @@ var ye = 0;
 function Yd(e) {
   return e &= -e, 1 < e ? 4 < e ? e & 268435455 ? 16 : 536870912 : 4 : 1;
 }
-var Gd, Iu, Xd, Jd, Zd, _s = !1, qo = [], ar = null, sr = null, ur = null, po = /* @__PURE__ */ new Map(), ho = /* @__PURE__ */ new Map(), nr = [], cm = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" ");
+var Gd, Iu, Xd, Jd, Zd, _s = !1, ei = [], ar = null, sr = null, ur = null, ho = /* @__PURE__ */ new Map(), mo = /* @__PURE__ */ new Map(), nr = [], fm = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" ");
 function Gc(e, t) {
   switch (e) {
     case "focusin":
@@ -1372,17 +1372,17 @@ function Gc(e, t) {
       break;
     case "pointerover":
     case "pointerout":
-      po.delete(t.pointerId);
+      ho.delete(t.pointerId);
       break;
     case "gotpointercapture":
     case "lostpointercapture":
-      ho.delete(t.pointerId);
+      mo.delete(t.pointerId);
   }
 }
 function Ol(e, t, n, r, l, o) {
-  return e === null || e.nativeEvent !== o ? (e = { blockedOn: t, domEventName: n, eventSystemFlags: r, nativeEvent: o, targetContainers: [l] }, t !== null && (t = Ao(t), t !== null && Iu(t)), e) : (e.eventSystemFlags |= r, t = e.targetContainers, l !== null && t.indexOf(l) === -1 && t.push(l), e);
+  return e === null || e.nativeEvent !== o ? (e = { blockedOn: t, domEventName: n, eventSystemFlags: r, nativeEvent: o, targetContainers: [l] }, t !== null && (t = Oo(t), t !== null && Iu(t)), e) : (e.eventSystemFlags |= r, t = e.targetContainers, l !== null && t.indexOf(l) === -1 && t.push(l), e);
 }
-function fm(e, t, n, r, l) {
+function dm(e, t, n, r, l) {
   switch (t) {
     case "focusin":
       return ar = Ol(ar, e, t, n, r, l), !0;
@@ -1392,14 +1392,14 @@ function fm(e, t, n, r, l) {
       return ur = Ol(ur, e, t, n, r, l), !0;
     case "pointerover":
       var o = l.pointerId;
-      return po.set(o, Ol(po.get(o) || null, e, t, n, r, l)), !0;
+      return ho.set(o, Ol(ho.get(o) || null, e, t, n, r, l)), !0;
     case "gotpointercapture":
-      return o = l.pointerId, ho.set(o, Ol(ho.get(o) || null, e, t, n, r, l)), !0;
+      return o = l.pointerId, mo.set(o, Ol(mo.get(o) || null, e, t, n, r, l)), !0;
   }
   return !1;
 }
 function qd(e) {
-  var t = br(e.target);
+  var t = Fr(e.target);
   if (t !== null) {
     var n = Vr(t);
     if (n !== null) {
@@ -1418,7 +1418,7 @@ function qd(e) {
   }
   e.blockedOn = null;
 }
-function gi(e) {
+function yi(e) {
   if (e.blockedOn !== null) return !1;
   for (var t = e.targetContainers; 0 < t.length; ) {
     var n = Ms(e.domEventName, e.eventSystemFlags, t[0], e.nativeEvent);
@@ -1426,36 +1426,36 @@ function gi(e) {
       n = e.nativeEvent;
       var r = new n.constructor(n.type, n);
       ks = r, n.target.dispatchEvent(r), ks = null;
-    } else return t = Ao(n), t !== null && Iu(t), e.blockedOn = n, !1;
+    } else return t = Oo(n), t !== null && Iu(t), e.blockedOn = n, !1;
     t.shift();
   }
   return !0;
 }
 function Xc(e, t, n) {
-  gi(e) && n.delete(t);
+  yi(e) && n.delete(t);
 }
-function dm() {
-  _s = !1, ar !== null && gi(ar) && (ar = null), sr !== null && gi(sr) && (sr = null), ur !== null && gi(ur) && (ur = null), po.forEach(Xc), ho.forEach(Xc);
+function pm() {
+  _s = !1, ar !== null && yi(ar) && (ar = null), sr !== null && yi(sr) && (sr = null), ur !== null && yi(ur) && (ur = null), ho.forEach(Xc), mo.forEach(Xc);
 }
 function jl(e, t) {
-  e.blockedOn === t && (e.blockedOn = null, _s || (_s = !0, Wt.unstable_scheduleCallback(Wt.unstable_NormalPriority, dm)));
+  e.blockedOn === t && (e.blockedOn = null, _s || (_s = !0, Wt.unstable_scheduleCallback(Wt.unstable_NormalPriority, pm)));
 }
-function mo(e) {
+function vo(e) {
   function t(l) {
     return jl(l, e);
   }
-  if (0 < qo.length) {
-    jl(qo[0], e);
-    for (var n = 1; n < qo.length; n++) {
-      var r = qo[n];
+  if (0 < ei.length) {
+    jl(ei[0], e);
+    for (var n = 1; n < ei.length; n++) {
+      var r = ei[n];
       r.blockedOn === e && (r.blockedOn = null);
     }
   }
-  for (ar !== null && jl(ar, e), sr !== null && jl(sr, e), ur !== null && jl(ur, e), po.forEach(t), ho.forEach(t), n = 0; n < nr.length; n++) r = nr[n], r.blockedOn === e && (r.blockedOn = null);
+  for (ar !== null && jl(ar, e), sr !== null && jl(sr, e), ur !== null && jl(ur, e), ho.forEach(t), mo.forEach(t), n = 0; n < nr.length; n++) r = nr[n], r.blockedOn === e && (r.blockedOn = null);
   for (; 0 < nr.length && (n = nr[0], n.blockedOn === null); ) qd(n), n.blockedOn === null && nr.shift();
 }
-var gl = Wn.ReactCurrentBatchConfig, Ai = !0;
-function pm(e, t, n, r) {
+var gl = Wn.ReactCurrentBatchConfig, Oi = !0;
+function hm(e, t, n, r) {
   var l = ye, o = gl.transition;
   gl.transition = null;
   try {
@@ -1464,7 +1464,7 @@ function pm(e, t, n, r) {
     ye = l, gl.transition = o;
   }
 }
-function hm(e, t, n, r) {
+function mm(e, t, n, r) {
   var l = ye, o = gl.transition;
   gl.transition = null;
   try {
@@ -1474,23 +1474,23 @@ function hm(e, t, n, r) {
   }
 }
 function Pu(e, t, n, r) {
-  if (Ai) {
+  if (Oi) {
     var l = Ms(e, t, n, r);
-    if (l === null) Qa(e, t, r, Oi, n), Gc(e, r);
-    else if (fm(l, e, t, n, r)) r.stopPropagation();
-    else if (Gc(e, r), t & 4 && -1 < cm.indexOf(e)) {
+    if (l === null) Qa(e, t, r, ji, n), Gc(e, r);
+    else if (dm(l, e, t, n, r)) r.stopPropagation();
+    else if (Gc(e, r), t & 4 && -1 < fm.indexOf(e)) {
       for (; l !== null; ) {
-        var o = Ao(l);
-        if (o !== null && Gd(o), o = Ms(e, t, n, r), o === null && Qa(e, t, r, Oi, n), o === l) break;
+        var o = Oo(l);
+        if (o !== null && Gd(o), o = Ms(e, t, n, r), o === null && Qa(e, t, r, ji, n), o === l) break;
         l = o;
       }
       l !== null && r.stopPropagation();
     } else Qa(e, t, r, null, n);
   }
 }
-var Oi = null;
+var ji = null;
 function Ms(e, t, n, r) {
-  if (Oi = null, e = Cu(r), e = br(e), e !== null) if (t = Vr(e), t === null) e = null;
+  if (ji = null, e = Cu(r), e = Fr(e), e !== null) if (t = Vr(e), t === null) e = null;
   else if (n = t.tag, n === 13) {
     if (e = Hd(t), e !== null) return e;
     e = null;
@@ -1498,7 +1498,7 @@ function Ms(e, t, n, r) {
     if (t.stateNode.current.memoizedState.isDehydrated) return t.tag === 3 ? t.stateNode.containerInfo : null;
     e = null;
   } else t !== e && (e = null);
-  return Oi = e, null;
+  return ji = e, null;
 }
 function ep(e) {
   switch (e) {
@@ -1575,13 +1575,13 @@ function ep(e) {
     case "pointerleave":
       return 4;
     case "message":
-      switch (tm()) {
+      switch (nm()) {
         case _u:
           return 1;
         case $d:
           return 4;
-        case Bi:
-        case nm:
+        case Ri:
+        case rm:
           return 16;
         case Vd:
           return 536870912;
@@ -1592,20 +1592,20 @@ function ep(e) {
       return 16;
   }
 }
-var lr = null, bu = null, yi = null;
+var lr = null, Fu = null, xi = null;
 function tp() {
-  if (yi) return yi;
-  var e, t = bu, n = t.length, r, l = "value" in lr ? lr.value : lr.textContent, o = l.length;
+  if (xi) return xi;
+  var e, t = Fu, n = t.length, r, l = "value" in lr ? lr.value : lr.textContent, o = l.length;
   for (e = 0; e < n && t[e] === l[e]; e++) ;
   var i = n - e;
   for (r = 1; r <= i && t[n - r] === l[o - r]; r++) ;
-  return yi = l.slice(e, 1 < r ? 1 - r : void 0);
+  return xi = l.slice(e, 1 < r ? 1 - r : void 0);
 }
-function xi(e) {
+function wi(e) {
   var t = e.keyCode;
   return "charCode" in e ? (e = e.charCode, e === 0 && t === 13 && (e = 13)) : e = t, e === 10 && (e = 13), 32 <= e || e === 13 ? e : 0;
 }
-function ei() {
+function ti() {
   return !0;
 }
 function Jc() {
@@ -1615,29 +1615,29 @@ function $t(e) {
   function t(n, r, l, o, i) {
     this._reactName = n, this._targetInst = l, this.type = r, this.nativeEvent = o, this.target = i, this.currentTarget = null;
     for (var a in e) e.hasOwnProperty(a) && (n = e[a], this[a] = n ? n(o) : o[a]);
-    return this.isDefaultPrevented = (o.defaultPrevented != null ? o.defaultPrevented : o.returnValue === !1) ? ei : Jc, this.isPropagationStopped = Jc, this;
+    return this.isDefaultPrevented = (o.defaultPrevented != null ? o.defaultPrevented : o.returnValue === !1) ? ti : Jc, this.isPropagationStopped = Jc, this;
   }
   return Re(t.prototype, { preventDefault: function() {
     this.defaultPrevented = !0;
     var n = this.nativeEvent;
-    n && (n.preventDefault ? n.preventDefault() : typeof n.returnValue != "unknown" && (n.returnValue = !1), this.isDefaultPrevented = ei);
+    n && (n.preventDefault ? n.preventDefault() : typeof n.returnValue != "unknown" && (n.returnValue = !1), this.isDefaultPrevented = ti);
   }, stopPropagation: function() {
     var n = this.nativeEvent;
-    n && (n.stopPropagation ? n.stopPropagation() : typeof n.cancelBubble != "unknown" && (n.cancelBubble = !0), this.isPropagationStopped = ei);
+    n && (n.stopPropagation ? n.stopPropagation() : typeof n.cancelBubble != "unknown" && (n.cancelBubble = !0), this.isPropagationStopped = ti);
   }, persist: function() {
-  }, isPersistent: ei }), t;
+  }, isPersistent: ti }), t;
 }
-var Fl = { eventPhase: 0, bubbles: 0, cancelable: 0, timeStamp: function(e) {
+var bl = { eventPhase: 0, bubbles: 0, cancelable: 0, timeStamp: function(e) {
   return e.timeStamp || Date.now();
-}, defaultPrevented: 0, isTrusted: 0 }, Fu = $t(Fl), Ro = Re({}, Fl, { view: 0, detail: 0 }), mm = $t(Ro), Aa, Oa, Hl, ca = Re({}, Ro, { screenX: 0, screenY: 0, clientX: 0, clientY: 0, pageX: 0, pageY: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, getModifierState: Nu, button: 0, buttons: 0, relatedTarget: function(e) {
+}, defaultPrevented: 0, isTrusted: 0 }, bu = $t(bl), Ao = Re({}, bl, { view: 0, detail: 0 }), vm = $t(Ao), Aa, Oa, Hl, ca = Re({}, Ao, { screenX: 0, screenY: 0, clientX: 0, clientY: 0, pageX: 0, pageY: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, getModifierState: Nu, button: 0, buttons: 0, relatedTarget: function(e) {
   return e.relatedTarget === void 0 ? e.fromElement === e.srcElement ? e.toElement : e.fromElement : e.relatedTarget;
 }, movementX: function(e) {
   return "movementX" in e ? e.movementX : (e !== Hl && (Hl && e.type === "mousemove" ? (Aa = e.screenX - Hl.screenX, Oa = e.screenY - Hl.screenY) : Oa = Aa = 0, Hl = e), Aa);
 }, movementY: function(e) {
   return "movementY" in e ? e.movementY : Oa;
-} }), Zc = $t(ca), vm = Re({}, ca, { dataTransfer: 0 }), gm = $t(vm), ym = Re({}, Ro, { relatedTarget: 0 }), ja = $t(ym), xm = Re({}, Fl, { animationName: 0, elapsedTime: 0, pseudoElement: 0 }), wm = $t(xm), km = Re({}, Fl, { clipboardData: function(e) {
+} }), Zc = $t(ca), gm = Re({}, ca, { dataTransfer: 0 }), ym = $t(gm), xm = Re({}, Ao, { relatedTarget: 0 }), ja = $t(xm), wm = Re({}, bl, { animationName: 0, elapsedTime: 0, pseudoElement: 0 }), km = $t(wm), Sm = Re({}, bl, { clipboardData: function(e) {
   return "clipboardData" in e ? e.clipboardData : window.clipboardData;
-} }), Sm = $t(km), Em = Re({}, Fl, { data: 0 }), qc = $t(Em), Tm = {
+} }), Em = $t(Sm), Tm = Re({}, bl, { data: 0 }), qc = $t(Tm), Cm = {
   Esc: "Escape",
   Spacebar: " ",
   Left: "ArrowLeft",
@@ -1650,7 +1650,7 @@ var Fl = { eventPhase: 0, bubbles: 0, cancelable: 0, timeStamp: function(e) {
   Apps: "ContextMenu",
   Scroll: "ScrollLock",
   MozPrintableKey: "Unidentified"
-}, Cm = {
+}, _m = {
   8: "Backspace",
   9: "Tab",
   12: "Clear",
@@ -1687,27 +1687,27 @@ var Fl = { eventPhase: 0, bubbles: 0, cancelable: 0, timeStamp: function(e) {
   144: "NumLock",
   145: "ScrollLock",
   224: "Meta"
-}, _m = { Alt: "altKey", Control: "ctrlKey", Meta: "metaKey", Shift: "shiftKey" };
-function Mm(e) {
+}, Mm = { Alt: "altKey", Control: "ctrlKey", Meta: "metaKey", Shift: "shiftKey" };
+function Im(e) {
   var t = this.nativeEvent;
-  return t.getModifierState ? t.getModifierState(e) : (e = _m[e]) ? !!t[e] : !1;
+  return t.getModifierState ? t.getModifierState(e) : (e = Mm[e]) ? !!t[e] : !1;
 }
 function Nu() {
-  return Mm;
+  return Im;
 }
-var Im = Re({}, Ro, { key: function(e) {
+var Pm = Re({}, Ao, { key: function(e) {
   if (e.key) {
-    var t = Tm[e.key] || e.key;
+    var t = Cm[e.key] || e.key;
     if (t !== "Unidentified") return t;
   }
-  return e.type === "keypress" ? (e = xi(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? Cm[e.keyCode] || "Unidentified" : "";
+  return e.type === "keypress" ? (e = wi(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? _m[e.keyCode] || "Unidentified" : "";
 }, code: 0, location: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, repeat: 0, locale: 0, getModifierState: Nu, charCode: function(e) {
-  return e.type === "keypress" ? xi(e) : 0;
+  return e.type === "keypress" ? wi(e) : 0;
 }, keyCode: function(e) {
   return e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 }, which: function(e) {
-  return e.type === "keypress" ? xi(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
-} }), Pm = $t(Im), bm = Re({}, ca, { pointerId: 0, width: 0, height: 0, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: 0, isPrimary: 0 }), ef = $t(bm), Fm = Re({}, Ro, { touches: 0, targetTouches: 0, changedTouches: 0, altKey: 0, metaKey: 0, ctrlKey: 0, shiftKey: 0, getModifierState: Nu }), Nm = $t(Fm), Lm = Re({}, Fl, { propertyName: 0, elapsedTime: 0, pseudoElement: 0 }), zm = $t(Lm), Dm = Re({}, ca, {
+  return e.type === "keypress" ? wi(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
+} }), Fm = $t(Pm), bm = Re({}, ca, { pointerId: 0, width: 0, height: 0, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: 0, isPrimary: 0 }), ef = $t(bm), Nm = Re({}, Ao, { touches: 0, targetTouches: 0, changedTouches: 0, altKey: 0, metaKey: 0, ctrlKey: 0, shiftKey: 0, getModifierState: Nu }), Lm = $t(Nm), zm = Re({}, bl, { propertyName: 0, elapsedTime: 0, pseudoElement: 0 }), Dm = $t(zm), Bm = Re({}, ca, {
   deltaX: function(e) {
     return "deltaX" in e ? e.deltaX : "wheelDeltaX" in e ? -e.wheelDeltaX : 0;
   },
@@ -1716,13 +1716,13 @@ var Im = Re({}, Ro, { key: function(e) {
   },
   deltaZ: 0,
   deltaMode: 0
-}), Bm = $t(Dm), Rm = [9, 13, 27, 32], Lu = Rn && "CompositionEvent" in window, to = null;
-Rn && "documentMode" in document && (to = document.documentMode);
-var Am = Rn && "TextEvent" in window && !to, np = Rn && (!Lu || to && 8 < to && 11 >= to), tf = " ", nf = !1;
+}), Rm = $t(Bm), Am = [9, 13, 27, 32], Lu = An && "CompositionEvent" in window, to = null;
+An && "documentMode" in document && (to = document.documentMode);
+var Om = An && "TextEvent" in window && !to, np = An && (!Lu || to && 8 < to && 11 >= to), tf = " ", nf = !1;
 function rp(e, t) {
   switch (e) {
     case "keyup":
-      return Rm.indexOf(t.keyCode) !== -1;
+      return Am.indexOf(t.keyCode) !== -1;
     case "keydown":
       return t.keyCode !== 229;
     case "keypress":
@@ -1737,7 +1737,7 @@ function lp(e) {
   return e = e.detail, typeof e == "object" && "data" in e ? e.data : null;
 }
 var rl = !1;
-function Om(e, t) {
+function jm(e, t) {
   switch (e) {
     case "compositionend":
       return lp(t);
@@ -1749,8 +1749,8 @@ function Om(e, t) {
       return null;
   }
 }
-function jm(e, t) {
-  if (rl) return e === "compositionend" || !Lu && rp(e, t) ? (e = tp(), yi = bu = lr = null, rl = !1, e) : null;
+function Hm(e, t) {
+  if (rl) return e === "compositionend" || !Lu && rp(e, t) ? (e = tp(), xi = Fu = lr = null, rl = !1, e) : null;
   switch (e) {
     case "paste":
       return null;
@@ -1766,29 +1766,29 @@ function jm(e, t) {
       return null;
   }
 }
-var Hm = { color: !0, date: !0, datetime: !0, "datetime-local": !0, email: !0, month: !0, number: !0, password: !0, range: !0, search: !0, tel: !0, text: !0, time: !0, url: !0, week: !0 };
+var Km = { color: !0, date: !0, datetime: !0, "datetime-local": !0, email: !0, month: !0, number: !0, password: !0, range: !0, search: !0, tel: !0, text: !0, time: !0, url: !0, week: !0 };
 function rf(e) {
   var t = e && e.nodeName && e.nodeName.toLowerCase();
-  return t === "input" ? !!Hm[e.type] : t === "textarea";
+  return t === "input" ? !!Km[e.type] : t === "textarea";
 }
 function op(e, t, n, r) {
-  Bd(r), t = ji(t, "onChange"), 0 < t.length && (n = new Fu("onChange", "change", null, n, r), e.push({ event: n, listeners: t }));
+  Bd(r), t = Hi(t, "onChange"), 0 < t.length && (n = new bu("onChange", "change", null, n, r), e.push({ event: n, listeners: t }));
 }
-var no = null, vo = null;
-function Km(e) {
+var no = null, go = null;
+function Wm(e) {
   vp(e, 0);
 }
 function fa(e) {
   var t = il(e);
   if (Pd(t)) return e;
 }
-function Wm(e, t) {
+function Um(e, t) {
   if (e === "change") return t;
 }
 var ip = !1;
-if (Rn) {
+if (An) {
   var Ha;
-  if (Rn) {
+  if (An) {
     var Ka = "oninput" in document;
     if (!Ka) {
       var lf = document.createElement("div");
@@ -1799,31 +1799,31 @@ if (Rn) {
   ip = Ha && (!document.documentMode || 9 < document.documentMode);
 }
 function of() {
-  no && (no.detachEvent("onpropertychange", ap), vo = no = null);
+  no && (no.detachEvent("onpropertychange", ap), go = no = null);
 }
 function ap(e) {
-  if (e.propertyName === "value" && fa(vo)) {
+  if (e.propertyName === "value" && fa(go)) {
     var t = [];
-    op(t, vo, e, Cu(e)), jd(Km, t);
+    op(t, go, e, Cu(e)), jd(Wm, t);
   }
 }
-function Um(e, t, n) {
-  e === "focusin" ? (of(), no = t, vo = n, no.attachEvent("onpropertychange", ap)) : e === "focusout" && of();
+function $m(e, t, n) {
+  e === "focusin" ? (of(), no = t, go = n, no.attachEvent("onpropertychange", ap)) : e === "focusout" && of();
 }
-function $m(e) {
-  if (e === "selectionchange" || e === "keyup" || e === "keydown") return fa(vo);
-}
-function Vm(e, t) {
-  if (e === "click") return fa(t);
+function Vm(e) {
+  if (e === "selectionchange" || e === "keyup" || e === "keydown") return fa(go);
 }
 function Qm(e, t) {
-  if (e === "input" || e === "change") return fa(t);
+  if (e === "click") return fa(t);
 }
 function Ym(e, t) {
+  if (e === "input" || e === "change") return fa(t);
+}
+function Gm(e, t) {
   return e === t && (e !== 0 || 1 / e === 1 / t) || e !== e && t !== t;
 }
-var fn = typeof Object.is == "function" ? Object.is : Ym;
-function go(e, t) {
+var fn = typeof Object.is == "function" ? Object.is : Gm;
+function yo(e, t) {
   if (fn(e, t)) return !0;
   if (typeof e != "object" || e === null || typeof t != "object" || t === null) return !1;
   var n = Object.keys(e), r = Object.keys(t);
@@ -1863,7 +1863,7 @@ function sp(e, t) {
   return e && t ? e === t ? !0 : e && e.nodeType === 3 ? !1 : t && t.nodeType === 3 ? sp(e, t.parentNode) : "contains" in e ? e.contains(t) : e.compareDocumentPosition ? !!(e.compareDocumentPosition(t) & 16) : !1 : !1;
 }
 function up() {
-  for (var e = window, t = Li(); t instanceof e.HTMLIFrameElement; ) {
+  for (var e = window, t = zi(); t instanceof e.HTMLIFrameElement; ) {
     try {
       var n = typeof t.contentWindow.location.href == "string";
     } catch {
@@ -1871,7 +1871,7 @@ function up() {
     }
     if (n) e = t.contentWindow;
     else break;
-    t = Li(e.document);
+    t = zi(e.document);
   }
   return t;
 }
@@ -1879,7 +1879,7 @@ function zu(e) {
   var t = e && e.nodeName && e.nodeName.toLowerCase();
   return t && (t === "input" && (e.type === "text" || e.type === "search" || e.type === "tel" || e.type === "url" || e.type === "password") || t === "textarea" || e.contentEditable === "true");
 }
-function Gm(e) {
+function Xm(e) {
   var t = up(), n = e.focusedElem, r = e.selectionRange;
   if (t !== n && n && n.ownerDocument && sp(n.ownerDocument.documentElement, n)) {
     if (r !== null && zu(n)) {
@@ -1899,17 +1899,17 @@ function Gm(e) {
     for (typeof n.focus == "function" && n.focus(), n = 0; n < t.length; n++) e = t[n], e.element.scrollLeft = e.left, e.element.scrollTop = e.top;
   }
 }
-var Xm = Rn && "documentMode" in document && 11 >= document.documentMode, ll = null, Is = null, ro = null, Ps = !1;
+var Jm = An && "documentMode" in document && 11 >= document.documentMode, ll = null, Is = null, ro = null, Ps = !1;
 function uf(e, t, n) {
   var r = n.window === n ? n.document : n.nodeType === 9 ? n : n.ownerDocument;
-  Ps || ll == null || ll !== Li(r) || (r = ll, "selectionStart" in r && zu(r) ? r = { start: r.selectionStart, end: r.selectionEnd } : (r = (r.ownerDocument && r.ownerDocument.defaultView || window).getSelection(), r = { anchorNode: r.anchorNode, anchorOffset: r.anchorOffset, focusNode: r.focusNode, focusOffset: r.focusOffset }), ro && go(ro, r) || (ro = r, r = ji(Is, "onSelect"), 0 < r.length && (t = new Fu("onSelect", "select", null, t, n), e.push({ event: t, listeners: r }), t.target = ll)));
+  Ps || ll == null || ll !== zi(r) || (r = ll, "selectionStart" in r && zu(r) ? r = { start: r.selectionStart, end: r.selectionEnd } : (r = (r.ownerDocument && r.ownerDocument.defaultView || window).getSelection(), r = { anchorNode: r.anchorNode, anchorOffset: r.anchorOffset, focusNode: r.focusNode, focusOffset: r.focusOffset }), ro && yo(ro, r) || (ro = r, r = Hi(Is, "onSelect"), 0 < r.length && (t = new bu("onSelect", "select", null, t, n), e.push({ event: t, listeners: r }), t.target = ll)));
 }
-function ti(e, t) {
+function ni(e, t) {
   var n = {};
   return n[e.toLowerCase()] = t.toLowerCase(), n["Webkit" + e] = "webkit" + t, n["Moz" + e] = "moz" + t, n;
 }
-var ol = { animationend: ti("Animation", "AnimationEnd"), animationiteration: ti("Animation", "AnimationIteration"), animationstart: ti("Animation", "AnimationStart"), transitionend: ti("Transition", "TransitionEnd") }, Wa = {}, cp = {};
-Rn && (cp = document.createElement("div").style, "AnimationEvent" in window || (delete ol.animationend.animation, delete ol.animationiteration.animation, delete ol.animationstart.animation), "TransitionEvent" in window || delete ol.transitionend.transition);
+var ol = { animationend: ni("Animation", "AnimationEnd"), animationiteration: ni("Animation", "AnimationIteration"), animationstart: ni("Animation", "AnimationStart"), transitionend: ni("Transition", "TransitionEnd") }, Wa = {}, cp = {};
+An && (cp = document.createElement("div").style, "AnimationEvent" in window || (delete ol.animationend.animation, delete ol.animationiteration.animation, delete ol.animationstart.animation), "TransitionEvent" in window || delete ol.transitionend.transition);
 function da(e) {
   if (Wa[e]) return Wa[e];
   if (!ol[e]) return e;
@@ -1922,8 +1922,8 @@ function yr(e, t) {
   mp.set(e, t), $r(t, [e]);
 }
 for (var Ua = 0; Ua < cf.length; Ua++) {
-  var $a = cf[Ua], Jm = $a.toLowerCase(), Zm = $a[0].toUpperCase() + $a.slice(1);
-  yr(Jm, "on" + Zm);
+  var $a = cf[Ua], Zm = $a.toLowerCase(), qm = $a[0].toUpperCase() + $a.slice(1);
+  yr(Zm, "on" + qm);
 }
 yr(fp, "onAnimationEnd");
 yr(dp, "onAnimationIteration");
@@ -1942,10 +1942,10 @@ $r("onBeforeInput", ["compositionend", "keypress", "textInput", "paste"]);
 $r("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" "));
 $r("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" "));
 $r("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
-var Jl = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), qm = new Set("cancel close invalid load scroll toggle".split(" ").concat(Jl));
+var Jl = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), ev = new Set("cancel close invalid load scroll toggle".split(" ").concat(Jl));
 function ff(e, t, n) {
   var r = e.type || "unknown-event";
-  e.currentTarget = n, J0(r, t, void 0, e), e.currentTarget = null;
+  e.currentTarget = n, Z0(r, t, void 0, e), e.currentTarget = null;
 }
 function vp(e, t) {
   t = (t & 4) !== 0;
@@ -1965,7 +1965,7 @@ function vp(e, t) {
       }
     }
   }
-  if (Di) throw e = Ts, Di = !1, Ts = null, e;
+  if (Bi) throw e = Ts, Bi = !1, Ts = null, e;
 }
 function Me(e, t) {
   var n = t[zs];
@@ -1977,23 +1977,23 @@ function Va(e, t, n) {
   var r = 0;
   t && (r |= 4), gp(n, e, r, t);
 }
-var ni = "_reactListening" + Math.random().toString(36).slice(2);
-function yo(e) {
-  if (!e[ni]) {
-    e[ni] = !0, Td.forEach(function(n) {
-      n !== "selectionchange" && (qm.has(n) || Va(n, !1, e), Va(n, !0, e));
+var ri = "_reactListening" + Math.random().toString(36).slice(2);
+function xo(e) {
+  if (!e[ri]) {
+    e[ri] = !0, Td.forEach(function(n) {
+      n !== "selectionchange" && (ev.has(n) || Va(n, !1, e), Va(n, !0, e));
     });
     var t = e.nodeType === 9 ? e : e.ownerDocument;
-    t === null || t[ni] || (t[ni] = !0, Va("selectionchange", !1, t));
+    t === null || t[ri] || (t[ri] = !0, Va("selectionchange", !1, t));
   }
 }
 function gp(e, t, n, r) {
   switch (ep(t)) {
     case 1:
-      var l = pm;
+      var l = hm;
       break;
     case 4:
-      l = hm;
+      l = mm;
       break;
     default:
       l = Pu;
@@ -2014,7 +2014,7 @@ function Qa(e, t, n, r, l) {
         i = i.return;
       }
       for (; a !== null; ) {
-        if (i = br(a), i === null) return;
+        if (i = Fr(a), i === null) return;
         if (s = i.tag, s === 5 || s === 6) {
           r = o = i;
           continue e;
@@ -2025,17 +2025,17 @@ function Qa(e, t, n, r, l) {
     r = r.return;
   }
   jd(function() {
-    var u = o, d = Cu(n), f = [];
+    var u = o, p = Cu(n), f = [];
     e: {
       var c = mp.get(e);
       if (c !== void 0) {
-        var h = Fu, g = e;
+        var h = bu, g = e;
         switch (e) {
           case "keypress":
-            if (xi(n) === 0) break e;
+            if (wi(n) === 0) break e;
           case "keydown":
           case "keyup":
-            h = Pm;
+            h = Fm;
             break;
           case "focusin":
             g = "focus", h = ja;
@@ -2067,32 +2067,32 @@ function Qa(e, t, n, r, l) {
           case "dragover":
           case "dragstart":
           case "drop":
-            h = gm;
+            h = ym;
             break;
           case "touchcancel":
           case "touchend":
           case "touchmove":
           case "touchstart":
-            h = Nm;
+            h = Lm;
             break;
           case fp:
           case dp:
           case pp:
-            h = wm;
+            h = km;
             break;
           case hp:
-            h = zm;
+            h = Dm;
             break;
           case "scroll":
-            h = mm;
+            h = vm;
             break;
           case "wheel":
-            h = Bm;
+            h = Rm;
             break;
           case "copy":
           case "cut":
           case "paste":
-            h = Sm;
+            h = Em;
             break;
           case "gotpointercapture":
           case "lostpointercapture":
@@ -2104,46 +2104,46 @@ function Qa(e, t, n, r, l) {
           case "pointerup":
             h = ef;
         }
-        var m = (t & 4) !== 0, x = !m && e === "scroll", v = m ? c !== null ? c + "Capture" : null : c;
+        var m = (t & 4) !== 0, w = !m && e === "scroll", v = m ? c !== null ? c + "Capture" : null : c;
         m = [];
-        for (var p = u, y; p !== null; ) {
-          y = p;
-          var w = y.stateNode;
-          if (y.tag === 5 && w !== null && (y = w, v !== null && (w = fo(p, v), w != null && m.push(xo(p, w, y)))), x) break;
-          p = p.return;
+        for (var d = u, y; d !== null; ) {
+          y = d;
+          var x = y.stateNode;
+          if (y.tag === 5 && x !== null && (y = x, v !== null && (x = po(d, v), x != null && m.push(wo(d, x, y)))), w) break;
+          d = d.return;
         }
-        0 < m.length && (c = new h(c, g, null, n, d), f.push({ event: c, listeners: m }));
+        0 < m.length && (c = new h(c, g, null, n, p), f.push({ event: c, listeners: m }));
       }
     }
     if (!(t & 7)) {
       e: {
-        if (c = e === "mouseover" || e === "pointerover", h = e === "mouseout" || e === "pointerout", c && n !== ks && (g = n.relatedTarget || n.fromElement) && (br(g) || g[An])) break e;
-        if ((h || c) && (c = d.window === d ? d : (c = d.ownerDocument) ? c.defaultView || c.parentWindow : window, h ? (g = n.relatedTarget || n.toElement, h = u, g = g ? br(g) : null, g !== null && (x = Vr(g), g !== x || g.tag !== 5 && g.tag !== 6) && (g = null)) : (h = null, g = u), h !== g)) {
-          if (m = Zc, w = "onMouseLeave", v = "onMouseEnter", p = "mouse", (e === "pointerout" || e === "pointerover") && (m = ef, w = "onPointerLeave", v = "onPointerEnter", p = "pointer"), x = h == null ? c : il(h), y = g == null ? c : il(g), c = new m(w, p + "leave", h, n, d), c.target = x, c.relatedTarget = y, w = null, br(d) === u && (m = new m(v, p + "enter", g, n, d), m.target = y, m.relatedTarget = x, w = m), x = w, h && g) t: {
-            for (m = h, v = g, p = 0, y = m; y; y = Zr(y)) p++;
-            for (y = 0, w = v; w; w = Zr(w)) y++;
-            for (; 0 < p - y; ) m = Zr(m), p--;
-            for (; 0 < y - p; ) v = Zr(v), y--;
-            for (; p--; ) {
+        if (c = e === "mouseover" || e === "pointerover", h = e === "mouseout" || e === "pointerout", c && n !== ks && (g = n.relatedTarget || n.fromElement) && (Fr(g) || g[On])) break e;
+        if ((h || c) && (c = p.window === p ? p : (c = p.ownerDocument) ? c.defaultView || c.parentWindow : window, h ? (g = n.relatedTarget || n.toElement, h = u, g = g ? Fr(g) : null, g !== null && (w = Vr(g), g !== w || g.tag !== 5 && g.tag !== 6) && (g = null)) : (h = null, g = u), h !== g)) {
+          if (m = Zc, x = "onMouseLeave", v = "onMouseEnter", d = "mouse", (e === "pointerout" || e === "pointerover") && (m = ef, x = "onPointerLeave", v = "onPointerEnter", d = "pointer"), w = h == null ? c : il(h), y = g == null ? c : il(g), c = new m(x, d + "leave", h, n, p), c.target = w, c.relatedTarget = y, x = null, Fr(p) === u && (m = new m(v, d + "enter", g, n, p), m.target = y, m.relatedTarget = w, x = m), w = x, h && g) t: {
+            for (m = h, v = g, d = 0, y = m; y; y = Zr(y)) d++;
+            for (y = 0, x = v; x; x = Zr(x)) y++;
+            for (; 0 < d - y; ) m = Zr(m), d--;
+            for (; 0 < y - d; ) v = Zr(v), y--;
+            for (; d--; ) {
               if (m === v || v !== null && m === v.alternate) break t;
               m = Zr(m), v = Zr(v);
             }
             m = null;
           }
           else m = null;
-          h !== null && df(f, c, h, m, !1), g !== null && x !== null && df(f, x, g, m, !0);
+          h !== null && df(f, c, h, m, !1), g !== null && w !== null && df(f, w, g, m, !0);
         }
       }
       e: {
-        if (c = u ? il(u) : window, h = c.nodeName && c.nodeName.toLowerCase(), h === "select" || h === "input" && c.type === "file") var C = Wm;
-        else if (rf(c)) if (ip) C = Qm;
+        if (c = u ? il(u) : window, h = c.nodeName && c.nodeName.toLowerCase(), h === "select" || h === "input" && c.type === "file") var C = Um;
+        else if (rf(c)) if (ip) C = Ym;
         else {
-          C = $m;
-          var S = Um;
+          C = Vm;
+          var S = $m;
         }
-        else (h = c.nodeName) && h.toLowerCase() === "input" && (c.type === "checkbox" || c.type === "radio") && (C = Vm);
+        else (h = c.nodeName) && h.toLowerCase() === "input" && (c.type === "checkbox" || c.type === "radio") && (C = Qm);
         if (C && (C = C(e, u))) {
-          op(f, C, n, d);
+          op(f, C, n, p);
           break e;
         }
         S && S(e, c, u), e === "focusout" && (S = c._wrapperState) && S.controlled && c.type === "number" && vs(c, "number", c.value);
@@ -2161,13 +2161,13 @@ function Qa(e, t, n, r, l) {
         case "contextmenu":
         case "mouseup":
         case "dragend":
-          Ps = !1, uf(f, n, d);
+          Ps = !1, uf(f, n, p);
           break;
         case "selectionchange":
-          if (Xm) break;
+          if (Jm) break;
         case "keydown":
         case "keyup":
-          uf(f, n, d);
+          uf(f, n, p);
       }
       var T;
       if (Lu) e: {
@@ -2185,18 +2185,18 @@ function Qa(e, t, n, r, l) {
         _ = void 0;
       }
       else rl ? rp(e, n) && (_ = "onCompositionEnd") : e === "keydown" && n.keyCode === 229 && (_ = "onCompositionStart");
-      _ && (np && n.locale !== "ko" && (rl || _ !== "onCompositionStart" ? _ === "onCompositionEnd" && rl && (T = tp()) : (lr = d, bu = "value" in lr ? lr.value : lr.textContent, rl = !0)), S = ji(u, _), 0 < S.length && (_ = new qc(_, e, null, n, d), f.push({ event: _, listeners: S }), T ? _.data = T : (T = lp(n), T !== null && (_.data = T)))), (T = Am ? Om(e, n) : jm(e, n)) && (u = ji(u, "onBeforeInput"), 0 < u.length && (d = new qc("onBeforeInput", "beforeinput", null, n, d), f.push({ event: d, listeners: u }), d.data = T));
+      _ && (np && n.locale !== "ko" && (rl || _ !== "onCompositionStart" ? _ === "onCompositionEnd" && rl && (T = tp()) : (lr = p, Fu = "value" in lr ? lr.value : lr.textContent, rl = !0)), S = Hi(u, _), 0 < S.length && (_ = new qc(_, e, null, n, p), f.push({ event: _, listeners: S }), T ? _.data = T : (T = lp(n), T !== null && (_.data = T)))), (T = Om ? jm(e, n) : Hm(e, n)) && (u = Hi(u, "onBeforeInput"), 0 < u.length && (p = new qc("onBeforeInput", "beforeinput", null, n, p), f.push({ event: p, listeners: u }), p.data = T));
     }
     vp(f, t);
   });
 }
-function xo(e, t, n) {
+function wo(e, t, n) {
   return { instance: e, listener: t, currentTarget: n };
 }
-function ji(e, t) {
+function Hi(e, t) {
   for (var n = t + "Capture", r = []; e !== null; ) {
     var l = e, o = l.stateNode;
-    l.tag === 5 && o !== null && (l = o, o = fo(e, n), o != null && r.unshift(xo(e, o, l)), o = fo(e, t), o != null && r.push(xo(e, o, l))), e = e.return;
+    l.tag === 5 && o !== null && (l = o, o = po(e, n), o != null && r.unshift(wo(e, o, l)), o = po(e, t), o != null && r.push(wo(e, o, l))), e = e.return;
   }
   return r;
 }
@@ -2211,28 +2211,28 @@ function df(e, t, n, r, l) {
   for (var o = t._reactName, i = []; n !== null && n !== r; ) {
     var a = n, s = a.alternate, u = a.stateNode;
     if (s !== null && s === r) break;
-    a.tag === 5 && u !== null && (a = u, l ? (s = fo(n, o), s != null && i.unshift(xo(n, s, a))) : l || (s = fo(n, o), s != null && i.push(xo(n, s, a)))), n = n.return;
+    a.tag === 5 && u !== null && (a = u, l ? (s = po(n, o), s != null && i.unshift(wo(n, s, a))) : l || (s = po(n, o), s != null && i.push(wo(n, s, a)))), n = n.return;
   }
   i.length !== 0 && e.push({ event: t, listeners: i });
 }
-var ev = /\r\n?/g, tv = /\u0000|\uFFFD/g;
+var tv = /\r\n?/g, nv = /\u0000|\uFFFD/g;
 function pf(e) {
-  return (typeof e == "string" ? e : "" + e).replace(ev, `
-`).replace(tv, "");
+  return (typeof e == "string" ? e : "" + e).replace(tv, `
+`).replace(nv, "");
 }
-function ri(e, t, n) {
+function li(e, t, n) {
   if (t = pf(t), pf(e) !== t && n) throw Error(z(425));
 }
-function Hi() {
+function Ki() {
 }
-var bs = null, Fs = null;
+var Fs = null, bs = null;
 function Ns(e, t) {
   return e === "textarea" || e === "noscript" || typeof t.children == "string" || typeof t.children == "number" || typeof t.dangerouslySetInnerHTML == "object" && t.dangerouslySetInnerHTML !== null && t.dangerouslySetInnerHTML.__html != null;
 }
-var Ls = typeof setTimeout == "function" ? setTimeout : void 0, nv = typeof clearTimeout == "function" ? clearTimeout : void 0, hf = typeof Promise == "function" ? Promise : void 0, rv = typeof queueMicrotask == "function" ? queueMicrotask : typeof hf < "u" ? function(e) {
-  return hf.resolve(null).then(e).catch(lv);
+var Ls = typeof setTimeout == "function" ? setTimeout : void 0, rv = typeof clearTimeout == "function" ? clearTimeout : void 0, hf = typeof Promise == "function" ? Promise : void 0, lv = typeof queueMicrotask == "function" ? queueMicrotask : typeof hf < "u" ? function(e) {
+  return hf.resolve(null).then(e).catch(ov);
 } : Ls;
-function lv(e) {
+function ov(e) {
   setTimeout(function() {
     throw e;
   });
@@ -2243,14 +2243,14 @@ function Ya(e, t) {
     var l = n.nextSibling;
     if (e.removeChild(n), l && l.nodeType === 8) if (n = l.data, n === "/$") {
       if (r === 0) {
-        e.removeChild(l), mo(t);
+        e.removeChild(l), vo(t);
         return;
       }
       r--;
     } else n !== "$" && n !== "$?" && n !== "$!" || r++;
     n = l;
   } while (n);
-  mo(t);
+  vo(t);
 }
 function cr(e) {
   for (; e != null; e = e.nextSibling) {
@@ -2277,12 +2277,12 @@ function mf(e) {
   }
   return null;
 }
-var Nl = Math.random().toString(36).slice(2), gn = "__reactFiber$" + Nl, wo = "__reactProps$" + Nl, An = "__reactContainer$" + Nl, zs = "__reactEvents$" + Nl, ov = "__reactListeners$" + Nl, iv = "__reactHandles$" + Nl;
-function br(e) {
+var Nl = Math.random().toString(36).slice(2), gn = "__reactFiber$" + Nl, ko = "__reactProps$" + Nl, On = "__reactContainer$" + Nl, zs = "__reactEvents$" + Nl, iv = "__reactListeners$" + Nl, av = "__reactHandles$" + Nl;
+function Fr(e) {
   var t = e[gn];
   if (t) return t;
   for (var n = e.parentNode; n; ) {
-    if (t = n[An] || n[gn]) {
+    if (t = n[On] || n[gn]) {
       if (n = t.alternate, t.child !== null || n !== null && n.child !== null) for (e = mf(e); e !== null; ) {
         if (n = e[gn]) return n;
         e = mf(e);
@@ -2293,15 +2293,15 @@ function br(e) {
   }
   return null;
 }
-function Ao(e) {
-  return e = e[gn] || e[An], !e || e.tag !== 5 && e.tag !== 6 && e.tag !== 13 && e.tag !== 3 ? null : e;
+function Oo(e) {
+  return e = e[gn] || e[On], !e || e.tag !== 5 && e.tag !== 6 && e.tag !== 13 && e.tag !== 3 ? null : e;
 }
 function il(e) {
   if (e.tag === 5 || e.tag === 6) return e.stateNode;
   throw Error(z(33));
 }
 function pa(e) {
-  return e[wo] || null;
+  return e[ko] || null;
 }
 var Ds = [], al = -1;
 function xr(e) {
@@ -2313,7 +2313,7 @@ function Ie(e) {
 function Te(e, t) {
   al++, Ds[al] = e.current, e.current = t;
 }
-var vr = {}, ht = xr(vr), bt = xr(!1), Ar = vr;
+var vr = {}, mt = xr(vr), Ft = xr(!1), Ar = vr;
 function El(e, t) {
   var n = e.type.contextTypes;
   if (!n) return vr;
@@ -2323,83 +2323,83 @@ function El(e, t) {
   for (o in n) l[o] = t[o];
   return r && (e = e.stateNode, e.__reactInternalMemoizedUnmaskedChildContext = t, e.__reactInternalMemoizedMaskedChildContext = l), l;
 }
-function Ft(e) {
+function bt(e) {
   return e = e.childContextTypes, e != null;
 }
-function Ki() {
-  Ie(bt), Ie(ht);
+function Wi() {
+  Ie(Ft), Ie(mt);
 }
 function vf(e, t, n) {
-  if (ht.current !== vr) throw Error(z(168));
-  Te(ht, t), Te(bt, n);
+  if (mt.current !== vr) throw Error(z(168));
+  Te(mt, t), Te(Ft, n);
 }
 function yp(e, t, n) {
   var r = e.stateNode;
   if (t = t.childContextTypes, typeof r.getChildContext != "function") return n;
   r = r.getChildContext();
-  for (var l in r) if (!(l in t)) throw Error(z(108, U0(e) || "Unknown", l));
+  for (var l in r) if (!(l in t)) throw Error(z(108, $0(e) || "Unknown", l));
   return Re({}, n, r);
 }
-function Wi(e) {
-  return e = (e = e.stateNode) && e.__reactInternalMemoizedMergedChildContext || vr, Ar = ht.current, Te(ht, e), Te(bt, bt.current), !0;
+function Ui(e) {
+  return e = (e = e.stateNode) && e.__reactInternalMemoizedMergedChildContext || vr, Ar = mt.current, Te(mt, e), Te(Ft, Ft.current), !0;
 }
 function gf(e, t, n) {
   var r = e.stateNode;
   if (!r) throw Error(z(169));
-  n ? (e = yp(e, t, Ar), r.__reactInternalMemoizedMergedChildContext = e, Ie(bt), Ie(ht), Te(ht, e)) : Ie(bt), Te(bt, n);
+  n ? (e = yp(e, t, Ar), r.__reactInternalMemoizedMergedChildContext = e, Ie(Ft), Ie(mt), Te(mt, e)) : Ie(Ft), Te(Ft, n);
 }
-var Tn = null, ha = !1, Ga = !1;
+var Cn = null, ha = !1, Ga = !1;
 function xp(e) {
-  Tn === null ? Tn = [e] : Tn.push(e);
+  Cn === null ? Cn = [e] : Cn.push(e);
 }
-function av(e) {
+function sv(e) {
   ha = !0, xp(e);
 }
 function wr() {
-  if (!Ga && Tn !== null) {
+  if (!Ga && Cn !== null) {
     Ga = !0;
     var e = 0, t = ye;
     try {
-      var n = Tn;
+      var n = Cn;
       for (ye = 1; e < n.length; e++) {
         var r = n[e];
         do
           r = r(!0);
         while (r !== null);
       }
-      Tn = null, ha = !1;
+      Cn = null, ha = !1;
     } catch (l) {
-      throw Tn !== null && (Tn = Tn.slice(e + 1)), Ud(_u, wr), l;
+      throw Cn !== null && (Cn = Cn.slice(e + 1)), Ud(_u, wr), l;
     } finally {
       ye = t, Ga = !1;
     }
   }
   return null;
 }
-var sl = [], ul = 0, Ui = null, $i = 0, Gt = [], Xt = 0, Or = null, _n = 1, Mn = "";
+var sl = [], ul = 0, $i = null, Vi = 0, Gt = [], Xt = 0, Or = null, Mn = 1, In = "";
 function _r(e, t) {
-  sl[ul++] = $i, sl[ul++] = Ui, Ui = e, $i = t;
+  sl[ul++] = Vi, sl[ul++] = $i, $i = e, Vi = t;
 }
 function wp(e, t, n) {
-  Gt[Xt++] = _n, Gt[Xt++] = Mn, Gt[Xt++] = Or, Or = e;
-  var r = _n;
-  e = Mn;
+  Gt[Xt++] = Mn, Gt[Xt++] = In, Gt[Xt++] = Or, Or = e;
+  var r = Mn;
+  e = In;
   var l = 32 - un(r) - 1;
   r &= ~(1 << l), n += 1;
   var o = 32 - un(t) + l;
   if (30 < o) {
     var i = l - l % 5;
-    o = (r & (1 << i) - 1).toString(32), r >>= i, l -= i, _n = 1 << 32 - un(t) + l | n << l | r, Mn = o + e;
-  } else _n = 1 << o | n << l | r, Mn = e;
+    o = (r & (1 << i) - 1).toString(32), r >>= i, l -= i, Mn = 1 << 32 - un(t) + l | n << l | r, In = o + e;
+  } else Mn = 1 << o | n << l | r, In = e;
 }
 function Du(e) {
   e.return !== null && (_r(e, 1), wp(e, 1, 0));
 }
 function Bu(e) {
-  for (; e === Ui; ) Ui = sl[--ul], sl[ul] = null, $i = sl[--ul], sl[ul] = null;
-  for (; e === Or; ) Or = Gt[--Xt], Gt[Xt] = null, Mn = Gt[--Xt], Gt[Xt] = null, _n = Gt[--Xt], Gt[Xt] = null;
+  for (; e === $i; ) $i = sl[--ul], sl[ul] = null, Vi = sl[--ul], sl[ul] = null;
+  for (; e === Or; ) Or = Gt[--Xt], Gt[Xt] = null, In = Gt[--Xt], Gt[Xt] = null, Mn = Gt[--Xt], Gt[Xt] = null;
 }
-var jt = null, Ot = null, Fe = !1, sn = null;
+var jt = null, Ot = null, be = !1, sn = null;
 function kp(e, t) {
   var n = Jt(5, null, null, 0);
   n.elementType = "DELETED", n.stateNode = t, n.return = e, t = e.deletions, t === null ? (e.deletions = [n], e.flags |= 16) : t.push(n);
@@ -2412,7 +2412,7 @@ function yf(e, t) {
     case 6:
       return t = e.pendingProps === "" || t.nodeType !== 3 ? null : t, t !== null ? (e.stateNode = t, jt = e, Ot = null, !0) : !1;
     case 13:
-      return t = t.nodeType !== 8 ? null : t, t !== null ? (n = Or !== null ? { id: _n, overflow: Mn } : null, e.memoizedState = { dehydrated: t, treeContext: n, retryLane: 1073741824 }, n = Jt(18, null, null, 0), n.stateNode = t, n.return = e, e.child = n, jt = e, Ot = null, !0) : !1;
+      return t = t.nodeType !== 8 ? null : t, t !== null ? (n = Or !== null ? { id: Mn, overflow: In } : null, e.memoizedState = { dehydrated: t, treeContext: n, retryLane: 1073741824 }, n = Jt(18, null, null, 0), n.stateNode = t, n.return = e, e.child = n, jt = e, Ot = null, !0) : !1;
     default:
       return !1;
   }
@@ -2421,7 +2421,7 @@ function Bs(e) {
   return (e.mode & 1) !== 0 && (e.flags & 128) === 0;
 }
 function Rs(e) {
-  if (Fe) {
+  if (be) {
     var t = Ot;
     if (t) {
       var n = t;
@@ -2429,11 +2429,11 @@ function Rs(e) {
         if (Bs(e)) throw Error(z(418));
         t = cr(n.nextSibling);
         var r = jt;
-        t && yf(e, t) ? kp(r, n) : (e.flags = e.flags & -4097 | 2, Fe = !1, jt = e);
+        t && yf(e, t) ? kp(r, n) : (e.flags = e.flags & -4097 | 2, be = !1, jt = e);
       }
     } else {
       if (Bs(e)) throw Error(z(418));
-      e.flags = e.flags & -4097 | 2, Fe = !1, jt = e;
+      e.flags = e.flags & -4097 | 2, be = !1, jt = e;
     }
   }
 }
@@ -2441,9 +2441,9 @@ function xf(e) {
   for (e = e.return; e !== null && e.tag !== 5 && e.tag !== 3 && e.tag !== 13; ) e = e.return;
   jt = e;
 }
-function li(e) {
+function oi(e) {
   if (e !== jt) return !1;
-  if (!Fe) return xf(e), Fe = !0, !1;
+  if (!be) return xf(e), be = !0, !1;
   var t;
   if ((t = e.tag !== 3) && !(t = e.tag !== 5) && (t = e.type, t = t !== "head" && t !== "body" && !Ns(e.type, e.memoizedProps)), t && (t = Ot)) {
     if (Bs(e)) throw Sp(), Error(z(418));
@@ -2474,12 +2474,12 @@ function Sp() {
   for (var e = Ot; e; ) e = cr(e.nextSibling);
 }
 function Tl() {
-  Ot = jt = null, Fe = !1;
+  Ot = jt = null, be = !1;
 }
 function Ru(e) {
   sn === null ? sn = [e] : sn.push(e);
 }
-var sv = Wn.ReactCurrentBatchConfig;
+var uv = Wn.ReactCurrentBatchConfig;
 function Kl(e, t, n) {
   if (e = n.ref, e !== null && typeof e != "function" && typeof e != "object") {
     if (n._owner) {
@@ -2499,7 +2499,7 @@ function Kl(e, t, n) {
   }
   return e;
 }
-function oi(e, t) {
+function ii(e, t) {
   throw e = Object.prototype.toString.call(t), Error(z(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e));
 }
 function wf(e) {
@@ -2507,159 +2507,159 @@ function wf(e) {
   return t(e._payload);
 }
 function Ep(e) {
-  function t(v, p) {
+  function t(v, d) {
     if (e) {
       var y = v.deletions;
-      y === null ? (v.deletions = [p], v.flags |= 16) : y.push(p);
+      y === null ? (v.deletions = [d], v.flags |= 16) : y.push(d);
     }
   }
-  function n(v, p) {
+  function n(v, d) {
     if (!e) return null;
-    for (; p !== null; ) t(v, p), p = p.sibling;
+    for (; d !== null; ) t(v, d), d = d.sibling;
     return null;
   }
-  function r(v, p) {
-    for (v = /* @__PURE__ */ new Map(); p !== null; ) p.key !== null ? v.set(p.key, p) : v.set(p.index, p), p = p.sibling;
+  function r(v, d) {
+    for (v = /* @__PURE__ */ new Map(); d !== null; ) d.key !== null ? v.set(d.key, d) : v.set(d.index, d), d = d.sibling;
     return v;
   }
-  function l(v, p) {
-    return v = hr(v, p), v.index = 0, v.sibling = null, v;
+  function l(v, d) {
+    return v = hr(v, d), v.index = 0, v.sibling = null, v;
   }
-  function o(v, p, y) {
-    return v.index = y, e ? (y = v.alternate, y !== null ? (y = y.index, y < p ? (v.flags |= 2, p) : y) : (v.flags |= 2, p)) : (v.flags |= 1048576, p);
+  function o(v, d, y) {
+    return v.index = y, e ? (y = v.alternate, y !== null ? (y = y.index, y < d ? (v.flags |= 2, d) : y) : (v.flags |= 2, d)) : (v.flags |= 1048576, d);
   }
   function i(v) {
     return e && v.alternate === null && (v.flags |= 2), v;
   }
-  function a(v, p, y, w) {
-    return p === null || p.tag !== 6 ? (p = ns(y, v.mode, w), p.return = v, p) : (p = l(p, y), p.return = v, p);
+  function a(v, d, y, x) {
+    return d === null || d.tag !== 6 ? (d = ns(y, v.mode, x), d.return = v, d) : (d = l(d, y), d.return = v, d);
   }
-  function s(v, p, y, w) {
+  function s(v, d, y, x) {
     var C = y.type;
-    return C === nl ? d(v, p, y.props.children, w, y.key) : p !== null && (p.elementType === C || typeof C == "object" && C !== null && C.$$typeof === qn && wf(C) === p.type) ? (w = l(p, y.props), w.ref = Kl(v, p, y), w.return = v, w) : (w = _i(y.type, y.key, y.props, null, v.mode, w), w.ref = Kl(v, p, y), w.return = v, w);
+    return C === nl ? p(v, d, y.props.children, x, y.key) : d !== null && (d.elementType === C || typeof C == "object" && C !== null && C.$$typeof === qn && wf(C) === d.type) ? (x = l(d, y.props), x.ref = Kl(v, d, y), x.return = v, x) : (x = Mi(y.type, y.key, y.props, null, v.mode, x), x.ref = Kl(v, d, y), x.return = v, x);
   }
-  function u(v, p, y, w) {
-    return p === null || p.tag !== 4 || p.stateNode.containerInfo !== y.containerInfo || p.stateNode.implementation !== y.implementation ? (p = rs(y, v.mode, w), p.return = v, p) : (p = l(p, y.children || []), p.return = v, p);
+  function u(v, d, y, x) {
+    return d === null || d.tag !== 4 || d.stateNode.containerInfo !== y.containerInfo || d.stateNode.implementation !== y.implementation ? (d = rs(y, v.mode, x), d.return = v, d) : (d = l(d, y.children || []), d.return = v, d);
   }
-  function d(v, p, y, w, C) {
-    return p === null || p.tag !== 7 ? (p = Dr(y, v.mode, w, C), p.return = v, p) : (p = l(p, y), p.return = v, p);
+  function p(v, d, y, x, C) {
+    return d === null || d.tag !== 7 ? (d = Dr(y, v.mode, x, C), d.return = v, d) : (d = l(d, y), d.return = v, d);
   }
-  function f(v, p, y) {
-    if (typeof p == "string" && p !== "" || typeof p == "number") return p = ns("" + p, v.mode, y), p.return = v, p;
-    if (typeof p == "object" && p !== null) {
-      switch (p.$$typeof) {
-        case Yo:
-          return y = _i(p.type, p.key, p.props, null, v.mode, y), y.ref = Kl(v, null, p), y.return = v, y;
+  function f(v, d, y) {
+    if (typeof d == "string" && d !== "" || typeof d == "number") return d = ns("" + d, v.mode, y), d.return = v, d;
+    if (typeof d == "object" && d !== null) {
+      switch (d.$$typeof) {
+        case Go:
+          return y = Mi(d.type, d.key, d.props, null, v.mode, y), y.ref = Kl(v, null, d), y.return = v, y;
         case tl:
-          return p = rs(p, v.mode, y), p.return = v, p;
+          return d = rs(d, v.mode, y), d.return = v, d;
         case qn:
-          var w = p._init;
-          return f(v, w(p._payload), y);
+          var x = d._init;
+          return f(v, x(d._payload), y);
       }
-      if (Gl(p) || Rl(p)) return p = Dr(p, v.mode, y, null), p.return = v, p;
-      oi(v, p);
+      if (Gl(d) || Rl(d)) return d = Dr(d, v.mode, y, null), d.return = v, d;
+      ii(v, d);
     }
     return null;
   }
-  function c(v, p, y, w) {
-    var C = p !== null ? p.key : null;
-    if (typeof y == "string" && y !== "" || typeof y == "number") return C !== null ? null : a(v, p, "" + y, w);
+  function c(v, d, y, x) {
+    var C = d !== null ? d.key : null;
+    if (typeof y == "string" && y !== "" || typeof y == "number") return C !== null ? null : a(v, d, "" + y, x);
     if (typeof y == "object" && y !== null) {
       switch (y.$$typeof) {
-        case Yo:
-          return y.key === C ? s(v, p, y, w) : null;
+        case Go:
+          return y.key === C ? s(v, d, y, x) : null;
         case tl:
-          return y.key === C ? u(v, p, y, w) : null;
+          return y.key === C ? u(v, d, y, x) : null;
         case qn:
           return C = y._init, c(
             v,
-            p,
+            d,
             C(y._payload),
-            w
+            x
           );
       }
-      if (Gl(y) || Rl(y)) return C !== null ? null : d(v, p, y, w, null);
-      oi(v, y);
+      if (Gl(y) || Rl(y)) return C !== null ? null : p(v, d, y, x, null);
+      ii(v, y);
     }
     return null;
   }
-  function h(v, p, y, w, C) {
-    if (typeof w == "string" && w !== "" || typeof w == "number") return v = v.get(y) || null, a(p, v, "" + w, C);
-    if (typeof w == "object" && w !== null) {
-      switch (w.$$typeof) {
-        case Yo:
-          return v = v.get(w.key === null ? y : w.key) || null, s(p, v, w, C);
+  function h(v, d, y, x, C) {
+    if (typeof x == "string" && x !== "" || typeof x == "number") return v = v.get(y) || null, a(d, v, "" + x, C);
+    if (typeof x == "object" && x !== null) {
+      switch (x.$$typeof) {
+        case Go:
+          return v = v.get(x.key === null ? y : x.key) || null, s(d, v, x, C);
         case tl:
-          return v = v.get(w.key === null ? y : w.key) || null, u(p, v, w, C);
+          return v = v.get(x.key === null ? y : x.key) || null, u(d, v, x, C);
         case qn:
-          var S = w._init;
-          return h(v, p, y, S(w._payload), C);
+          var S = x._init;
+          return h(v, d, y, S(x._payload), C);
       }
-      if (Gl(w) || Rl(w)) return v = v.get(y) || null, d(p, v, w, C, null);
-      oi(p, w);
+      if (Gl(x) || Rl(x)) return v = v.get(y) || null, p(d, v, x, C, null);
+      ii(d, x);
     }
     return null;
   }
-  function g(v, p, y, w) {
-    for (var C = null, S = null, T = p, _ = p = 0, F = null; T !== null && _ < y.length; _++) {
-      T.index > _ ? (F = T, T = null) : F = T.sibling;
-      var I = c(v, T, y[_], w);
+  function g(v, d, y, x) {
+    for (var C = null, S = null, T = d, _ = d = 0, b = null; T !== null && _ < y.length; _++) {
+      T.index > _ ? (b = T, T = null) : b = T.sibling;
+      var I = c(v, T, y[_], x);
       if (I === null) {
-        T === null && (T = F);
+        T === null && (T = b);
         break;
       }
-      e && T && I.alternate === null && t(v, T), p = o(I, p, _), S === null ? C = I : S.sibling = I, S = I, T = F;
+      e && T && I.alternate === null && t(v, T), d = o(I, d, _), S === null ? C = I : S.sibling = I, S = I, T = b;
     }
-    if (_ === y.length) return n(v, T), Fe && _r(v, _), C;
+    if (_ === y.length) return n(v, T), be && _r(v, _), C;
     if (T === null) {
-      for (; _ < y.length; _++) T = f(v, y[_], w), T !== null && (p = o(T, p, _), S === null ? C = T : S.sibling = T, S = T);
-      return Fe && _r(v, _), C;
+      for (; _ < y.length; _++) T = f(v, y[_], x), T !== null && (d = o(T, d, _), S === null ? C = T : S.sibling = T, S = T);
+      return be && _r(v, _), C;
     }
-    for (T = r(v, T); _ < y.length; _++) F = h(T, v, _, y[_], w), F !== null && (e && F.alternate !== null && T.delete(F.key === null ? _ : F.key), p = o(F, p, _), S === null ? C = F : S.sibling = F, S = F);
+    for (T = r(v, T); _ < y.length; _++) b = h(T, v, _, y[_], x), b !== null && (e && b.alternate !== null && T.delete(b.key === null ? _ : b.key), d = o(b, d, _), S === null ? C = b : S.sibling = b, S = b);
     return e && T.forEach(function(k) {
       return t(v, k);
-    }), Fe && _r(v, _), C;
+    }), be && _r(v, _), C;
   }
-  function m(v, p, y, w) {
+  function m(v, d, y, x) {
     var C = Rl(y);
     if (typeof C != "function") throw Error(z(150));
     if (y = C.call(y), y == null) throw Error(z(151));
-    for (var S = C = null, T = p, _ = p = 0, F = null, I = y.next(); T !== null && !I.done; _++, I = y.next()) {
-      T.index > _ ? (F = T, T = null) : F = T.sibling;
-      var k = c(v, T, I.value, w);
+    for (var S = C = null, T = d, _ = d = 0, b = null, I = y.next(); T !== null && !I.done; _++, I = y.next()) {
+      T.index > _ ? (b = T, T = null) : b = T.sibling;
+      var k = c(v, T, I.value, x);
       if (k === null) {
-        T === null && (T = F);
+        T === null && (T = b);
         break;
       }
-      e && T && k.alternate === null && t(v, T), p = o(k, p, _), S === null ? C = k : S.sibling = k, S = k, T = F;
+      e && T && k.alternate === null && t(v, T), d = o(k, d, _), S === null ? C = k : S.sibling = k, S = k, T = b;
     }
     if (I.done) return n(
       v,
       T
-    ), Fe && _r(v, _), C;
+    ), be && _r(v, _), C;
     if (T === null) {
-      for (; !I.done; _++, I = y.next()) I = f(v, I.value, w), I !== null && (p = o(I, p, _), S === null ? C = I : S.sibling = I, S = I);
-      return Fe && _r(v, _), C;
+      for (; !I.done; _++, I = y.next()) I = f(v, I.value, x), I !== null && (d = o(I, d, _), S === null ? C = I : S.sibling = I, S = I);
+      return be && _r(v, _), C;
     }
-    for (T = r(v, T); !I.done; _++, I = y.next()) I = h(T, v, _, I.value, w), I !== null && (e && I.alternate !== null && T.delete(I.key === null ? _ : I.key), p = o(I, p, _), S === null ? C = I : S.sibling = I, S = I);
+    for (T = r(v, T); !I.done; _++, I = y.next()) I = h(T, v, _, I.value, x), I !== null && (e && I.alternate !== null && T.delete(I.key === null ? _ : I.key), d = o(I, d, _), S === null ? C = I : S.sibling = I, S = I);
     return e && T.forEach(function(P) {
       return t(v, P);
-    }), Fe && _r(v, _), C;
+    }), be && _r(v, _), C;
   }
-  function x(v, p, y, w) {
+  function w(v, d, y, x) {
     if (typeof y == "object" && y !== null && y.type === nl && y.key === null && (y = y.props.children), typeof y == "object" && y !== null) {
       switch (y.$$typeof) {
-        case Yo:
+        case Go:
           e: {
-            for (var C = y.key, S = p; S !== null; ) {
+            for (var C = y.key, S = d; S !== null; ) {
               if (S.key === C) {
                 if (C = y.type, C === nl) {
                   if (S.tag === 7) {
-                    n(v, S.sibling), p = l(S, y.props.children), p.return = v, v = p;
+                    n(v, S.sibling), d = l(S, y.props.children), d.return = v, v = d;
                     break e;
                   }
                 } else if (S.elementType === C || typeof C == "object" && C !== null && C.$$typeof === qn && wf(C) === S.type) {
-                  n(v, S.sibling), p = l(S, y.props), p.ref = Kl(v, S, y), p.return = v, v = p;
+                  n(v, S.sibling), d = l(S, y.props), d.ref = Kl(v, S, y), d.return = v, v = d;
                   break e;
                 }
                 n(v, S);
@@ -2667,43 +2667,43 @@ function Ep(e) {
               } else t(v, S);
               S = S.sibling;
             }
-            y.type === nl ? (p = Dr(y.props.children, v.mode, w, y.key), p.return = v, v = p) : (w = _i(y.type, y.key, y.props, null, v.mode, w), w.ref = Kl(v, p, y), w.return = v, v = w);
+            y.type === nl ? (d = Dr(y.props.children, v.mode, x, y.key), d.return = v, v = d) : (x = Mi(y.type, y.key, y.props, null, v.mode, x), x.ref = Kl(v, d, y), x.return = v, v = x);
           }
           return i(v);
         case tl:
           e: {
-            for (S = y.key; p !== null; ) {
-              if (p.key === S) if (p.tag === 4 && p.stateNode.containerInfo === y.containerInfo && p.stateNode.implementation === y.implementation) {
-                n(v, p.sibling), p = l(p, y.children || []), p.return = v, v = p;
+            for (S = y.key; d !== null; ) {
+              if (d.key === S) if (d.tag === 4 && d.stateNode.containerInfo === y.containerInfo && d.stateNode.implementation === y.implementation) {
+                n(v, d.sibling), d = l(d, y.children || []), d.return = v, v = d;
                 break e;
               } else {
-                n(v, p);
+                n(v, d);
                 break;
               }
-              else t(v, p);
-              p = p.sibling;
+              else t(v, d);
+              d = d.sibling;
             }
-            p = rs(y, v.mode, w), p.return = v, v = p;
+            d = rs(y, v.mode, x), d.return = v, v = d;
           }
           return i(v);
         case qn:
-          return S = y._init, x(v, p, S(y._payload), w);
+          return S = y._init, w(v, d, S(y._payload), x);
       }
-      if (Gl(y)) return g(v, p, y, w);
-      if (Rl(y)) return m(v, p, y, w);
-      oi(v, y);
+      if (Gl(y)) return g(v, d, y, x);
+      if (Rl(y)) return m(v, d, y, x);
+      ii(v, y);
     }
-    return typeof y == "string" && y !== "" || typeof y == "number" ? (y = "" + y, p !== null && p.tag === 6 ? (n(v, p.sibling), p = l(p, y), p.return = v, v = p) : (n(v, p), p = ns(y, v.mode, w), p.return = v, v = p), i(v)) : n(v, p);
+    return typeof y == "string" && y !== "" || typeof y == "number" ? (y = "" + y, d !== null && d.tag === 6 ? (n(v, d.sibling), d = l(d, y), d.return = v, v = d) : (n(v, d), d = ns(y, v.mode, x), d.return = v, v = d), i(v)) : n(v, d);
   }
-  return x;
+  return w;
 }
-var Cl = Ep(!0), Tp = Ep(!1), Vi = xr(null), Qi = null, cl = null, Au = null;
+var Cl = Ep(!0), Tp = Ep(!1), Qi = xr(null), Yi = null, cl = null, Au = null;
 function Ou() {
-  Au = cl = Qi = null;
+  Au = cl = Yi = null;
 }
 function ju(e) {
-  var t = Vi.current;
-  Ie(Vi), e._currentValue = t;
+  var t = Qi.current;
+  Ie(Qi), e._currentValue = t;
 }
 function As(e, t, n) {
   for (; e !== null; ) {
@@ -2713,25 +2713,25 @@ function As(e, t, n) {
   }
 }
 function yl(e, t) {
-  Qi = e, Au = cl = null, e = e.dependencies, e !== null && e.firstContext !== null && (e.lanes & t && (Pt = !0), e.firstContext = null);
+  Yi = e, Au = cl = null, e = e.dependencies, e !== null && e.firstContext !== null && (e.lanes & t && (Pt = !0), e.firstContext = null);
 }
 function en(e) {
   var t = e._currentValue;
   if (Au !== e) if (e = { context: e, memoizedValue: t, next: null }, cl === null) {
-    if (Qi === null) throw Error(z(308));
-    cl = e, Qi.dependencies = { lanes: 0, firstContext: e };
+    if (Yi === null) throw Error(z(308));
+    cl = e, Yi.dependencies = { lanes: 0, firstContext: e };
   } else cl = cl.next = e;
   return t;
 }
-var Fr = null;
+var br = null;
 function Hu(e) {
-  Fr === null ? Fr = [e] : Fr.push(e);
+  br === null ? br = [e] : br.push(e);
 }
 function Cp(e, t, n, r) {
   var l = t.interleaved;
-  return l === null ? (n.next = n, Hu(t)) : (n.next = l.next, l.next = n), t.interleaved = n, On(e, r);
+  return l === null ? (n.next = n, Hu(t)) : (n.next = l.next, l.next = n), t.interleaved = n, jn(e, r);
 }
-function On(e, t) {
+function jn(e, t) {
   e.lanes |= t;
   var n = e.alternate;
   for (n !== null && (n.lanes |= t), n = e, e = e.return; e !== null; ) e.childLanes |= t, n = e.alternate, n !== null && (n.childLanes |= t), n = e, e = e.return;
@@ -2744,7 +2744,7 @@ function Ku(e) {
 function _p(e, t) {
   e = e.updateQueue, t.updateQueue === e && (t.updateQueue = { baseState: e.baseState, firstBaseUpdate: e.firstBaseUpdate, lastBaseUpdate: e.lastBaseUpdate, shared: e.shared, effects: e.effects });
 }
-function Fn(e, t) {
+function Nn(e, t) {
   return { eventTime: e, lane: t, tag: 0, payload: null, callback: null, next: null };
 }
 function fr(e, t, n) {
@@ -2752,11 +2752,11 @@ function fr(e, t, n) {
   if (r === null) return null;
   if (r = r.shared, me & 2) {
     var l = r.pending;
-    return l === null ? t.next = t : (t.next = l.next, l.next = t), r.pending = t, On(e, n);
+    return l === null ? t.next = t : (t.next = l.next, l.next = t), r.pending = t, jn(e, n);
   }
-  return l = r.interleaved, l === null ? (t.next = t, Hu(r)) : (t.next = l.next, l.next = t), r.interleaved = t, On(e, n);
+  return l = r.interleaved, l === null ? (t.next = t, Hu(r)) : (t.next = l.next, l.next = t), r.interleaved = t, jn(e, n);
 }
-function wi(e, t, n) {
+function ki(e, t, n) {
   if (t = t.updateQueue, t !== null && (t = t.shared, (n & 4194240) !== 0)) {
     var r = t.lanes;
     r &= e.pendingLanes, n |= r, t.lanes = n, Mu(e, n);
@@ -2778,7 +2778,7 @@ function kf(e, t) {
   }
   e = n.lastBaseUpdate, e === null ? n.firstBaseUpdate = t : e.next = t, n.lastBaseUpdate = t;
 }
-function Yi(e, t, n, r) {
+function Gi(e, t, n, r) {
   var l = e.updateQueue;
   er = !1;
   var o = l.firstBaseUpdate, i = l.lastBaseUpdate, a = l.shared.pending;
@@ -2786,16 +2786,16 @@ function Yi(e, t, n, r) {
     l.shared.pending = null;
     var s = a, u = s.next;
     s.next = null, i === null ? o = u : i.next = u, i = s;
-    var d = e.alternate;
-    d !== null && (d = d.updateQueue, a = d.lastBaseUpdate, a !== i && (a === null ? d.firstBaseUpdate = u : a.next = u, d.lastBaseUpdate = s));
+    var p = e.alternate;
+    p !== null && (p = p.updateQueue, a = p.lastBaseUpdate, a !== i && (a === null ? p.firstBaseUpdate = u : a.next = u, p.lastBaseUpdate = s));
   }
   if (o !== null) {
     var f = l.baseState;
-    i = 0, d = u = s = null, a = o;
+    i = 0, p = u = s = null, a = o;
     do {
       var c = a.lane, h = a.eventTime;
       if ((r & c) === c) {
-        d !== null && (d = d.next = {
+        p !== null && (p = p.next = {
           eventTime: h,
           lane: 0,
           tag: a.tag,
@@ -2824,13 +2824,13 @@ function Yi(e, t, n, r) {
           }
         }
         a.callback !== null && a.lane !== 0 && (e.flags |= 64, c = l.effects, c === null ? l.effects = [a] : c.push(a));
-      } else h = { eventTime: h, lane: c, tag: a.tag, payload: a.payload, callback: a.callback, next: null }, d === null ? (u = d = h, s = f) : d = d.next = h, i |= c;
+      } else h = { eventTime: h, lane: c, tag: a.tag, payload: a.payload, callback: a.callback, next: null }, p === null ? (u = p = h, s = f) : p = p.next = h, i |= c;
       if (a = a.next, a === null) {
         if (a = l.shared.pending, a === null) break;
         c = a, a = c.next, c.next = null, l.lastBaseUpdate = c, l.shared.pending = null;
       }
     } while (!0);
-    if (d === null && (s = f), l.baseState = s, l.firstBaseUpdate = u, l.lastBaseUpdate = d, t = l.shared.interleaved, t !== null) {
+    if (p === null && (s = f), l.baseState = s, l.firstBaseUpdate = u, l.lastBaseUpdate = p, t = l.shared.interleaved, t !== null) {
       l = t;
       do
         i |= l.lane, l = l.next;
@@ -2848,13 +2848,13 @@ function Sf(e, t, n) {
     }
   }
 }
-var Oo = {}, kn = xr(Oo), ko = xr(Oo), So = xr(Oo);
+var jo = {}, kn = xr(jo), So = xr(jo), Eo = xr(jo);
 function Nr(e) {
-  if (e === Oo) throw Error(z(174));
+  if (e === jo) throw Error(z(174));
   return e;
 }
 function Wu(e, t) {
-  switch (Te(So, t), Te(ko, e), Te(kn, Oo), e = t.nodeType, e) {
+  switch (Te(Eo, t), Te(So, e), Te(kn, jo), e = t.nodeType, e) {
     case 9:
     case 11:
       t = (t = t.documentElement) ? t.namespaceURI : ys(null, "");
@@ -2865,18 +2865,18 @@ function Wu(e, t) {
   Ie(kn), Te(kn, t);
 }
 function _l() {
-  Ie(kn), Ie(ko), Ie(So);
+  Ie(kn), Ie(So), Ie(Eo);
 }
 function Mp(e) {
-  Nr(So.current);
+  Nr(Eo.current);
   var t = Nr(kn.current), n = ys(t, e.type);
-  t !== n && (Te(ko, e), Te(kn, n));
+  t !== n && (Te(So, e), Te(kn, n));
 }
 function Uu(e) {
-  ko.current === e && (Ie(kn), Ie(ko));
+  So.current === e && (Ie(kn), Ie(So));
 }
 var De = xr(0);
-function Gi(e) {
+function Xi(e) {
   for (var t = e; t !== null; ) {
     if (t.tag === 13) {
       var n = t.memoizedState;
@@ -2901,8 +2901,8 @@ function $u() {
   for (var e = 0; e < Xa.length; e++) Xa[e]._workInProgressVersionPrimary = null;
   Xa.length = 0;
 }
-var ki = Wn.ReactCurrentDispatcher, Ja = Wn.ReactCurrentBatchConfig, jr = 0, Be = null, Ze = null, et = null, Xi = !1, lo = !1, Eo = 0, uv = 0;
-function ut() {
+var Si = Wn.ReactCurrentDispatcher, Ja = Wn.ReactCurrentBatchConfig, jr = 0, Be = null, Ze = null, tt = null, Ji = !1, lo = !1, To = 0, cv = 0;
+function ct() {
   throw Error(z(321));
 }
 function Vu(e, t) {
@@ -2911,38 +2911,38 @@ function Vu(e, t) {
   return !0;
 }
 function Qu(e, t, n, r, l, o) {
-  if (jr = o, Be = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, ki.current = e === null || e.memoizedState === null ? pv : hv, e = n(r, l), lo) {
+  if (jr = o, Be = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, Si.current = e === null || e.memoizedState === null ? hv : mv, e = n(r, l), lo) {
     o = 0;
     do {
-      if (lo = !1, Eo = 0, 25 <= o) throw Error(z(301));
-      o += 1, et = Ze = null, t.updateQueue = null, ki.current = mv, e = n(r, l);
+      if (lo = !1, To = 0, 25 <= o) throw Error(z(301));
+      o += 1, tt = Ze = null, t.updateQueue = null, Si.current = vv, e = n(r, l);
     } while (lo);
   }
-  if (ki.current = Ji, t = Ze !== null && Ze.next !== null, jr = 0, et = Ze = Be = null, Xi = !1, t) throw Error(z(300));
+  if (Si.current = Zi, t = Ze !== null && Ze.next !== null, jr = 0, tt = Ze = Be = null, Ji = !1, t) throw Error(z(300));
   return e;
 }
 function Yu() {
-  var e = Eo !== 0;
-  return Eo = 0, e;
+  var e = To !== 0;
+  return To = 0, e;
 }
 function mn() {
   var e = { memoizedState: null, baseState: null, baseQueue: null, queue: null, next: null };
-  return et === null ? Be.memoizedState = et = e : et = et.next = e, et;
+  return tt === null ? Be.memoizedState = tt = e : tt = tt.next = e, tt;
 }
 function tn() {
   if (Ze === null) {
     var e = Be.alternate;
     e = e !== null ? e.memoizedState : null;
   } else e = Ze.next;
-  var t = et === null ? Be.memoizedState : et.next;
-  if (t !== null) et = t, Ze = e;
+  var t = tt === null ? Be.memoizedState : tt.next;
+  if (t !== null) tt = t, Ze = e;
   else {
     if (e === null) throw Error(z(310));
-    Ze = e, e = { memoizedState: Ze.memoizedState, baseState: Ze.baseState, baseQueue: Ze.baseQueue, queue: Ze.queue, next: null }, et === null ? Be.memoizedState = et = e : et = et.next = e;
+    Ze = e, e = { memoizedState: Ze.memoizedState, baseState: Ze.baseState, baseQueue: Ze.baseQueue, queue: Ze.queue, next: null }, tt === null ? Be.memoizedState = tt = e : tt = tt.next = e;
   }
-  return et;
+  return tt;
 }
-function To(e, t) {
+function Co(e, t) {
   return typeof t == "function" ? t(e) : t;
 }
 function Za(e) {
@@ -2961,17 +2961,17 @@ function Za(e) {
     o = l.next, r = r.baseState;
     var a = i = null, s = null, u = o;
     do {
-      var d = u.lane;
-      if ((jr & d) === d) s !== null && (s = s.next = { lane: 0, action: u.action, hasEagerState: u.hasEagerState, eagerState: u.eagerState, next: null }), r = u.hasEagerState ? u.eagerState : e(r, u.action);
+      var p = u.lane;
+      if ((jr & p) === p) s !== null && (s = s.next = { lane: 0, action: u.action, hasEagerState: u.hasEagerState, eagerState: u.eagerState, next: null }), r = u.hasEagerState ? u.eagerState : e(r, u.action);
       else {
         var f = {
-          lane: d,
+          lane: p,
           action: u.action,
           hasEagerState: u.hasEagerState,
           eagerState: u.eagerState,
           next: null
         };
-        s === null ? (a = s = f, i = r) : s = s.next = f, Be.lanes |= d, Hr |= d;
+        s === null ? (a = s = f, i = r) : s = s.next = f, Be.lanes |= p, Hr |= p;
       }
       u = u.next;
     } while (u !== null && u !== o);
@@ -3004,16 +3004,16 @@ function Ip() {
 }
 function Pp(e, t) {
   var n = Be, r = tn(), l = t(), o = !fn(r.memoizedState, l);
-  if (o && (r.memoizedState = l, Pt = !0), r = r.queue, Gu(Np.bind(null, n, r, e), [e]), r.getSnapshot !== t || o || et !== null && et.memoizedState.tag & 1) {
-    if (n.flags |= 2048, Co(9, Fp.bind(null, n, r, l, t), void 0, null), tt === null) throw Error(z(349));
-    jr & 30 || bp(n, t, l);
+  if (o && (r.memoizedState = l, Pt = !0), r = r.queue, Gu(Np.bind(null, n, r, e), [e]), r.getSnapshot !== t || o || tt !== null && tt.memoizedState.tag & 1) {
+    if (n.flags |= 2048, _o(9, bp.bind(null, n, r, l, t), void 0, null), nt === null) throw Error(z(349));
+    jr & 30 || Fp(n, t, l);
   }
   return l;
 }
-function bp(e, t, n) {
+function Fp(e, t, n) {
   e.flags |= 16384, e = { getSnapshot: t, value: n }, t = Be.updateQueue, t === null ? (t = { lastEffect: null, stores: null }, Be.updateQueue = t, t.stores = [e]) : (n = t.stores, n === null ? t.stores = [e] : n.push(e));
 }
-function Fp(e, t, n, r) {
+function bp(e, t, n, r) {
   t.value = n, t.getSnapshot = r, Lp(t) && zp(e);
 }
 function Np(e, t, n) {
@@ -3032,22 +3032,22 @@ function Lp(e) {
   }
 }
 function zp(e) {
-  var t = On(e, 1);
+  var t = jn(e, 1);
   t !== null && cn(t, e, 1, -1);
 }
 function Ef(e) {
   var t = mn();
-  return typeof e == "function" && (e = e()), t.memoizedState = t.baseState = e, e = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: To, lastRenderedState: e }, t.queue = e, e = e.dispatch = dv.bind(null, Be, e), [t.memoizedState, e];
+  return typeof e == "function" && (e = e()), t.memoizedState = t.baseState = e, e = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: Co, lastRenderedState: e }, t.queue = e, e = e.dispatch = pv.bind(null, Be, e), [t.memoizedState, e];
 }
-function Co(e, t, n, r) {
+function _o(e, t, n, r) {
   return e = { tag: e, create: t, destroy: n, deps: r, next: null }, t = Be.updateQueue, t === null ? (t = { lastEffect: null, stores: null }, Be.updateQueue = t, t.lastEffect = e.next = e) : (n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e)), e;
 }
 function Dp() {
   return tn().memoizedState;
 }
-function Si(e, t, n, r) {
+function Ei(e, t, n, r) {
   var l = mn();
-  Be.flags |= e, l.memoizedState = Co(1 | t, n, void 0, r === void 0 ? null : r);
+  Be.flags |= e, l.memoizedState = _o(1 | t, n, void 0, r === void 0 ? null : r);
 }
 function ma(e, t, n, r) {
   var l = tn();
@@ -3056,14 +3056,14 @@ function ma(e, t, n, r) {
   if (Ze !== null) {
     var i = Ze.memoizedState;
     if (o = i.destroy, r !== null && Vu(r, i.deps)) {
-      l.memoizedState = Co(t, n, o, r);
+      l.memoizedState = _o(t, n, o, r);
       return;
     }
   }
-  Be.flags |= e, l.memoizedState = Co(1 | t, n, o, r);
+  Be.flags |= e, l.memoizedState = _o(1 | t, n, o, r);
 }
 function Tf(e, t) {
-  return Si(8390656, 8, e, t);
+  return Ei(8390656, 8, e, t);
 }
 function Gu(e, t) {
   return ma(2048, 8, e, t);
@@ -3102,7 +3102,7 @@ function Hp(e, t) {
 function Kp(e, t, n) {
   return jr & 21 ? (fn(n, t) || (n = Qd(), Be.lanes |= n, Hr |= n, e.baseState = !0), t) : (e.baseState && (e.baseState = !1, Pt = !0), e.memoizedState = n);
 }
-function cv(e, t) {
+function fv(e, t) {
   var n = ye;
   ye = n !== 0 && 4 > n ? n : 4, e(!0);
   var r = Ja.transition;
@@ -3116,7 +3116,7 @@ function cv(e, t) {
 function Wp() {
   return tn().memoizedState;
 }
-function fv(e, t, n) {
+function dv(e, t, n) {
   var r = pr(e);
   if (n = { lane: r, action: n, hasEagerState: !1, eagerState: null, next: null }, Up(e)) $p(t, n);
   else if (n = Cp(e, t, n, r), n !== null) {
@@ -3124,7 +3124,7 @@ function fv(e, t, n) {
     cn(n, e, r, l), Vp(n, t, r);
   }
 }
-function dv(e, t, n) {
+function pv(e, t, n) {
   var r = pr(e), l = { lane: r, action: n, hasEagerState: !1, eagerState: null, next: null };
   if (Up(e)) $p(t, l);
   else {
@@ -3147,7 +3147,7 @@ function Up(e) {
   return e === Be || t !== null && t === Be;
 }
 function $p(e, t) {
-  lo = Xi = !0;
+  lo = Ji = !0;
   var n = e.pending;
   n === null ? t.next = t : (t.next = n.next, n.next = t), e.pending = t;
 }
@@ -3157,25 +3157,25 @@ function Vp(e, t, n) {
     r &= e.pendingLanes, n |= r, t.lanes = n, Mu(e, n);
   }
 }
-var Ji = { readContext: en, useCallback: ut, useContext: ut, useEffect: ut, useImperativeHandle: ut, useInsertionEffect: ut, useLayoutEffect: ut, useMemo: ut, useReducer: ut, useRef: ut, useState: ut, useDebugValue: ut, useDeferredValue: ut, useTransition: ut, useMutableSource: ut, useSyncExternalStore: ut, useId: ut, unstable_isNewReconciler: !1 }, pv = { readContext: en, useCallback: function(e, t) {
+var Zi = { readContext: en, useCallback: ct, useContext: ct, useEffect: ct, useImperativeHandle: ct, useInsertionEffect: ct, useLayoutEffect: ct, useMemo: ct, useReducer: ct, useRef: ct, useState: ct, useDebugValue: ct, useDeferredValue: ct, useTransition: ct, useMutableSource: ct, useSyncExternalStore: ct, useId: ct, unstable_isNewReconciler: !1 }, hv = { readContext: en, useCallback: function(e, t) {
   return mn().memoizedState = [e, t === void 0 ? null : t], e;
 }, useContext: en, useEffect: Tf, useImperativeHandle: function(e, t, n) {
-  return n = n != null ? n.concat([e]) : null, Si(
+  return n = n != null ? n.concat([e]) : null, Ei(
     4194308,
     4,
     Ap.bind(null, t, e),
     n
   );
 }, useLayoutEffect: function(e, t) {
-  return Si(4194308, 4, e, t);
+  return Ei(4194308, 4, e, t);
 }, useInsertionEffect: function(e, t) {
-  return Si(4, 2, e, t);
+  return Ei(4, 2, e, t);
 }, useMemo: function(e, t) {
   var n = mn();
   return t = t === void 0 ? null : t, e = e(), n.memoizedState = [e, t], e;
 }, useReducer: function(e, t, n) {
   var r = mn();
-  return t = n !== void 0 ? n(t) : t, r.memoizedState = r.baseState = t, e = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: e, lastRenderedState: t }, r.queue = e, e = e.dispatch = fv.bind(null, Be, e), [r.memoizedState, e];
+  return t = n !== void 0 ? n(t) : t, r.memoizedState = r.baseState = t, e = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: e, lastRenderedState: t }, r.queue = e, e = e.dispatch = dv.bind(null, Be, e), [r.memoizedState, e];
 }, useRef: function(e) {
   var t = mn();
   return e = { current: e }, t.memoizedState = e;
@@ -3183,16 +3183,16 @@ var Ji = { readContext: en, useCallback: ut, useContext: ut, useEffect: ut, useI
   return mn().memoizedState = e;
 }, useTransition: function() {
   var e = Ef(!1), t = e[0];
-  return e = cv.bind(null, e[1]), mn().memoizedState = e, [t, e];
+  return e = fv.bind(null, e[1]), mn().memoizedState = e, [t, e];
 }, useMutableSource: function() {
 }, useSyncExternalStore: function(e, t, n) {
   var r = Be, l = mn();
-  if (Fe) {
+  if (be) {
     if (n === void 0) throw Error(z(407));
     n = n();
   } else {
-    if (n = t(), tt === null) throw Error(z(349));
-    jr & 30 || bp(r, t, n);
+    if (n = t(), nt === null) throw Error(z(349));
+    jr & 30 || Fp(r, t, n);
   }
   l.memoizedState = n;
   var o = { value: n, getSnapshot: t };
@@ -3201,15 +3201,15 @@ var Ji = { readContext: en, useCallback: ut, useContext: ut, useEffect: ut, useI
     r,
     o,
     e
-  ), [e]), r.flags |= 2048, Co(9, Fp.bind(null, r, o, n, t), void 0, null), n;
+  ), [e]), r.flags |= 2048, _o(9, bp.bind(null, r, o, n, t), void 0, null), n;
 }, useId: function() {
-  var e = mn(), t = tt.identifierPrefix;
-  if (Fe) {
-    var n = Mn, r = _n;
-    n = (r & ~(1 << 32 - un(r) - 1)).toString(32) + n, t = ":" + t + "R" + n, n = Eo++, 0 < n && (t += "H" + n.toString(32)), t += ":";
-  } else n = uv++, t = ":" + t + "r" + n.toString(32) + ":";
+  var e = mn(), t = nt.identifierPrefix;
+  if (be) {
+    var n = In, r = Mn;
+    n = (r & ~(1 << 32 - un(r) - 1)).toString(32) + n, t = ":" + t + "R" + n, n = To++, 0 < n && (t += "H" + n.toString(32)), t += ":";
+  } else n = cv++, t = ":" + t + "r" + n.toString(32) + ":";
   return e.memoizedState = t;
-}, unstable_isNewReconciler: !1 }, hv = {
+}, unstable_isNewReconciler: !1 }, mv = {
   readContext: en,
   useCallback: jp,
   useContext: en,
@@ -3221,7 +3221,7 @@ var Ji = { readContext: en, useCallback: ut, useContext: ut, useEffect: ut, useI
   useReducer: Za,
   useRef: Dp,
   useState: function() {
-    return Za(To);
+    return Za(Co);
   },
   useDebugValue: Xu,
   useDeferredValue: function(e) {
@@ -3229,20 +3229,20 @@ var Ji = { readContext: en, useCallback: ut, useContext: ut, useEffect: ut, useI
     return Kp(t, Ze.memoizedState, e);
   },
   useTransition: function() {
-    var e = Za(To)[0], t = tn().memoizedState;
+    var e = Za(Co)[0], t = tn().memoizedState;
     return [e, t];
   },
   useMutableSource: Ip,
   useSyncExternalStore: Pp,
   useId: Wp,
   unstable_isNewReconciler: !1
-}, mv = { readContext: en, useCallback: jp, useContext: en, useEffect: Gu, useImperativeHandle: Op, useInsertionEffect: Bp, useLayoutEffect: Rp, useMemo: Hp, useReducer: qa, useRef: Dp, useState: function() {
-  return qa(To);
+}, vv = { readContext: en, useCallback: jp, useContext: en, useEffect: Gu, useImperativeHandle: Op, useInsertionEffect: Bp, useLayoutEffect: Rp, useMemo: Hp, useReducer: qa, useRef: Dp, useState: function() {
+  return qa(Co);
 }, useDebugValue: Xu, useDeferredValue: function(e) {
   var t = tn();
   return Ze === null ? t.memoizedState = e : Kp(t, Ze.memoizedState, e);
 }, useTransition: function() {
-  var e = qa(To)[0], t = tn().memoizedState;
+  var e = qa(Co)[0], t = tn().memoizedState;
   return [e, t];
 }, useMutableSource: Ip, useSyncExternalStore: Pp, useId: Wp, unstable_isNewReconciler: !1 };
 function on(e, t) {
@@ -3260,23 +3260,23 @@ var va = { isMounted: function(e) {
   return (e = e._reactInternals) ? Vr(e) === e : !1;
 }, enqueueSetState: function(e, t, n) {
   e = e._reactInternals;
-  var r = kt(), l = pr(e), o = Fn(r, l);
-  o.payload = t, n != null && (o.callback = n), t = fr(e, o, l), t !== null && (cn(t, e, l, r), wi(t, e, l));
+  var r = kt(), l = pr(e), o = Nn(r, l);
+  o.payload = t, n != null && (o.callback = n), t = fr(e, o, l), t !== null && (cn(t, e, l, r), ki(t, e, l));
 }, enqueueReplaceState: function(e, t, n) {
   e = e._reactInternals;
-  var r = kt(), l = pr(e), o = Fn(r, l);
-  o.tag = 1, o.payload = t, n != null && (o.callback = n), t = fr(e, o, l), t !== null && (cn(t, e, l, r), wi(t, e, l));
+  var r = kt(), l = pr(e), o = Nn(r, l);
+  o.tag = 1, o.payload = t, n != null && (o.callback = n), t = fr(e, o, l), t !== null && (cn(t, e, l, r), ki(t, e, l));
 }, enqueueForceUpdate: function(e, t) {
   e = e._reactInternals;
-  var n = kt(), r = pr(e), l = Fn(n, r);
-  l.tag = 2, t != null && (l.callback = t), t = fr(e, l, r), t !== null && (cn(t, e, r, n), wi(t, e, r));
+  var n = kt(), r = pr(e), l = Nn(n, r);
+  l.tag = 2, t != null && (l.callback = t), t = fr(e, l, r), t !== null && (cn(t, e, r, n), ki(t, e, r));
 } };
 function Cf(e, t, n, r, l, o, i) {
-  return e = e.stateNode, typeof e.shouldComponentUpdate == "function" ? e.shouldComponentUpdate(r, o, i) : t.prototype && t.prototype.isPureReactComponent ? !go(n, r) || !go(l, o) : !0;
+  return e = e.stateNode, typeof e.shouldComponentUpdate == "function" ? e.shouldComponentUpdate(r, o, i) : t.prototype && t.prototype.isPureReactComponent ? !yo(n, r) || !yo(l, o) : !0;
 }
 function Qp(e, t, n) {
   var r = !1, l = vr, o = t.contextType;
-  return typeof o == "object" && o !== null ? o = en(o) : (l = Ft(t) ? Ar : ht.current, r = t.contextTypes, o = (r = r != null) ? El(e, l) : vr), t = new t(n, o), e.memoizedState = t.state !== null && t.state !== void 0 ? t.state : null, t.updater = va, e.stateNode = t, t._reactInternals = e, r && (e = e.stateNode, e.__reactInternalMemoizedUnmaskedChildContext = l, e.__reactInternalMemoizedMaskedChildContext = o), t;
+  return typeof o == "object" && o !== null ? o = en(o) : (l = bt(t) ? Ar : mt.current, r = t.contextTypes, o = (r = r != null) ? El(e, l) : vr), t = new t(n, o), e.memoizedState = t.state !== null && t.state !== void 0 ? t.state : null, t.updater = va, e.stateNode = t, t._reactInternals = e, r && (e = e.stateNode, e.__reactInternalMemoizedUnmaskedChildContext = l, e.__reactInternalMemoizedMaskedChildContext = o), t;
 }
 function _f(e, t, n, r) {
   e = t.state, typeof t.componentWillReceiveProps == "function" && t.componentWillReceiveProps(n, r), typeof t.UNSAFE_componentWillReceiveProps == "function" && t.UNSAFE_componentWillReceiveProps(n, r), t.state !== e && va.enqueueReplaceState(t, t.state, null);
@@ -3285,13 +3285,13 @@ function js(e, t, n, r) {
   var l = e.stateNode;
   l.props = n, l.state = e.memoizedState, l.refs = {}, Ku(e);
   var o = t.contextType;
-  typeof o == "object" && o !== null ? l.context = en(o) : (o = Ft(t) ? Ar : ht.current, l.context = El(e, o)), l.state = e.memoizedState, o = t.getDerivedStateFromProps, typeof o == "function" && (Os(e, t, o, n), l.state = e.memoizedState), typeof t.getDerivedStateFromProps == "function" || typeof l.getSnapshotBeforeUpdate == "function" || typeof l.UNSAFE_componentWillMount != "function" && typeof l.componentWillMount != "function" || (t = l.state, typeof l.componentWillMount == "function" && l.componentWillMount(), typeof l.UNSAFE_componentWillMount == "function" && l.UNSAFE_componentWillMount(), t !== l.state && va.enqueueReplaceState(l, l.state, null), Yi(e, n, l, r), l.state = e.memoizedState), typeof l.componentDidMount == "function" && (e.flags |= 4194308);
+  typeof o == "object" && o !== null ? l.context = en(o) : (o = bt(t) ? Ar : mt.current, l.context = El(e, o)), l.state = e.memoizedState, o = t.getDerivedStateFromProps, typeof o == "function" && (Os(e, t, o, n), l.state = e.memoizedState), typeof t.getDerivedStateFromProps == "function" || typeof l.getSnapshotBeforeUpdate == "function" || typeof l.UNSAFE_componentWillMount != "function" && typeof l.componentWillMount != "function" || (t = l.state, typeof l.componentWillMount == "function" && l.componentWillMount(), typeof l.UNSAFE_componentWillMount == "function" && l.UNSAFE_componentWillMount(), t !== l.state && va.enqueueReplaceState(l, l.state, null), Gi(e, n, l, r), l.state = e.memoizedState), typeof l.componentDidMount == "function" && (e.flags |= 4194308);
 }
 function Ml(e, t) {
   try {
     var n = "", r = t;
     do
-      n += W0(r), r = r.return;
+      n += U0(r), r = r.return;
     while (r);
     var l = n;
   } catch (o) {
@@ -3313,16 +3313,16 @@ function Hs(e, t) {
     });
   }
 }
-var vv = typeof WeakMap == "function" ? WeakMap : Map;
+var gv = typeof WeakMap == "function" ? WeakMap : Map;
 function Yp(e, t, n) {
-  n = Fn(-1, n), n.tag = 3, n.payload = { element: null };
+  n = Nn(-1, n), n.tag = 3, n.payload = { element: null };
   var r = t.value;
   return n.callback = function() {
-    qi || (qi = !0, Js = r), Hs(e, t);
+    ea || (ea = !0, Js = r), Hs(e, t);
   }, n;
 }
 function Gp(e, t, n) {
-  n = Fn(-1, n), n.tag = 3;
+  n = Nn(-1, n), n.tag = 3;
   var r = e.type.getDerivedStateFromError;
   if (typeof r == "function") {
     var l = t.value;
@@ -3342,7 +3342,7 @@ function Gp(e, t, n) {
 function Mf(e, t, n) {
   var r = e.pingCache;
   if (r === null) {
-    r = e.pingCache = new vv();
+    r = e.pingCache = new gv();
     var l = /* @__PURE__ */ new Set();
     r.set(t, l);
   } else l = r.get(t), l === void 0 && (l = /* @__PURE__ */ new Set(), r.set(t, l));
@@ -3357,33 +3357,33 @@ function If(e) {
   return null;
 }
 function Pf(e, t, n, r, l) {
-  return e.mode & 1 ? (e.flags |= 65536, e.lanes = l, e) : (e === t ? e.flags |= 65536 : (e.flags |= 128, n.flags |= 131072, n.flags &= -52805, n.tag === 1 && (n.alternate === null ? n.tag = 17 : (t = Fn(-1, 1), t.tag = 2, fr(n, t, 1))), n.lanes |= 1), e);
+  return e.mode & 1 ? (e.flags |= 65536, e.lanes = l, e) : (e === t ? e.flags |= 65536 : (e.flags |= 128, n.flags |= 131072, n.flags &= -52805, n.tag === 1 && (n.alternate === null ? n.tag = 17 : (t = Nn(-1, 1), t.tag = 2, fr(n, t, 1))), n.lanes |= 1), e);
 }
-var gv = Wn.ReactCurrentOwner, Pt = !1;
-function xt(e, t, n, r) {
+var yv = Wn.ReactCurrentOwner, Pt = !1;
+function wt(e, t, n, r) {
   t.child = e === null ? Tp(t, null, n, r) : Cl(t, e.child, n, r);
 }
-function bf(e, t, n, r, l) {
+function Ff(e, t, n, r, l) {
   n = n.render;
   var o = t.ref;
-  return yl(t, l), r = Qu(e, t, n, r, o, l), n = Yu(), e !== null && !Pt ? (t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~l, jn(e, t, l)) : (Fe && n && Du(t), t.flags |= 1, xt(e, t, r, l), t.child);
+  return yl(t, l), r = Qu(e, t, n, r, o, l), n = Yu(), e !== null && !Pt ? (t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~l, Hn(e, t, l)) : (be && n && Du(t), t.flags |= 1, wt(e, t, r, l), t.child);
 }
-function Ff(e, t, n, r, l) {
+function bf(e, t, n, r, l) {
   if (e === null) {
     var o = n.type;
-    return typeof o == "function" && !lc(o) && o.defaultProps === void 0 && n.compare === null && n.defaultProps === void 0 ? (t.tag = 15, t.type = o, Xp(e, t, o, r, l)) : (e = _i(n.type, null, r, t, t.mode, l), e.ref = t.ref, e.return = t, t.child = e);
+    return typeof o == "function" && !lc(o) && o.defaultProps === void 0 && n.compare === null && n.defaultProps === void 0 ? (t.tag = 15, t.type = o, Xp(e, t, o, r, l)) : (e = Mi(n.type, null, r, t, t.mode, l), e.ref = t.ref, e.return = t, t.child = e);
   }
   if (o = e.child, !(e.lanes & l)) {
     var i = o.memoizedProps;
-    if (n = n.compare, n = n !== null ? n : go, n(i, r) && e.ref === t.ref) return jn(e, t, l);
+    if (n = n.compare, n = n !== null ? n : yo, n(i, r) && e.ref === t.ref) return Hn(e, t, l);
   }
   return t.flags |= 1, e = hr(o, r), e.ref = t.ref, e.return = t, t.child = e;
 }
 function Xp(e, t, n, r, l) {
   if (e !== null) {
     var o = e.memoizedProps;
-    if (go(o, r) && e.ref === t.ref) if (Pt = !1, t.pendingProps = r = o, (e.lanes & l) !== 0) e.flags & 131072 && (Pt = !0);
-    else return t.lanes = e.lanes, jn(e, t, l);
+    if (yo(o, r) && e.ref === t.ref) if (Pt = !1, t.pendingProps = r = o, (e.lanes & l) !== 0) e.flags & 131072 && (Pt = !0);
+    else return t.lanes = e.lanes, Hn(e, t, l);
   }
   return Ks(e, t, n, r, l);
 }
@@ -3395,54 +3395,54 @@ function Jp(e, t, n) {
     t.memoizedState = { baseLanes: 0, cachePool: null, transitions: null }, r = o !== null ? o.baseLanes : n, Te(dl, Dt), Dt |= r;
   }
   else o !== null ? (r = o.baseLanes | n, t.memoizedState = null) : r = n, Te(dl, Dt), Dt |= r;
-  return xt(e, t, l, n), t.child;
+  return wt(e, t, l, n), t.child;
 }
 function Zp(e, t) {
   var n = t.ref;
   (e === null && n !== null || e !== null && e.ref !== n) && (t.flags |= 512, t.flags |= 2097152);
 }
 function Ks(e, t, n, r, l) {
-  var o = Ft(n) ? Ar : ht.current;
-  return o = El(t, o), yl(t, l), n = Qu(e, t, n, r, o, l), r = Yu(), e !== null && !Pt ? (t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~l, jn(e, t, l)) : (Fe && r && Du(t), t.flags |= 1, xt(e, t, n, l), t.child);
+  var o = bt(n) ? Ar : mt.current;
+  return o = El(t, o), yl(t, l), n = Qu(e, t, n, r, o, l), r = Yu(), e !== null && !Pt ? (t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~l, Hn(e, t, l)) : (be && r && Du(t), t.flags |= 1, wt(e, t, n, l), t.child);
 }
 function Nf(e, t, n, r, l) {
-  if (Ft(n)) {
+  if (bt(n)) {
     var o = !0;
-    Wi(t);
+    Ui(t);
   } else o = !1;
-  if (yl(t, l), t.stateNode === null) Ei(e, t), Qp(t, n, r), js(t, n, r, l), r = !0;
+  if (yl(t, l), t.stateNode === null) Ti(e, t), Qp(t, n, r), js(t, n, r, l), r = !0;
   else if (e === null) {
     var i = t.stateNode, a = t.memoizedProps;
     i.props = a;
     var s = i.context, u = n.contextType;
-    typeof u == "object" && u !== null ? u = en(u) : (u = Ft(n) ? Ar : ht.current, u = El(t, u));
-    var d = n.getDerivedStateFromProps, f = typeof d == "function" || typeof i.getSnapshotBeforeUpdate == "function";
+    typeof u == "object" && u !== null ? u = en(u) : (u = bt(n) ? Ar : mt.current, u = El(t, u));
+    var p = n.getDerivedStateFromProps, f = typeof p == "function" || typeof i.getSnapshotBeforeUpdate == "function";
     f || typeof i.UNSAFE_componentWillReceiveProps != "function" && typeof i.componentWillReceiveProps != "function" || (a !== r || s !== u) && _f(t, i, r, u), er = !1;
     var c = t.memoizedState;
-    i.state = c, Yi(t, r, i, l), s = t.memoizedState, a !== r || c !== s || bt.current || er ? (typeof d == "function" && (Os(t, n, d, r), s = t.memoizedState), (a = er || Cf(t, n, a, r, c, s, u)) ? (f || typeof i.UNSAFE_componentWillMount != "function" && typeof i.componentWillMount != "function" || (typeof i.componentWillMount == "function" && i.componentWillMount(), typeof i.UNSAFE_componentWillMount == "function" && i.UNSAFE_componentWillMount()), typeof i.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof i.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = s), i.props = r, i.state = s, i.context = u, r = a) : (typeof i.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
+    i.state = c, Gi(t, r, i, l), s = t.memoizedState, a !== r || c !== s || Ft.current || er ? (typeof p == "function" && (Os(t, n, p, r), s = t.memoizedState), (a = er || Cf(t, n, a, r, c, s, u)) ? (f || typeof i.UNSAFE_componentWillMount != "function" && typeof i.componentWillMount != "function" || (typeof i.componentWillMount == "function" && i.componentWillMount(), typeof i.UNSAFE_componentWillMount == "function" && i.UNSAFE_componentWillMount()), typeof i.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof i.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = s), i.props = r, i.state = s, i.context = u, r = a) : (typeof i.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
   } else {
-    i = t.stateNode, _p(e, t), a = t.memoizedProps, u = t.type === t.elementType ? a : on(t.type, a), i.props = u, f = t.pendingProps, c = i.context, s = n.contextType, typeof s == "object" && s !== null ? s = en(s) : (s = Ft(n) ? Ar : ht.current, s = El(t, s));
+    i = t.stateNode, _p(e, t), a = t.memoizedProps, u = t.type === t.elementType ? a : on(t.type, a), i.props = u, f = t.pendingProps, c = i.context, s = n.contextType, typeof s == "object" && s !== null ? s = en(s) : (s = bt(n) ? Ar : mt.current, s = El(t, s));
     var h = n.getDerivedStateFromProps;
-    (d = typeof h == "function" || typeof i.getSnapshotBeforeUpdate == "function") || typeof i.UNSAFE_componentWillReceiveProps != "function" && typeof i.componentWillReceiveProps != "function" || (a !== f || c !== s) && _f(t, i, r, s), er = !1, c = t.memoizedState, i.state = c, Yi(t, r, i, l);
+    (p = typeof h == "function" || typeof i.getSnapshotBeforeUpdate == "function") || typeof i.UNSAFE_componentWillReceiveProps != "function" && typeof i.componentWillReceiveProps != "function" || (a !== f || c !== s) && _f(t, i, r, s), er = !1, c = t.memoizedState, i.state = c, Gi(t, r, i, l);
     var g = t.memoizedState;
-    a !== f || c !== g || bt.current || er ? (typeof h == "function" && (Os(t, n, h, r), g = t.memoizedState), (u = er || Cf(t, n, u, r, c, g, s) || !1) ? (d || typeof i.UNSAFE_componentWillUpdate != "function" && typeof i.componentWillUpdate != "function" || (typeof i.componentWillUpdate == "function" && i.componentWillUpdate(r, g, s), typeof i.UNSAFE_componentWillUpdate == "function" && i.UNSAFE_componentWillUpdate(r, g, s)), typeof i.componentDidUpdate == "function" && (t.flags |= 4), typeof i.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof i.componentDidUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 4), typeof i.getSnapshotBeforeUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = g), i.props = r, i.state = g, i.context = s, r = u) : (typeof i.componentDidUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 4), typeof i.getSnapshotBeforeUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 1024), r = !1);
+    a !== f || c !== g || Ft.current || er ? (typeof h == "function" && (Os(t, n, h, r), g = t.memoizedState), (u = er || Cf(t, n, u, r, c, g, s) || !1) ? (p || typeof i.UNSAFE_componentWillUpdate != "function" && typeof i.componentWillUpdate != "function" || (typeof i.componentWillUpdate == "function" && i.componentWillUpdate(r, g, s), typeof i.UNSAFE_componentWillUpdate == "function" && i.UNSAFE_componentWillUpdate(r, g, s)), typeof i.componentDidUpdate == "function" && (t.flags |= 4), typeof i.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof i.componentDidUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 4), typeof i.getSnapshotBeforeUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = g), i.props = r, i.state = g, i.context = s, r = u) : (typeof i.componentDidUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 4), typeof i.getSnapshotBeforeUpdate != "function" || a === e.memoizedProps && c === e.memoizedState || (t.flags |= 1024), r = !1);
   }
   return Ws(e, t, n, r, o, l);
 }
 function Ws(e, t, n, r, l, o) {
   Zp(e, t);
   var i = (t.flags & 128) !== 0;
-  if (!r && !i) return l && gf(t, n, !1), jn(e, t, o);
-  r = t.stateNode, gv.current = t;
+  if (!r && !i) return l && gf(t, n, !1), Hn(e, t, o);
+  r = t.stateNode, yv.current = t;
   var a = i && typeof n.getDerivedStateFromError != "function" ? null : r.render();
-  return t.flags |= 1, e !== null && i ? (t.child = Cl(t, e.child, null, o), t.child = Cl(t, null, a, o)) : xt(e, t, a, o), t.memoizedState = r.state, l && gf(t, n, !0), t.child;
+  return t.flags |= 1, e !== null && i ? (t.child = Cl(t, e.child, null, o), t.child = Cl(t, null, a, o)) : wt(e, t, a, o), t.memoizedState = r.state, l && gf(t, n, !0), t.child;
 }
 function qp(e) {
   var t = e.stateNode;
   t.pendingContext ? vf(e, t.pendingContext, t.pendingContext !== t.context) : t.context && vf(e, t.context, !1), Wu(e, t.containerInfo);
 }
 function Lf(e, t, n, r, l) {
-  return Tl(), Ru(l), t.flags |= 256, xt(e, t, n, r), t.child;
+  return Tl(), Ru(l), t.flags |= 256, wt(e, t, n, r), t.child;
 }
 var Us = { dehydrated: null, treeContext: null, retryLane: 0 };
 function $s(e) {
@@ -3452,7 +3452,7 @@ function eh(e, t, n) {
   var r = t.pendingProps, l = De.current, o = !1, i = (t.flags & 128) !== 0, a;
   if ((a = i) || (a = e !== null && e.memoizedState === null ? !1 : (l & 2) !== 0), a ? (o = !0, t.flags &= -129) : (e === null || e.memoizedState !== null) && (l |= 1), Te(De, l & 1), e === null)
     return Rs(t), e = t.memoizedState, e !== null && (e = e.dehydrated, e !== null) ? (t.mode & 1 ? e.data === "$!" ? t.lanes = 8 : t.lanes = 1073741824 : t.lanes = 1, null) : (i = r.children, e = r.fallback, o ? (r = t.mode, o = t.child, i = { mode: "hidden", children: i }, !(r & 1) && o !== null ? (o.childLanes = 0, o.pendingProps = i) : o = xa(i, r, 0, null), e = Dr(e, r, n, null), o.return = t, e.return = t, o.sibling = e, t.child = o, t.child.memoizedState = $s(n), t.memoizedState = Us, e) : Ju(t, i));
-  if (l = e.memoizedState, l !== null && (a = l.dehydrated, a !== null)) return yv(e, t, i, r, a, l, n);
+  if (l = e.memoizedState, l !== null && (a = l.dehydrated, a !== null)) return xv(e, t, i, r, a, l, n);
   if (o) {
     o = r.fallback, i = t.mode, l = e.child, a = l.sibling;
     var s = { mode: "hidden", children: r.children };
@@ -3463,19 +3463,19 @@ function eh(e, t, n) {
 function Ju(e, t) {
   return t = xa({ mode: "visible", children: t }, e.mode, 0, null), t.return = e, e.child = t;
 }
-function ii(e, t, n, r) {
+function ai(e, t, n, r) {
   return r !== null && Ru(r), Cl(t, e.child, null, n), e = Ju(t, t.pendingProps.children), e.flags |= 2, t.memoizedState = null, e;
 }
-function yv(e, t, n, r, l, o, i) {
+function xv(e, t, n, r, l, o, i) {
   if (n)
-    return t.flags & 256 ? (t.flags &= -257, r = es(Error(z(422))), ii(e, t, i, r)) : t.memoizedState !== null ? (t.child = e.child, t.flags |= 128, null) : (o = r.fallback, l = t.mode, r = xa({ mode: "visible", children: r.children }, l, 0, null), o = Dr(o, l, i, null), o.flags |= 2, r.return = t, o.return = t, r.sibling = o, t.child = r, t.mode & 1 && Cl(t, e.child, null, i), t.child.memoizedState = $s(i), t.memoizedState = Us, o);
-  if (!(t.mode & 1)) return ii(e, t, i, null);
+    return t.flags & 256 ? (t.flags &= -257, r = es(Error(z(422))), ai(e, t, i, r)) : t.memoizedState !== null ? (t.child = e.child, t.flags |= 128, null) : (o = r.fallback, l = t.mode, r = xa({ mode: "visible", children: r.children }, l, 0, null), o = Dr(o, l, i, null), o.flags |= 2, r.return = t, o.return = t, r.sibling = o, t.child = r, t.mode & 1 && Cl(t, e.child, null, i), t.child.memoizedState = $s(i), t.memoizedState = Us, o);
+  if (!(t.mode & 1)) return ai(e, t, i, null);
   if (l.data === "$!") {
     if (r = l.nextSibling && l.nextSibling.dataset, r) var a = r.dgst;
-    return r = a, o = Error(z(419)), r = es(o, r, void 0), ii(e, t, i, r);
+    return r = a, o = Error(z(419)), r = es(o, r, void 0), ai(e, t, i, r);
   }
   if (a = (i & e.childLanes) !== 0, Pt || a) {
-    if (r = tt, r !== null) {
+    if (r = nt, r !== null) {
       switch (i & -i) {
         case 4:
           l = 2;
@@ -3512,11 +3512,11 @@ function yv(e, t, n, r, l, o, i) {
         default:
           l = 0;
       }
-      l = l & (r.suspendedLanes | i) ? 0 : l, l !== 0 && l !== o.retryLane && (o.retryLane = l, On(e, l), cn(r, e, l, -1));
+      l = l & (r.suspendedLanes | i) ? 0 : l, l !== 0 && l !== o.retryLane && (o.retryLane = l, jn(e, l), cn(r, e, l, -1));
     }
-    return rc(), r = es(Error(z(421))), ii(e, t, i, r);
+    return rc(), r = es(Error(z(421))), ai(e, t, i, r);
   }
-  return l.data === "$?" ? (t.flags |= 128, t.child = e.child, t = Fv.bind(null, e), l._reactRetry = t, null) : (e = o.treeContext, Ot = cr(l.nextSibling), jt = t, Fe = !0, sn = null, e !== null && (Gt[Xt++] = _n, Gt[Xt++] = Mn, Gt[Xt++] = Or, _n = e.id, Mn = e.overflow, Or = t), t = Ju(t, r.children), t.flags |= 4096, t);
+  return l.data === "$?" ? (t.flags |= 128, t.child = e.child, t = Nv.bind(null, e), l._reactRetry = t, null) : (e = o.treeContext, Ot = cr(l.nextSibling), jt = t, be = !0, sn = null, e !== null && (Gt[Xt++] = Mn, Gt[Xt++] = In, Gt[Xt++] = Or, Mn = e.id, In = e.overflow, Or = t), t = Ju(t, r.children), t.flags |= 4096, t);
 }
 function zf(e, t, n) {
   e.lanes |= t;
@@ -3529,7 +3529,7 @@ function ts(e, t, n, r, l) {
 }
 function th(e, t, n) {
   var r = t.pendingProps, l = r.revealOrder, o = r.tail;
-  if (xt(e, t, r.children, n), r = De.current, r & 2) r = r & 1 | 2, t.flags |= 128;
+  if (wt(e, t, r.children, n), r = De.current, r & 2) r = r & 1 | 2, t.flags |= 128;
   else {
     if (e !== null && e.flags & 128) e: for (e = t.child; e !== null; ) {
       if (e.tag === 13) e.memoizedState !== null && zf(e, n, t);
@@ -3550,12 +3550,12 @@ function th(e, t, n) {
   if (Te(De, r), !(t.mode & 1)) t.memoizedState = null;
   else switch (l) {
     case "forwards":
-      for (n = t.child, l = null; n !== null; ) e = n.alternate, e !== null && Gi(e) === null && (l = n), n = n.sibling;
+      for (n = t.child, l = null; n !== null; ) e = n.alternate, e !== null && Xi(e) === null && (l = n), n = n.sibling;
       n = l, n === null ? (l = t.child, t.child = null) : (l = n.sibling, n.sibling = null), ts(t, !1, l, n, o);
       break;
     case "backwards":
       for (n = null, l = t.child, t.child = null; l !== null; ) {
-        if (e = l.alternate, e !== null && Gi(e) === null) {
+        if (e = l.alternate, e !== null && Xi(e) === null) {
           t.child = l;
           break;
         }
@@ -3571,10 +3571,10 @@ function th(e, t, n) {
   }
   return t.child;
 }
-function Ei(e, t) {
+function Ti(e, t) {
   !(t.mode & 1) && e !== null && (e.alternate = null, t.alternate = null, t.flags |= 2);
 }
-function jn(e, t, n) {
+function Hn(e, t, n) {
   if (e !== null && (t.dependencies = e.dependencies), Hr |= t.lanes, !(n & t.childLanes)) return null;
   if (e !== null && t.child !== e.child) throw Error(z(153));
   if (t.child !== null) {
@@ -3583,7 +3583,7 @@ function jn(e, t, n) {
   }
   return t.child;
 }
-function xv(e, t, n) {
+function wv(e, t, n) {
   switch (t.tag) {
     case 3:
       qp(t), Tl();
@@ -3592,18 +3592,18 @@ function xv(e, t, n) {
       Mp(t);
       break;
     case 1:
-      Ft(t.type) && Wi(t);
+      bt(t.type) && Ui(t);
       break;
     case 4:
       Wu(t, t.stateNode.containerInfo);
       break;
     case 10:
       var r = t.type._context, l = t.memoizedProps.value;
-      Te(Vi, r._currentValue), r._currentValue = l;
+      Te(Qi, r._currentValue), r._currentValue = l;
       break;
     case 13:
       if (r = t.memoizedState, r !== null)
-        return r.dehydrated !== null ? (Te(De, De.current & 1), t.flags |= 128, null) : n & t.child.childLanes ? eh(e, t, n) : (Te(De, De.current & 1), e = jn(e, t, n), e !== null ? e.sibling : null);
+        return r.dehydrated !== null ? (Te(De, De.current & 1), t.flags |= 128, null) : n & t.child.childLanes ? eh(e, t, n) : (Te(De, De.current & 1), e = Hn(e, t, n), e !== null ? e.sibling : null);
       Te(De, De.current & 1);
       break;
     case 19:
@@ -3617,7 +3617,7 @@ function xv(e, t, n) {
     case 23:
       return t.lanes = 0, Jp(e, t, n);
   }
-  return jn(e, t, n);
+  return Hn(e, t, n);
 }
 var nh, Vs, rh, lh;
 nh = function(e, t) {
@@ -3653,7 +3653,7 @@ rh = function(e, t, n, r) {
         l = gs(e, l), r = gs(e, r), o = [];
         break;
       default:
-        typeof l.onClick != "function" && typeof r.onClick == "function" && (e.onclick = Hi);
+        typeof l.onClick != "function" && typeof r.onClick == "function" && (e.onclick = Ki);
     }
     xs(n, r);
     var i;
@@ -3661,7 +3661,7 @@ rh = function(e, t, n, r) {
     for (u in l) if (!r.hasOwnProperty(u) && l.hasOwnProperty(u) && l[u] != null) if (u === "style") {
       var a = l[u];
       for (i in a) a.hasOwnProperty(i) && (n || (n = {}), n[i] = "");
-    } else u !== "dangerouslySetInnerHTML" && u !== "children" && u !== "suppressContentEditableWarning" && u !== "suppressHydrationWarning" && u !== "autoFocus" && (uo.hasOwnProperty(u) ? o || (o = []) : (o = o || []).push(u, null));
+    } else u !== "dangerouslySetInnerHTML" && u !== "children" && u !== "suppressContentEditableWarning" && u !== "suppressHydrationWarning" && u !== "autoFocus" && (co.hasOwnProperty(u) ? o || (o = []) : (o = o || []).push(u, null));
     for (u in r) {
       var s = r[u];
       if (a = l != null ? l[u] : void 0, r.hasOwnProperty(u) && s !== a && (s != null || a != null)) if (u === "style") if (a) {
@@ -3671,7 +3671,7 @@ rh = function(e, t, n, r) {
         u,
         n
       )), n = s;
-      else u === "dangerouslySetInnerHTML" ? (s = s ? s.__html : void 0, a = a ? a.__html : void 0, s != null && a !== s && (o = o || []).push(u, s)) : u === "children" ? typeof s != "string" && typeof s != "number" || (o = o || []).push(u, "" + s) : u !== "suppressContentEditableWarning" && u !== "suppressHydrationWarning" && (uo.hasOwnProperty(u) ? (s != null && u === "onScroll" && Me("scroll", e), o || a === s || (o = [])) : (o = o || []).push(u, s));
+      else u === "dangerouslySetInnerHTML" ? (s = s ? s.__html : void 0, a = a ? a.__html : void 0, s != null && a !== s && (o = o || []).push(u, s)) : u === "children" ? typeof s != "string" && typeof s != "number" || (o = o || []).push(u, "" + s) : u !== "suppressContentEditableWarning" && u !== "suppressHydrationWarning" && (co.hasOwnProperty(u) ? (s != null && u === "onScroll" && Me("scroll", e), o || a === s || (o = [])) : (o = o || []).push(u, s));
     }
     n && (o = o || []).push("style", n);
     var u = o;
@@ -3682,7 +3682,7 @@ lh = function(e, t, n, r) {
   n !== r && (t.flags |= 4);
 };
 function Wl(e, t) {
-  if (!Fe) switch (e.tailMode) {
+  if (!be) switch (e.tailMode) {
     case "hidden":
       t = e.tail;
       for (var n = null; t !== null; ) t.alternate !== null && (n = t), t = t.sibling;
@@ -3694,13 +3694,13 @@ function Wl(e, t) {
       r === null ? t || e.tail === null ? e.tail = null : e.tail.sibling = null : r.sibling = null;
   }
 }
-function ct(e) {
+function ft(e) {
   var t = e.alternate !== null && e.alternate.child === e.child, n = 0, r = 0;
   if (t) for (var l = e.child; l !== null; ) n |= l.lanes | l.childLanes, r |= l.subtreeFlags & 14680064, r |= l.flags & 14680064, l.return = e, l = l.sibling;
   else for (l = e.child; l !== null; ) n |= l.lanes | l.childLanes, r |= l.subtreeFlags, r |= l.flags, l.return = e, l = l.sibling;
   return e.subtreeFlags |= r, e.childLanes = n, t;
 }
-function wv(e, t, n) {
+function kv(e, t, n) {
   var r = t.pendingProps;
   switch (Bu(t), t.tag) {
     case 2:
@@ -3713,24 +3713,24 @@ function wv(e, t, n) {
     case 12:
     case 9:
     case 14:
-      return ct(t), null;
+      return ft(t), null;
     case 1:
-      return Ft(t.type) && Ki(), ct(t), null;
+      return bt(t.type) && Wi(), ft(t), null;
     case 3:
-      return r = t.stateNode, _l(), Ie(bt), Ie(ht), $u(), r.pendingContext && (r.context = r.pendingContext, r.pendingContext = null), (e === null || e.child === null) && (li(t) ? t.flags |= 4 : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, sn !== null && (eu(sn), sn = null))), Vs(e, t), ct(t), null;
+      return r = t.stateNode, _l(), Ie(Ft), Ie(mt), $u(), r.pendingContext && (r.context = r.pendingContext, r.pendingContext = null), (e === null || e.child === null) && (oi(t) ? t.flags |= 4 : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, sn !== null && (eu(sn), sn = null))), Vs(e, t), ft(t), null;
     case 5:
       Uu(t);
-      var l = Nr(So.current);
+      var l = Nr(Eo.current);
       if (n = t.type, e !== null && t.stateNode != null) rh(e, t, n, r, l), e.ref !== t.ref && (t.flags |= 512, t.flags |= 2097152);
       else {
         if (!r) {
           if (t.stateNode === null) throw Error(z(166));
-          return ct(t), null;
+          return ft(t), null;
         }
-        if (e = Nr(kn.current), li(t)) {
+        if (e = Nr(kn.current), oi(t)) {
           r = t.stateNode, n = t.type;
           var o = t.memoizedProps;
-          switch (r[gn] = t, r[wo] = o, e = (t.mode & 1) !== 0, n) {
+          switch (r[gn] = t, r[ko] = o, e = (t.mode & 1) !== 0, n) {
             case "dialog":
               Me("cancel", r), Me("close", r);
               break;
@@ -3769,28 +3769,28 @@ function wv(e, t, n) {
           xs(n, o), l = null;
           for (var i in o) if (o.hasOwnProperty(i)) {
             var a = o[i];
-            i === "children" ? typeof a == "string" ? r.textContent !== a && (o.suppressHydrationWarning !== !0 && ri(r.textContent, a, e), l = ["children", a]) : typeof a == "number" && r.textContent !== "" + a && (o.suppressHydrationWarning !== !0 && ri(
+            i === "children" ? typeof a == "string" ? r.textContent !== a && (o.suppressHydrationWarning !== !0 && li(r.textContent, a, e), l = ["children", a]) : typeof a == "number" && r.textContent !== "" + a && (o.suppressHydrationWarning !== !0 && li(
               r.textContent,
               a,
               e
-            ), l = ["children", "" + a]) : uo.hasOwnProperty(i) && a != null && i === "onScroll" && Me("scroll", r);
+            ), l = ["children", "" + a]) : co.hasOwnProperty(i) && a != null && i === "onScroll" && Me("scroll", r);
           }
           switch (n) {
             case "input":
-              Go(r), Wc(r, o, !0);
+              Xo(r), Wc(r, o, !0);
               break;
             case "textarea":
-              Go(r), $c(r);
+              Xo(r), $c(r);
               break;
             case "select":
             case "option":
               break;
             default:
-              typeof o.onClick == "function" && (r.onclick = Hi);
+              typeof o.onClick == "function" && (r.onclick = Ki);
           }
           r = l, t.updateQueue = r, r !== null && (t.flags |= 4);
         } else {
-          i = l.nodeType === 9 ? l : l.ownerDocument, e === "http://www.w3.org/1999/xhtml" && (e = Nd(n)), e === "http://www.w3.org/1999/xhtml" ? n === "script" ? (e = i.createElement("div"), e.innerHTML = "<script><\/script>", e = e.removeChild(e.firstChild)) : typeof r.is == "string" ? e = i.createElement(n, { is: r.is }) : (e = i.createElement(n), n === "select" && (i = e, r.multiple ? i.multiple = !0 : r.size && (i.size = r.size))) : e = i.createElementNS(e, n), e[gn] = t, e[wo] = r, nh(e, t, !1, !1), t.stateNode = e;
+          i = l.nodeType === 9 ? l : l.ownerDocument, e === "http://www.w3.org/1999/xhtml" && (e = Nd(n)), e === "http://www.w3.org/1999/xhtml" ? n === "script" ? (e = i.createElement("div"), e.innerHTML = "<script><\/script>", e = e.removeChild(e.firstChild)) : typeof r.is == "string" ? e = i.createElement(n, { is: r.is }) : (e = i.createElement(n), n === "select" && (i = e, r.multiple ? i.multiple = !0 : r.size && (i.size = r.size))) : e = i.createElementNS(e, n), e[gn] = t, e[ko] = r, nh(e, t, !1, !1), t.stateNode = e;
           e: {
             switch (i = ws(n, r), n) {
               case "dialog":
@@ -3838,14 +3838,14 @@ function wv(e, t, n) {
             xs(n, l), a = l;
             for (o in a) if (a.hasOwnProperty(o)) {
               var s = a[o];
-              o === "style" ? Dd(e, s) : o === "dangerouslySetInnerHTML" ? (s = s ? s.__html : void 0, s != null && Ld(e, s)) : o === "children" ? typeof s == "string" ? (n !== "textarea" || s !== "") && co(e, s) : typeof s == "number" && co(e, "" + s) : o !== "suppressContentEditableWarning" && o !== "suppressHydrationWarning" && o !== "autoFocus" && (uo.hasOwnProperty(o) ? s != null && o === "onScroll" && Me("scroll", e) : s != null && ku(e, o, s, i));
+              o === "style" ? Dd(e, s) : o === "dangerouslySetInnerHTML" ? (s = s ? s.__html : void 0, s != null && Ld(e, s)) : o === "children" ? typeof s == "string" ? (n !== "textarea" || s !== "") && fo(e, s) : typeof s == "number" && fo(e, "" + s) : o !== "suppressContentEditableWarning" && o !== "suppressHydrationWarning" && o !== "autoFocus" && (co.hasOwnProperty(o) ? s != null && o === "onScroll" && Me("scroll", e) : s != null && ku(e, o, s, i));
             }
             switch (n) {
               case "input":
-                Go(e), Wc(e, r, !1);
+                Xo(e), Wc(e, r, !1);
                 break;
               case "textarea":
-                Go(e), $c(e);
+                Xo(e), $c(e);
                 break;
               case "option":
                 r.value != null && e.setAttribute("value", "" + mr(r.value));
@@ -3859,7 +3859,7 @@ function wv(e, t, n) {
                 );
                 break;
               default:
-                typeof l.onClick == "function" && (e.onclick = Hi);
+                typeof l.onClick == "function" && (e.onclick = Ki);
             }
             switch (n) {
               case "button":
@@ -3879,49 +3879,49 @@ function wv(e, t, n) {
         }
         t.ref !== null && (t.flags |= 512, t.flags |= 2097152);
       }
-      return ct(t), null;
+      return ft(t), null;
     case 6:
       if (e && t.stateNode != null) lh(e, t, e.memoizedProps, r);
       else {
         if (typeof r != "string" && t.stateNode === null) throw Error(z(166));
-        if (n = Nr(So.current), Nr(kn.current), li(t)) {
+        if (n = Nr(Eo.current), Nr(kn.current), oi(t)) {
           if (r = t.stateNode, n = t.memoizedProps, r[gn] = t, (o = r.nodeValue !== n) && (e = jt, e !== null)) switch (e.tag) {
             case 3:
-              ri(r.nodeValue, n, (e.mode & 1) !== 0);
+              li(r.nodeValue, n, (e.mode & 1) !== 0);
               break;
             case 5:
-              e.memoizedProps.suppressHydrationWarning !== !0 && ri(r.nodeValue, n, (e.mode & 1) !== 0);
+              e.memoizedProps.suppressHydrationWarning !== !0 && li(r.nodeValue, n, (e.mode & 1) !== 0);
           }
           o && (t.flags |= 4);
         } else r = (n.nodeType === 9 ? n : n.ownerDocument).createTextNode(r), r[gn] = t, t.stateNode = r;
       }
-      return ct(t), null;
+      return ft(t), null;
     case 13:
       if (Ie(De), r = t.memoizedState, e === null || e.memoizedState !== null && e.memoizedState.dehydrated !== null) {
-        if (Fe && Ot !== null && t.mode & 1 && !(t.flags & 128)) Sp(), Tl(), t.flags |= 98560, o = !1;
-        else if (o = li(t), r !== null && r.dehydrated !== null) {
+        if (be && Ot !== null && t.mode & 1 && !(t.flags & 128)) Sp(), Tl(), t.flags |= 98560, o = !1;
+        else if (o = oi(t), r !== null && r.dehydrated !== null) {
           if (e === null) {
             if (!o) throw Error(z(318));
             if (o = t.memoizedState, o = o !== null ? o.dehydrated : null, !o) throw Error(z(317));
             o[gn] = t;
           } else Tl(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
-          ct(t), o = !1;
+          ft(t), o = !1;
         } else sn !== null && (eu(sn), sn = null), o = !0;
         if (!o) return t.flags & 65536 ? t : null;
       }
-      return t.flags & 128 ? (t.lanes = n, t) : (r = r !== null, r !== (e !== null && e.memoizedState !== null) && r && (t.child.flags |= 8192, t.mode & 1 && (e === null || De.current & 1 ? qe === 0 && (qe = 3) : rc())), t.updateQueue !== null && (t.flags |= 4), ct(t), null);
+      return t.flags & 128 ? (t.lanes = n, t) : (r = r !== null, r !== (e !== null && e.memoizedState !== null) && r && (t.child.flags |= 8192, t.mode & 1 && (e === null || De.current & 1 ? qe === 0 && (qe = 3) : rc())), t.updateQueue !== null && (t.flags |= 4), ft(t), null);
     case 4:
-      return _l(), Vs(e, t), e === null && yo(t.stateNode.containerInfo), ct(t), null;
+      return _l(), Vs(e, t), e === null && xo(t.stateNode.containerInfo), ft(t), null;
     case 10:
-      return ju(t.type._context), ct(t), null;
+      return ju(t.type._context), ft(t), null;
     case 17:
-      return Ft(t.type) && Ki(), ct(t), null;
+      return bt(t.type) && Wi(), ft(t), null;
     case 19:
-      if (Ie(De), o = t.memoizedState, o === null) return ct(t), null;
+      if (Ie(De), o = t.memoizedState, o === null) return ft(t), null;
       if (r = (t.flags & 128) !== 0, i = o.rendering, i === null) if (r) Wl(o, !1);
       else {
         if (qe !== 0 || e !== null && e.flags & 128) for (e = t.child; e !== null; ) {
-          if (i = Gi(e), i !== null) {
+          if (i = Xi(e), i !== null) {
             for (t.flags |= 128, Wl(o, !1), r = i.updateQueue, r !== null && (t.updateQueue = r, t.flags |= 4), t.subtreeFlags = 0, r = n, n = t.child; n !== null; ) o = n, e = r, o.flags &= 14680066, i = o.alternate, i === null ? (o.childLanes = 0, o.lanes = e, o.child = null, o.subtreeFlags = 0, o.memoizedProps = null, o.memoizedState = null, o.updateQueue = null, o.dependencies = null, o.stateNode = null) : (o.childLanes = i.childLanes, o.lanes = i.lanes, o.child = i.child, o.subtreeFlags = 0, o.deletions = null, o.memoizedProps = i.memoizedProps, o.memoizedState = i.memoizedState, o.updateQueue = i.updateQueue, o.type = i.type, e = i.dependencies, o.dependencies = e === null ? null : { lanes: e.lanes, firstContext: e.firstContext }), n = n.sibling;
             return Te(De, De.current & 1 | 2), t.child;
           }
@@ -3930,15 +3930,15 @@ function wv(e, t, n) {
         o.tail !== null && $e() > Il && (t.flags |= 128, r = !0, Wl(o, !1), t.lanes = 4194304);
       }
       else {
-        if (!r) if (e = Gi(i), e !== null) {
-          if (t.flags |= 128, r = !0, n = e.updateQueue, n !== null && (t.updateQueue = n, t.flags |= 4), Wl(o, !0), o.tail === null && o.tailMode === "hidden" && !i.alternate && !Fe) return ct(t), null;
+        if (!r) if (e = Xi(i), e !== null) {
+          if (t.flags |= 128, r = !0, n = e.updateQueue, n !== null && (t.updateQueue = n, t.flags |= 4), Wl(o, !0), o.tail === null && o.tailMode === "hidden" && !i.alternate && !be) return ft(t), null;
         } else 2 * $e() - o.renderingStartTime > Il && n !== 1073741824 && (t.flags |= 128, r = !0, Wl(o, !1), t.lanes = 4194304);
         o.isBackwards ? (i.sibling = t.child, t.child = i) : (n = o.last, n !== null ? n.sibling = i : t.child = i, o.last = i);
       }
-      return o.tail !== null ? (t = o.tail, o.rendering = t, o.tail = t.sibling, o.renderingStartTime = $e(), t.sibling = null, n = De.current, Te(De, r ? n & 1 | 2 : n & 1), t) : (ct(t), null);
+      return o.tail !== null ? (t = o.tail, o.rendering = t, o.tail = t.sibling, o.renderingStartTime = $e(), t.sibling = null, n = De.current, Te(De, r ? n & 1 | 2 : n & 1), t) : (ft(t), null);
     case 22:
     case 23:
-      return nc(), r = t.memoizedState !== null, e !== null && e.memoizedState !== null !== r && (t.flags |= 8192), r && t.mode & 1 ? Dt & 1073741824 && (ct(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : ct(t), null;
+      return nc(), r = t.memoizedState !== null, e !== null && e.memoizedState !== null !== r && (t.flags |= 8192), r && t.mode & 1 ? Dt & 1073741824 && (ft(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : ft(t), null;
     case 24:
       return null;
     case 25:
@@ -3946,12 +3946,12 @@ function wv(e, t, n) {
   }
   throw Error(z(156, t.tag));
 }
-function kv(e, t) {
+function Sv(e, t) {
   switch (Bu(t), t.tag) {
     case 1:
-      return Ft(t.type) && Ki(), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
+      return bt(t.type) && Wi(), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
     case 3:
-      return _l(), Ie(bt), Ie(ht), $u(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+      return _l(), Ie(Ft), Ie(mt), $u(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
     case 5:
       return Uu(t), null;
     case 13:
@@ -3975,7 +3975,7 @@ function kv(e, t) {
       return null;
   }
 }
-var ai = !1, dt = !1, Sv = typeof WeakSet == "function" ? WeakSet : Set, O = null;
+var si = !1, pt = !1, Ev = typeof WeakSet == "function" ? WeakSet : Set, O = null;
 function fl(e, t) {
   var n = e.ref;
   if (n !== null) if (typeof n == "function") try {
@@ -3993,8 +3993,8 @@ function Qs(e, t, n) {
   }
 }
 var Df = !1;
-function Ev(e, t) {
-  if (bs = Ai, e = up(), zu(e)) {
+function Tv(e, t) {
+  if (Fs = Oi, e = up(), zu(e)) {
     if ("selectionStart" in e) var n = { start: e.selectionStart, end: e.selectionEnd };
     else e: {
       n = (n = e.ownerDocument) && n.defaultView || window;
@@ -4009,13 +4009,13 @@ function Ev(e, t) {
           n = null;
           break e;
         }
-        var i = 0, a = -1, s = -1, u = 0, d = 0, f = e, c = null;
+        var i = 0, a = -1, s = -1, u = 0, p = 0, f = e, c = null;
         t: for (; ; ) {
           for (var h; f !== n || l !== 0 && f.nodeType !== 3 || (a = i + l), f !== o || r !== 0 && f.nodeType !== 3 || (s = i + r), f.nodeType === 3 && (i += f.nodeValue.length), (h = f.firstChild) !== null; )
             c = f, f = h;
           for (; ; ) {
             if (f === e) break t;
-            if (c === n && ++u === l && (a = i), c === o && ++d === r && (s = i), (h = f.nextSibling) !== null) break;
+            if (c === n && ++u === l && (a = i), c === o && ++p === r && (s = i), (h = f.nextSibling) !== null) break;
             f = c, c = f.parentNode;
           }
           f = h;
@@ -4025,7 +4025,7 @@ function Ev(e, t) {
     }
     n = n || { start: 0, end: 0 };
   } else n = null;
-  for (Fs = { focusedElem: e, selectionRange: n }, Ai = !1, O = t; O !== null; ) if (t = O, e = t.child, (t.subtreeFlags & 1028) !== 0 && e !== null) e.return = t, O = e;
+  for (bs = { focusedElem: e, selectionRange: n }, Oi = !1, O = t; O !== null; ) if (t = O, e = t.child, (t.subtreeFlags & 1028) !== 0 && e !== null) e.return = t, O = e;
   else for (; O !== null; ) {
     t = O;
     try {
@@ -4037,8 +4037,8 @@ function Ev(e, t) {
           break;
         case 1:
           if (g !== null) {
-            var m = g.memoizedProps, x = g.memoizedState, v = t.stateNode, p = v.getSnapshotBeforeUpdate(t.elementType === t.type ? m : on(t.type, m), x);
-            v.__reactInternalSnapshotBeforeUpdate = p;
+            var m = g.memoizedProps, w = g.memoizedState, v = t.stateNode, d = v.getSnapshotBeforeUpdate(t.elementType === t.type ? m : on(t.type, m), w);
+            v.__reactInternalSnapshotBeforeUpdate = d;
           }
           break;
         case 3:
@@ -4053,8 +4053,8 @@ function Ev(e, t) {
         default:
           throw Error(z(163));
       }
-    } catch (w) {
-      Ke(t, t.return, w);
+    } catch (x) {
+      Ke(t, t.return, x);
     }
     if (e = t.sibling, e !== null) {
       e.return = t.return, O = e;
@@ -4105,7 +4105,7 @@ function Ys(e) {
 }
 function oh(e) {
   var t = e.alternate;
-  t !== null && (e.alternate = null, oh(t)), e.child = null, e.deletions = null, e.sibling = null, e.tag === 5 && (t = e.stateNode, t !== null && (delete t[gn], delete t[wo], delete t[zs], delete t[ov], delete t[iv])), e.stateNode = null, e.return = null, e.dependencies = null, e.memoizedProps = null, e.memoizedState = null, e.pendingProps = null, e.stateNode = null, e.updateQueue = null;
+  t !== null && (e.alternate = null, oh(t)), e.child = null, e.deletions = null, e.sibling = null, e.tag === 5 && (t = e.stateNode, t !== null && (delete t[gn], delete t[ko], delete t[zs], delete t[iv], delete t[av])), e.stateNode = null, e.return = null, e.dependencies = null, e.memoizedProps = null, e.memoizedState = null, e.pendingProps = null, e.stateNode = null, e.updateQueue = null;
 }
 function ih(e) {
   return e.tag === 5 || e.tag === 3 || e.tag === 4;
@@ -4125,7 +4125,7 @@ function Bf(e) {
 }
 function Gs(e, t, n) {
   var r = e.tag;
-  if (r === 5 || r === 6) e = e.stateNode, t ? n.nodeType === 8 ? n.parentNode.insertBefore(e, t) : n.insertBefore(e, t) : (n.nodeType === 8 ? (t = n.parentNode, t.insertBefore(e, n)) : (t = n, t.appendChild(e)), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = Hi));
+  if (r === 5 || r === 6) e = e.stateNode, t ? n.nodeType === 8 ? n.parentNode.insertBefore(e, t) : n.insertBefore(e, t) : (n.nodeType === 8 ? (t = n.parentNode, t.insertBefore(e, n)) : (t = n, t.appendChild(e)), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = Ki));
   else if (r !== 4 && (e = e.child, e !== null)) for (Gs(e, t, n), e = e.sibling; e !== null; ) Gs(e, t, n), e = e.sibling;
 }
 function Xs(e, t, n) {
@@ -4133,7 +4133,7 @@ function Xs(e, t, n) {
   if (r === 5 || r === 6) e = e.stateNode, t ? n.insertBefore(e, t) : n.appendChild(e);
   else if (r !== 4 && (e = e.child, e !== null)) for (Xs(e, t, n), e = e.sibling; e !== null; ) Xs(e, t, n), e = e.sibling;
 }
-var lt = null, an = !1;
+var ot = null, an = !1;
 function Xn(e, t, n) {
   for (n = n.child; n !== null; ) ah(e, t, n), n = n.sibling;
 }
@@ -4144,22 +4144,22 @@ function ah(e, t, n) {
   }
   switch (n.tag) {
     case 5:
-      dt || fl(n, t);
+      pt || fl(n, t);
     case 6:
-      var r = lt, l = an;
-      lt = null, Xn(e, t, n), lt = r, an = l, lt !== null && (an ? (e = lt, n = n.stateNode, e.nodeType === 8 ? e.parentNode.removeChild(n) : e.removeChild(n)) : lt.removeChild(n.stateNode));
+      var r = ot, l = an;
+      ot = null, Xn(e, t, n), ot = r, an = l, ot !== null && (an ? (e = ot, n = n.stateNode, e.nodeType === 8 ? e.parentNode.removeChild(n) : e.removeChild(n)) : ot.removeChild(n.stateNode));
       break;
     case 18:
-      lt !== null && (an ? (e = lt, n = n.stateNode, e.nodeType === 8 ? Ya(e.parentNode, n) : e.nodeType === 1 && Ya(e, n), mo(e)) : Ya(lt, n.stateNode));
+      ot !== null && (an ? (e = ot, n = n.stateNode, e.nodeType === 8 ? Ya(e.parentNode, n) : e.nodeType === 1 && Ya(e, n), vo(e)) : Ya(ot, n.stateNode));
       break;
     case 4:
-      r = lt, l = an, lt = n.stateNode.containerInfo, an = !0, Xn(e, t, n), lt = r, an = l;
+      r = ot, l = an, ot = n.stateNode.containerInfo, an = !0, Xn(e, t, n), ot = r, an = l;
       break;
     case 0:
     case 11:
     case 14:
     case 15:
-      if (!dt && (r = n.updateQueue, r !== null && (r = r.lastEffect, r !== null))) {
+      if (!pt && (r = n.updateQueue, r !== null && (r = r.lastEffect, r !== null))) {
         l = r = r.next;
         do {
           var o = l, i = o.destroy;
@@ -4169,7 +4169,7 @@ function ah(e, t, n) {
       Xn(e, t, n);
       break;
     case 1:
-      if (!dt && (fl(n, t), r = n.stateNode, typeof r.componentWillUnmount == "function")) try {
+      if (!pt && (fl(n, t), r = n.stateNode, typeof r.componentWillUnmount == "function")) try {
         r.props = n.memoizedProps, r.state = n.memoizedState, r.componentWillUnmount();
       } catch (a) {
         Ke(n, t, a);
@@ -4180,7 +4180,7 @@ function ah(e, t, n) {
       Xn(e, t, n);
       break;
     case 22:
-      n.mode & 1 ? (dt = (r = dt) || n.memoizedState !== null, Xn(e, t, n), dt = r) : Xn(e, t, n);
+      n.mode & 1 ? (pt = (r = pt) || n.memoizedState !== null, Xn(e, t, n), pt = r) : Xn(e, t, n);
       break;
     default:
       Xn(e, t, n);
@@ -4191,8 +4191,8 @@ function Rf(e) {
   if (t !== null) {
     e.updateQueue = null;
     var n = e.stateNode;
-    n === null && (n = e.stateNode = new Sv()), t.forEach(function(r) {
-      var l = Nv.bind(null, e, r);
+    n === null && (n = e.stateNode = new Ev()), t.forEach(function(r) {
+      var l = Lv.bind(null, e, r);
       n.has(r) || (n.add(r), r.then(l, l));
     });
   }
@@ -4206,19 +4206,19 @@ function ln(e, t) {
       e: for (; a !== null; ) {
         switch (a.tag) {
           case 5:
-            lt = a.stateNode, an = !1;
+            ot = a.stateNode, an = !1;
             break e;
           case 3:
-            lt = a.stateNode.containerInfo, an = !0;
+            ot = a.stateNode.containerInfo, an = !0;
             break e;
           case 4:
-            lt = a.stateNode.containerInfo, an = !0;
+            ot = a.stateNode.containerInfo, an = !0;
             break e;
         }
         a = a.return;
       }
-      if (lt === null) throw Error(z(160));
-      ah(o, i, l), lt = null, an = !1;
+      if (ot === null) throw Error(z(160));
+      ah(o, i, l), ot = null, an = !1;
       var s = l.alternate;
       s !== null && (s.return = null), l.return = null;
     } catch (u) {
@@ -4254,7 +4254,7 @@ function sh(e, t) {
       if (ln(t, e), hn(e), r & 512 && n !== null && fl(n, n.return), e.flags & 32) {
         var l = e.stateNode;
         try {
-          co(l, "");
+          fo(l, "");
         } catch (m) {
           Ke(e, e.return, m);
         }
@@ -4262,18 +4262,18 @@ function sh(e, t) {
       if (r & 4 && (l = e.stateNode, l != null)) {
         var o = e.memoizedProps, i = n !== null ? n.memoizedProps : o, a = e.type, s = e.updateQueue;
         if (e.updateQueue = null, s !== null) try {
-          a === "input" && o.type === "radio" && o.name != null && bd(l, o), ws(a, i);
+          a === "input" && o.type === "radio" && o.name != null && Fd(l, o), ws(a, i);
           var u = ws(a, o);
           for (i = 0; i < s.length; i += 2) {
-            var d = s[i], f = s[i + 1];
-            d === "style" ? Dd(l, f) : d === "dangerouslySetInnerHTML" ? Ld(l, f) : d === "children" ? co(l, f) : ku(l, d, f, u);
+            var p = s[i], f = s[i + 1];
+            p === "style" ? Dd(l, f) : p === "dangerouslySetInnerHTML" ? Ld(l, f) : p === "children" ? fo(l, f) : ku(l, p, f, u);
           }
           switch (a) {
             case "input":
               ms(l, o);
               break;
             case "textarea":
-              Fd(l, o);
+              bd(l, o);
               break;
             case "select":
               var c = l._wrapperState.wasMultiple;
@@ -4286,7 +4286,7 @@ function sh(e, t) {
                 !0
               ) : hl(l, !!o.multiple, o.multiple ? [] : "", !1));
           }
-          l[wo] = o;
+          l[ko] = o;
         } catch (m) {
           Ke(e, e.return, m);
         }
@@ -4305,7 +4305,7 @@ function sh(e, t) {
       break;
     case 3:
       if (ln(t, e), hn(e), r & 4 && n !== null && n.memoizedState.isDehydrated) try {
-        mo(t.containerInfo);
+        vo(t.containerInfo);
       } catch (m) {
         Ke(e, e.return, m);
       }
@@ -4317,9 +4317,9 @@ function sh(e, t) {
       ln(t, e), hn(e), l = e.child, l.flags & 8192 && (o = l.memoizedState !== null, l.stateNode.isHidden = o, !o || l.alternate !== null && l.alternate.memoizedState !== null || (ec = $e())), r & 4 && Rf(e);
       break;
     case 22:
-      if (d = n !== null && n.memoizedState !== null, e.mode & 1 ? (dt = (u = dt) || d, ln(t, e), dt = u) : ln(t, e), hn(e), r & 8192) {
-        if (u = e.memoizedState !== null, (e.stateNode.isHidden = u) && !d && e.mode & 1) for (O = e, d = e.child; d !== null; ) {
-          for (f = O = d; O !== null; ) {
+      if (p = n !== null && n.memoizedState !== null, e.mode & 1 ? (pt = (u = pt) || p, ln(t, e), pt = u) : ln(t, e), hn(e), r & 8192) {
+        if (u = e.memoizedState !== null, (e.stateNode.isHidden = u) && !p && e.mode & 1) for (O = e, p = e.child; p !== null; ) {
+          for (f = O = p; O !== null; ) {
             switch (c = O, h = c.child, c.tag) {
               case 0:
               case 11:
@@ -4350,12 +4350,12 @@ function sh(e, t) {
             }
             h !== null ? (h.return = c, O = h) : Of(f);
           }
-          d = d.sibling;
+          p = p.sibling;
         }
-        e: for (d = null, f = e; ; ) {
+        e: for (p = null, f = e; ; ) {
           if (f.tag === 5) {
-            if (d === null) {
-              d = f;
+            if (p === null) {
+              p = f;
               try {
                 l = f.stateNode, u ? (o = l.style, typeof o.setProperty == "function" ? o.setProperty("display", "none", "important") : o.display = "none") : (a = f.stateNode, s = f.memoizedProps.style, i = s != null && s.hasOwnProperty("display") ? s.display : null, a.style.display = zd("display", i));
               } catch (m) {
@@ -4363,7 +4363,7 @@ function sh(e, t) {
               }
             }
           } else if (f.tag === 6) {
-            if (d === null) try {
+            if (p === null) try {
               f.stateNode.nodeValue = u ? "" : f.memoizedProps;
             } catch (m) {
               Ke(e, e.return, m);
@@ -4375,9 +4375,9 @@ function sh(e, t) {
           if (f === e) break e;
           for (; f.sibling === null; ) {
             if (f.return === null || f.return === e) break e;
-            d === f && (d = null), f = f.return;
+            p === f && (p = null), f = f.return;
           }
-          d === f && (d = null), f.sibling.return = f.return, f = f.sibling;
+          p === f && (p = null), f.sibling.return = f.return, f = f.sibling;
         }
       }
       break;
@@ -4410,7 +4410,7 @@ function hn(e) {
       switch (r.tag) {
         case 5:
           var l = r.stateNode;
-          r.flags & 32 && (co(l, ""), r.flags &= -33);
+          r.flags & 32 && (fo(l, ""), r.flags &= -33);
           var o = Bf(e);
           Xs(e, o, l);
           break;
@@ -4429,21 +4429,21 @@ function hn(e) {
   }
   t & 4096 && (e.flags &= -4097);
 }
-function Tv(e, t, n) {
+function Cv(e, t, n) {
   O = e, uh(e);
 }
 function uh(e, t, n) {
   for (var r = (e.mode & 1) !== 0; O !== null; ) {
     var l = O, o = l.child;
     if (l.tag === 22 && r) {
-      var i = l.memoizedState !== null || ai;
+      var i = l.memoizedState !== null || si;
       if (!i) {
-        var a = l.alternate, s = a !== null && a.memoizedState !== null || dt;
-        a = ai;
-        var u = dt;
-        if (ai = i, (dt = s) && !u) for (O = l; O !== null; ) i = O, s = i.child, i.tag === 22 && i.memoizedState !== null ? jf(l) : s !== null ? (s.return = i, O = s) : jf(l);
+        var a = l.alternate, s = a !== null && a.memoizedState !== null || pt;
+        a = si;
+        var u = pt;
+        if (si = i, (pt = s) && !u) for (O = l; O !== null; ) i = O, s = i.child, i.tag === 22 && i.memoizedState !== null ? jf(l) : s !== null ? (s.return = i, O = s) : jf(l);
         for (; o !== null; ) O = o, uh(o), o = o.sibling;
-        O = l, ai = a, dt = u;
+        O = l, si = a, pt = u;
       }
       Af(e);
     } else l.subtreeFlags & 8772 && o !== null ? (o.return = l, O = o) : Af(e);
@@ -4459,11 +4459,11 @@ function Af(e) {
           case 0:
           case 11:
           case 15:
-            dt || ga(5, t);
+            pt || ga(5, t);
             break;
           case 1:
             var r = t.stateNode;
-            if (t.flags & 4 && !dt) if (n === null) r.componentDidMount();
+            if (t.flags & 4 && !pt) if (n === null) r.componentDidMount();
             else {
               var l = t.elementType === t.type ? n.memoizedProps : on(t.type, n.memoizedProps);
               r.componentDidUpdate(l, n.memoizedState, r.__reactInternalSnapshotBeforeUpdate);
@@ -4511,10 +4511,10 @@ function Af(e) {
             if (t.memoizedState === null) {
               var u = t.alternate;
               if (u !== null) {
-                var d = u.memoizedState;
-                if (d !== null) {
-                  var f = d.dehydrated;
-                  f !== null && mo(f);
+                var p = u.memoizedState;
+                if (p !== null) {
+                  var f = p.dehydrated;
+                  f !== null && vo(f);
                 }
               }
             }
@@ -4529,7 +4529,7 @@ function Af(e) {
           default:
             throw Error(z(163));
         }
-        dt || t.flags & 512 && Ys(t);
+        pt || t.flags & 512 && Ys(t);
       } catch (c) {
         Ke(t, t.return, c);
       }
@@ -4615,24 +4615,24 @@ function jf(e) {
     O = t.return;
   }
 }
-var Cv = Math.ceil, Zi = Wn.ReactCurrentDispatcher, Zu = Wn.ReactCurrentOwner, qt = Wn.ReactCurrentBatchConfig, me = 0, tt = null, Xe = null, ot = 0, Dt = 0, dl = xr(0), qe = 0, _o = null, Hr = 0, ya = 0, qu = 0, io = null, Mt = null, ec = 0, Il = 1 / 0, En = null, qi = !1, Js = null, dr = null, si = !1, or = null, ea = 0, ao = 0, Zs = null, Ti = -1, Ci = 0;
+var _v = Math.ceil, qi = Wn.ReactCurrentDispatcher, Zu = Wn.ReactCurrentOwner, qt = Wn.ReactCurrentBatchConfig, me = 0, nt = null, Xe = null, it = 0, Dt = 0, dl = xr(0), qe = 0, Mo = null, Hr = 0, ya = 0, qu = 0, io = null, Mt = null, ec = 0, Il = 1 / 0, Tn = null, ea = !1, Js = null, dr = null, ui = !1, or = null, ta = 0, ao = 0, Zs = null, Ci = -1, _i = 0;
 function kt() {
-  return me & 6 ? $e() : Ti !== -1 ? Ti : Ti = $e();
+  return me & 6 ? $e() : Ci !== -1 ? Ci : Ci = $e();
 }
 function pr(e) {
-  return e.mode & 1 ? me & 2 && ot !== 0 ? ot & -ot : sv.transition !== null ? (Ci === 0 && (Ci = Qd()), Ci) : (e = ye, e !== 0 || (e = window.event, e = e === void 0 ? 16 : ep(e.type)), e) : 1;
+  return e.mode & 1 ? me & 2 && it !== 0 ? it & -it : uv.transition !== null ? (_i === 0 && (_i = Qd()), _i) : (e = ye, e !== 0 || (e = window.event, e = e === void 0 ? 16 : ep(e.type)), e) : 1;
 }
 function cn(e, t, n, r) {
   if (50 < ao) throw ao = 0, Zs = null, Error(z(185));
-  Bo(e, n, r), (!(me & 2) || e !== tt) && (e === tt && (!(me & 2) && (ya |= n), qe === 4 && rr(e, ot)), Nt(e, r), n === 1 && me === 0 && !(t.mode & 1) && (Il = $e() + 500, ha && wr()));
+  Ro(e, n, r), (!(me & 2) || e !== nt) && (e === nt && (!(me & 2) && (ya |= n), qe === 4 && rr(e, it)), Nt(e, r), n === 1 && me === 0 && !(t.mode & 1) && (Il = $e() + 500, ha && wr()));
 }
 function Nt(e, t) {
   var n = e.callbackNode;
-  sm(e, t);
-  var r = Ri(e, e === tt ? ot : 0);
+  um(e, t);
+  var r = Ai(e, e === nt ? it : 0);
   if (r === 0) n !== null && Yc(n), e.callbackNode = null, e.callbackPriority = 0;
   else if (t = r & -r, e.callbackPriority !== t) {
-    if (n != null && Yc(n), t === 1) e.tag === 0 ? av(Hf.bind(null, e)) : xp(Hf.bind(null, e)), rv(function() {
+    if (n != null && Yc(n), t === 1) e.tag === 0 ? sv(Hf.bind(null, e)) : xp(Hf.bind(null, e)), lv(function() {
       !(me & 6) && wr();
     }), n = null;
     else {
@@ -4644,13 +4644,13 @@ function Nt(e, t) {
           n = $d;
           break;
         case 16:
-          n = Bi;
+          n = Ri;
           break;
         case 536870912:
           n = Vd;
           break;
         default:
-          n = Bi;
+          n = Ri;
       }
       n = gh(n, ch.bind(null, e));
     }
@@ -4658,51 +4658,51 @@ function Nt(e, t) {
   }
 }
 function ch(e, t) {
-  if (Ti = -1, Ci = 0, me & 6) throw Error(z(327));
+  if (Ci = -1, _i = 0, me & 6) throw Error(z(327));
   var n = e.callbackNode;
   if (xl() && e.callbackNode !== n) return null;
-  var r = Ri(e, e === tt ? ot : 0);
+  var r = Ai(e, e === nt ? it : 0);
   if (r === 0) return null;
-  if (r & 30 || r & e.expiredLanes || t) t = ta(e, r);
+  if (r & 30 || r & e.expiredLanes || t) t = na(e, r);
   else {
     t = r;
     var l = me;
     me |= 2;
     var o = dh();
-    (tt !== e || ot !== t) && (En = null, Il = $e() + 500, zr(e, t));
+    (nt !== e || it !== t) && (Tn = null, Il = $e() + 500, zr(e, t));
     do
       try {
-        Iv();
+        Pv();
         break;
       } catch (a) {
         fh(e, a);
       }
     while (!0);
-    Ou(), Zi.current = o, me = l, Xe !== null ? t = 0 : (tt = null, ot = 0, t = qe);
+    Ou(), qi.current = o, me = l, Xe !== null ? t = 0 : (nt = null, it = 0, t = qe);
   }
   if (t !== 0) {
-    if (t === 2 && (l = Cs(e), l !== 0 && (r = l, t = qs(e, l))), t === 1) throw n = _o, zr(e, 0), rr(e, r), Nt(e, $e()), n;
+    if (t === 2 && (l = Cs(e), l !== 0 && (r = l, t = qs(e, l))), t === 1) throw n = Mo, zr(e, 0), rr(e, r), Nt(e, $e()), n;
     if (t === 6) rr(e, r);
     else {
-      if (l = e.current.alternate, !(r & 30) && !_v(l) && (t = ta(e, r), t === 2 && (o = Cs(e), o !== 0 && (r = o, t = qs(e, o))), t === 1)) throw n = _o, zr(e, 0), rr(e, r), Nt(e, $e()), n;
+      if (l = e.current.alternate, !(r & 30) && !Mv(l) && (t = na(e, r), t === 2 && (o = Cs(e), o !== 0 && (r = o, t = qs(e, o))), t === 1)) throw n = Mo, zr(e, 0), rr(e, r), Nt(e, $e()), n;
       switch (e.finishedWork = l, e.finishedLanes = r, t) {
         case 0:
         case 1:
           throw Error(z(345));
         case 2:
-          Mr(e, Mt, En);
+          Mr(e, Mt, Tn);
           break;
         case 3:
           if (rr(e, r), (r & 130023424) === r && (t = ec + 500 - $e(), 10 < t)) {
-            if (Ri(e, 0) !== 0) break;
+            if (Ai(e, 0) !== 0) break;
             if (l = e.suspendedLanes, (l & r) !== r) {
               kt(), e.pingedLanes |= e.suspendedLanes & l;
               break;
             }
-            e.timeoutHandle = Ls(Mr.bind(null, e, Mt, En), t);
+            e.timeoutHandle = Ls(Mr.bind(null, e, Mt, Tn), t);
             break;
           }
-          Mr(e, Mt, En);
+          Mr(e, Mt, Tn);
           break;
         case 4:
           if (rr(e, r), (r & 4194240) === r) break;
@@ -4710,14 +4710,14 @@ function ch(e, t) {
             var i = 31 - un(r);
             o = 1 << i, i = t[i], i > l && (l = i), r &= ~o;
           }
-          if (r = l, r = $e() - r, r = (120 > r ? 120 : 480 > r ? 480 : 1080 > r ? 1080 : 1920 > r ? 1920 : 3e3 > r ? 3e3 : 4320 > r ? 4320 : 1960 * Cv(r / 1960)) - r, 10 < r) {
-            e.timeoutHandle = Ls(Mr.bind(null, e, Mt, En), r);
+          if (r = l, r = $e() - r, r = (120 > r ? 120 : 480 > r ? 480 : 1080 > r ? 1080 : 1920 > r ? 1920 : 3e3 > r ? 3e3 : 4320 > r ? 4320 : 1960 * _v(r / 1960)) - r, 10 < r) {
+            e.timeoutHandle = Ls(Mr.bind(null, e, Mt, Tn), r);
             break;
           }
-          Mr(e, Mt, En);
+          Mr(e, Mt, Tn);
           break;
         case 5:
-          Mr(e, Mt, En);
+          Mr(e, Mt, Tn);
           break;
         default:
           throw Error(z(329));
@@ -4728,12 +4728,12 @@ function ch(e, t) {
 }
 function qs(e, t) {
   var n = io;
-  return e.current.memoizedState.isDehydrated && (zr(e, t).flags |= 256), e = ta(e, t), e !== 2 && (t = Mt, Mt = n, t !== null && eu(t)), e;
+  return e.current.memoizedState.isDehydrated && (zr(e, t).flags |= 256), e = na(e, t), e !== 2 && (t = Mt, Mt = n, t !== null && eu(t)), e;
 }
 function eu(e) {
   Mt === null ? Mt = e : Mt.push.apply(Mt, e);
 }
-function _v(e) {
+function Mv(e) {
   for (var t = e; ; ) {
     if (t.flags & 16384) {
       var n = t.updateQueue;
@@ -4768,16 +4768,16 @@ function rr(e, t) {
 function Hf(e) {
   if (me & 6) throw Error(z(327));
   xl();
-  var t = Ri(e, 0);
+  var t = Ai(e, 0);
   if (!(t & 1)) return Nt(e, $e()), null;
-  var n = ta(e, t);
+  var n = na(e, t);
   if (e.tag !== 0 && n === 2) {
     var r = Cs(e);
     r !== 0 && (t = r, n = qs(e, r));
   }
-  if (n === 1) throw n = _o, zr(e, 0), rr(e, t), Nt(e, $e()), n;
+  if (n === 1) throw n = Mo, zr(e, 0), rr(e, t), Nt(e, $e()), n;
   if (n === 6) throw Error(z(345));
-  return e.finishedWork = e.current.alternate, e.finishedLanes = t, Mr(e, Mt, En), Nt(e, $e()), null;
+  return e.finishedWork = e.current.alternate, e.finishedLanes = t, Mr(e, Mt, Tn), Nt(e, $e()), null;
 }
 function tc(e, t) {
   var n = me;
@@ -4805,14 +4805,14 @@ function nc() {
 function zr(e, t) {
   e.finishedWork = null, e.finishedLanes = 0;
   var n = e.timeoutHandle;
-  if (n !== -1 && (e.timeoutHandle = -1, nv(n)), Xe !== null) for (n = Xe.return; n !== null; ) {
+  if (n !== -1 && (e.timeoutHandle = -1, rv(n)), Xe !== null) for (n = Xe.return; n !== null; ) {
     var r = n;
     switch (Bu(r), r.tag) {
       case 1:
-        r = r.type.childContextTypes, r != null && Ki();
+        r = r.type.childContextTypes, r != null && Wi();
         break;
       case 3:
-        _l(), Ie(bt), Ie(ht), $u();
+        _l(), Ie(Ft), Ie(mt), $u();
         break;
       case 5:
         Uu(r);
@@ -4835,8 +4835,8 @@ function zr(e, t) {
     }
     n = n.return;
   }
-  if (tt = e, Xe = e = hr(e.current, null), ot = Dt = t, qe = 0, _o = null, qu = ya = Hr = 0, Mt = io = null, Fr !== null) {
-    for (t = 0; t < Fr.length; t++) if (n = Fr[t], r = n.interleaved, r !== null) {
+  if (nt = e, Xe = e = hr(e.current, null), it = Dt = t, qe = 0, Mo = null, qu = ya = Hr = 0, Mt = io = null, br !== null) {
+    for (t = 0; t < br.length; t++) if (n = br[t], r = n.interleaved, r !== null) {
       n.interleaved = null;
       var l = r.next, o = n.pending;
       if (o !== null) {
@@ -4845,7 +4845,7 @@ function zr(e, t) {
       }
       n.pending = r;
     }
-    Fr = null;
+    br = null;
   }
   return e;
 }
@@ -4853,24 +4853,24 @@ function fh(e, t) {
   do {
     var n = Xe;
     try {
-      if (Ou(), ki.current = Ji, Xi) {
+      if (Ou(), Si.current = Zi, Ji) {
         for (var r = Be.memoizedState; r !== null; ) {
           var l = r.queue;
           l !== null && (l.pending = null), r = r.next;
         }
-        Xi = !1;
+        Ji = !1;
       }
-      if (jr = 0, et = Ze = Be = null, lo = !1, Eo = 0, Zu.current = null, n === null || n.return === null) {
-        qe = 1, _o = t, Xe = null;
+      if (jr = 0, tt = Ze = Be = null, lo = !1, To = 0, Zu.current = null, n === null || n.return === null) {
+        qe = 1, Mo = t, Xe = null;
         break;
       }
       e: {
         var o = e, i = n.return, a = n, s = t;
-        if (t = ot, a.flags |= 32768, s !== null && typeof s == "object" && typeof s.then == "function") {
-          var u = s, d = a, f = d.tag;
-          if (!(d.mode & 1) && (f === 0 || f === 11 || f === 15)) {
-            var c = d.alternate;
-            c ? (d.updateQueue = c.updateQueue, d.memoizedState = c.memoizedState, d.lanes = c.lanes) : (d.updateQueue = null, d.memoizedState = null);
+        if (t = it, a.flags |= 32768, s !== null && typeof s == "object" && typeof s.then == "function") {
+          var u = s, p = a, f = p.tag;
+          if (!(p.mode & 1) && (f === 0 || f === 11 || f === 15)) {
+            var c = p.alternate;
+            c ? (p.updateQueue = c.updateQueue, p.memoizedState = c.memoizedState, p.lanes = c.lanes) : (p.updateQueue = null, p.memoizedState = null);
           }
           var h = If(i);
           if (h !== null) {
@@ -4888,10 +4888,10 @@ function fh(e, t) {
             }
             s = Error(z(426));
           }
-        } else if (Fe && a.mode & 1) {
-          var x = If(i);
-          if (x !== null) {
-            !(x.flags & 65536) && (x.flags |= 256), Pf(x, i, a, o, t), Ru(Ml(s, a));
+        } else if (be && a.mode & 1) {
+          var w = If(i);
+          if (w !== null) {
+            !(w.flags & 65536) && (w.flags |= 256), Pf(w, i, a, o, t), Ru(Ml(s, a));
             break e;
           }
         }
@@ -4905,11 +4905,11 @@ function fh(e, t) {
               break e;
             case 1:
               a = s;
-              var p = o.type, y = o.stateNode;
-              if (!(o.flags & 128) && (typeof p.getDerivedStateFromError == "function" || y !== null && typeof y.componentDidCatch == "function" && (dr === null || !dr.has(y)))) {
+              var d = o.type, y = o.stateNode;
+              if (!(o.flags & 128) && (typeof d.getDerivedStateFromError == "function" || y !== null && typeof y.componentDidCatch == "function" && (dr === null || !dr.has(y)))) {
                 o.flags |= 65536, t &= -t, o.lanes |= t;
-                var w = Gp(o, a, t);
-                kf(o, w);
+                var x = Gp(o, a, t);
+                kf(o, x);
                 break e;
               }
           }
@@ -4925,33 +4925,33 @@ function fh(e, t) {
   } while (!0);
 }
 function dh() {
-  var e = Zi.current;
-  return Zi.current = Ji, e === null ? Ji : e;
+  var e = qi.current;
+  return qi.current = Zi, e === null ? Zi : e;
 }
 function rc() {
-  (qe === 0 || qe === 3 || qe === 2) && (qe = 4), tt === null || !(Hr & 268435455) && !(ya & 268435455) || rr(tt, ot);
+  (qe === 0 || qe === 3 || qe === 2) && (qe = 4), nt === null || !(Hr & 268435455) && !(ya & 268435455) || rr(nt, it);
 }
-function ta(e, t) {
+function na(e, t) {
   var n = me;
   me |= 2;
   var r = dh();
-  (tt !== e || ot !== t) && (En = null, zr(e, t));
+  (nt !== e || it !== t) && (Tn = null, zr(e, t));
   do
     try {
-      Mv();
+      Iv();
       break;
     } catch (l) {
       fh(e, l);
     }
   while (!0);
-  if (Ou(), me = n, Zi.current = r, Xe !== null) throw Error(z(261));
-  return tt = null, ot = 0, qe;
-}
-function Mv() {
-  for (; Xe !== null; ) ph(Xe);
+  if (Ou(), me = n, qi.current = r, Xe !== null) throw Error(z(261));
+  return nt = null, it = 0, qe;
 }
 function Iv() {
-  for (; Xe !== null && !q0(); ) ph(Xe);
+  for (; Xe !== null; ) ph(Xe);
+}
+function Pv() {
+  for (; Xe !== null && !em(); ) ph(Xe);
 }
 function ph(e) {
   var t = vh(e.alternate, e, Dt);
@@ -4962,7 +4962,7 @@ function hh(e) {
   do {
     var n = t.alternate;
     if (e = t.return, t.flags & 32768) {
-      if (n = kv(n, t), n !== null) {
+      if (n = Sv(n, t), n !== null) {
         n.flags &= 32767, Xe = n;
         return;
       }
@@ -4971,7 +4971,7 @@ function hh(e) {
         qe = 6, Xe = null;
         return;
       }
-    } else if (n = wv(n, t, Dt), n !== null) {
+    } else if (n = kv(n, t, Dt), n !== null) {
       Xe = n;
       return;
     }
@@ -4986,13 +4986,13 @@ function hh(e) {
 function Mr(e, t, n) {
   var r = ye, l = qt.transition;
   try {
-    qt.transition = null, ye = 1, Pv(e, t, n, r);
+    qt.transition = null, ye = 1, Fv(e, t, n, r);
   } finally {
     qt.transition = l, ye = r;
   }
   return null;
 }
-function Pv(e, t, n, r) {
+function Fv(e, t, n, r) {
   do
     xl();
   while (or !== null);
@@ -5003,26 +5003,26 @@ function Pv(e, t, n, r) {
   if (e.finishedWork = null, e.finishedLanes = 0, n === e.current) throw Error(z(177));
   e.callbackNode = null, e.callbackPriority = 0;
   var o = n.lanes | n.childLanes;
-  if (um(e, o), e === tt && (Xe = tt = null, ot = 0), !(n.subtreeFlags & 2064) && !(n.flags & 2064) || si || (si = !0, gh(Bi, function() {
+  if (cm(e, o), e === nt && (Xe = nt = null, it = 0), !(n.subtreeFlags & 2064) && !(n.flags & 2064) || ui || (ui = !0, gh(Ri, function() {
     return xl(), null;
   })), o = (n.flags & 15990) !== 0, n.subtreeFlags & 15990 || o) {
     o = qt.transition, qt.transition = null;
     var i = ye;
     ye = 1;
     var a = me;
-    me |= 4, Zu.current = null, Ev(e, n), sh(n, e), Gm(Fs), Ai = !!bs, Fs = bs = null, e.current = n, Tv(n), em(), me = a, ye = i, qt.transition = o;
+    me |= 4, Zu.current = null, Tv(e, n), sh(n, e), Xm(bs), Oi = !!Fs, bs = Fs = null, e.current = n, Cv(n), tm(), me = a, ye = i, qt.transition = o;
   } else e.current = n;
-  if (si && (si = !1, or = e, ea = l), o = e.pendingLanes, o === 0 && (dr = null), rm(n.stateNode), Nt(e, $e()), t !== null) for (r = e.onRecoverableError, n = 0; n < t.length; n++) l = t[n], r(l.value, { componentStack: l.stack, digest: l.digest });
-  if (qi) throw qi = !1, e = Js, Js = null, e;
-  return ea & 1 && e.tag !== 0 && xl(), o = e.pendingLanes, o & 1 ? e === Zs ? ao++ : (ao = 0, Zs = e) : ao = 0, wr(), null;
+  if (ui && (ui = !1, or = e, ta = l), o = e.pendingLanes, o === 0 && (dr = null), lm(n.stateNode), Nt(e, $e()), t !== null) for (r = e.onRecoverableError, n = 0; n < t.length; n++) l = t[n], r(l.value, { componentStack: l.stack, digest: l.digest });
+  if (ea) throw ea = !1, e = Js, Js = null, e;
+  return ta & 1 && e.tag !== 0 && xl(), o = e.pendingLanes, o & 1 ? e === Zs ? ao++ : (ao = 0, Zs = e) : ao = 0, wr(), null;
 }
 function xl() {
   if (or !== null) {
-    var e = Yd(ea), t = qt.transition, n = ye;
+    var e = Yd(ta), t = qt.transition, n = ye;
     try {
       if (qt.transition = null, ye = 16 > e ? 16 : e, or === null) var r = !1;
       else {
-        if (e = or, or = null, ea = 0, me & 6) throw Error(z(331));
+        if (e = or, or = null, ta = 0, me & 6) throw Error(z(331));
         var l = me;
         for (me |= 4, O = e.current; O !== null; ) {
           var o = O, i = o.child;
@@ -5032,19 +5032,19 @@ function xl() {
               for (var s = 0; s < a.length; s++) {
                 var u = a[s];
                 for (O = u; O !== null; ) {
-                  var d = O;
-                  switch (d.tag) {
+                  var p = O;
+                  switch (p.tag) {
                     case 0:
                     case 11:
                     case 15:
-                      oo(8, d, o);
+                      oo(8, p, o);
                   }
-                  var f = d.child;
-                  if (f !== null) f.return = d, O = f;
+                  var f = p.child;
+                  if (f !== null) f.return = p, O = f;
                   else for (; O !== null; ) {
-                    d = O;
-                    var c = d.sibling, h = d.return;
-                    if (oh(d), d === u) {
+                    p = O;
+                    var c = p.sibling, h = p.return;
+                    if (oh(p), p === u) {
                       O = null;
                       break;
                     }
@@ -5062,8 +5062,8 @@ function xl() {
                 if (m !== null) {
                   g.child = null;
                   do {
-                    var x = m.sibling;
-                    m.sibling = null, m = x;
+                    var w = m.sibling;
+                    m.sibling = null, m = w;
                   } while (m !== null);
                 }
               }
@@ -5086,12 +5086,12 @@ function xl() {
             O = o.return;
           }
         }
-        var p = e.current;
-        for (O = p; O !== null; ) {
+        var d = e.current;
+        for (O = d; O !== null; ) {
           i = O;
           var y = i.child;
           if (i.subtreeFlags & 2064 && y !== null) y.return = i, O = y;
-          else e: for (i = p; O !== null; ) {
+          else e: for (i = d; O !== null; ) {
             if (a = O, a.flags & 2048) try {
               switch (a.tag) {
                 case 0:
@@ -5106,9 +5106,9 @@ function xl() {
               O = null;
               break e;
             }
-            var w = a.sibling;
-            if (w !== null) {
-              w.return = a.return, O = w;
+            var x = a.sibling;
+            if (x !== null) {
+              x.return = a.return, O = x;
               break e;
             }
             O = a.return;
@@ -5128,7 +5128,7 @@ function xl() {
   return !1;
 }
 function Kf(e, t, n) {
-  t = Ml(n, t), t = Yp(e, t, 1), e = fr(e, t, 1), t = kt(), e !== null && (Bo(e, 1, t), Nt(e, t));
+  t = Ml(n, t), t = Yp(e, t, 1), e = fr(e, t, 1), t = kt(), e !== null && (Ro(e, 1, t), Nt(e, t));
 }
 function Ke(e, t, n) {
   if (e.tag === 3) Kf(e, e, n);
@@ -5139,7 +5139,7 @@ function Ke(e, t, n) {
     } else if (t.tag === 1) {
       var r = t.stateNode;
       if (typeof t.type.getDerivedStateFromError == "function" || typeof r.componentDidCatch == "function" && (dr === null || !dr.has(r))) {
-        e = Ml(n, e), e = Gp(t, e, 1), t = fr(t, e, 1), e = kt(), t !== null && (Bo(t, 1, e), Nt(t, e));
+        e = Ml(n, e), e = Gp(t, e, 1), t = fr(t, e, 1), e = kt(), t !== null && (Ro(t, 1, e), Nt(t, e));
         break;
       }
     }
@@ -5148,18 +5148,18 @@ function Ke(e, t, n) {
 }
 function bv(e, t, n) {
   var r = e.pingCache;
-  r !== null && r.delete(t), t = kt(), e.pingedLanes |= e.suspendedLanes & n, tt === e && (ot & n) === n && (qe === 4 || qe === 3 && (ot & 130023424) === ot && 500 > $e() - ec ? zr(e, 0) : qu |= n), Nt(e, t);
+  r !== null && r.delete(t), t = kt(), e.pingedLanes |= e.suspendedLanes & n, nt === e && (it & n) === n && (qe === 4 || qe === 3 && (it & 130023424) === it && 500 > $e() - ec ? zr(e, 0) : qu |= n), Nt(e, t);
 }
 function mh(e, t) {
-  t === 0 && (e.mode & 1 ? (t = Zo, Zo <<= 1, !(Zo & 130023424) && (Zo = 4194304)) : t = 1);
+  t === 0 && (e.mode & 1 ? (t = qo, qo <<= 1, !(qo & 130023424) && (qo = 4194304)) : t = 1);
   var n = kt();
-  e = On(e, t), e !== null && (Bo(e, t, n), Nt(e, n));
+  e = jn(e, t), e !== null && (Ro(e, t, n), Nt(e, n));
 }
-function Fv(e) {
+function Nv(e) {
   var t = e.memoizedState, n = 0;
   t !== null && (n = t.retryLane), mh(e, n);
 }
-function Nv(e, t) {
+function Lv(e, t) {
   var n = 0;
   switch (e.tag) {
     case 13:
@@ -5176,24 +5176,24 @@ function Nv(e, t) {
 }
 var vh;
 vh = function(e, t, n) {
-  if (e !== null) if (e.memoizedProps !== t.pendingProps || bt.current) Pt = !0;
+  if (e !== null) if (e.memoizedProps !== t.pendingProps || Ft.current) Pt = !0;
   else {
-    if (!(e.lanes & n) && !(t.flags & 128)) return Pt = !1, xv(e, t, n);
+    if (!(e.lanes & n) && !(t.flags & 128)) return Pt = !1, wv(e, t, n);
     Pt = !!(e.flags & 131072);
   }
-  else Pt = !1, Fe && t.flags & 1048576 && wp(t, $i, t.index);
+  else Pt = !1, be && t.flags & 1048576 && wp(t, Vi, t.index);
   switch (t.lanes = 0, t.tag) {
     case 2:
       var r = t.type;
-      Ei(e, t), e = t.pendingProps;
-      var l = El(t, ht.current);
+      Ti(e, t), e = t.pendingProps;
+      var l = El(t, mt.current);
       yl(t, n), l = Qu(null, t, r, e, l, n);
       var o = Yu();
-      return t.flags |= 1, typeof l == "object" && l !== null && typeof l.render == "function" && l.$$typeof === void 0 ? (t.tag = 1, t.memoizedState = null, t.updateQueue = null, Ft(r) ? (o = !0, Wi(t)) : o = !1, t.memoizedState = l.state !== null && l.state !== void 0 ? l.state : null, Ku(t), l.updater = va, t.stateNode = l, l._reactInternals = t, js(t, r, e, n), t = Ws(null, t, r, !0, o, n)) : (t.tag = 0, Fe && o && Du(t), xt(null, t, l, n), t = t.child), t;
+      return t.flags |= 1, typeof l == "object" && l !== null && typeof l.render == "function" && l.$$typeof === void 0 ? (t.tag = 1, t.memoizedState = null, t.updateQueue = null, bt(r) ? (o = !0, Ui(t)) : o = !1, t.memoizedState = l.state !== null && l.state !== void 0 ? l.state : null, Ku(t), l.updater = va, t.stateNode = l, l._reactInternals = t, js(t, r, e, n), t = Ws(null, t, r, !0, o, n)) : (t.tag = 0, be && o && Du(t), wt(null, t, l, n), t = t.child), t;
     case 16:
       r = t.elementType;
       e: {
-        switch (Ei(e, t), e = t.pendingProps, l = r._init, r = l(r._payload), t.type = r, l = t.tag = zv(r), e = on(r, e), l) {
+        switch (Ti(e, t), e = t.pendingProps, l = r._init, r = l(r._payload), t.type = r, l = t.tag = Dv(r), e = on(r, e), l) {
           case 0:
             t = Ks(null, t, r, e, n);
             break e;
@@ -5201,10 +5201,10 @@ vh = function(e, t, n) {
             t = Nf(null, t, r, e, n);
             break e;
           case 11:
-            t = bf(null, t, r, e, n);
+            t = Ff(null, t, r, e, n);
             break e;
           case 14:
-            t = Ff(null, t, r, on(r.type, e), n);
+            t = bf(null, t, r, on(r.type, e), n);
             break e;
         }
         throw Error(z(
@@ -5221,7 +5221,7 @@ vh = function(e, t, n) {
     case 3:
       e: {
         if (qp(t), e === null) throw Error(z(387));
-        r = t.pendingProps, o = t.memoizedState, l = o.element, _p(e, t), Yi(t, r, null, n);
+        r = t.pendingProps, o = t.memoizedState, l = o.element, _p(e, t), Gi(t, r, null, n);
         var i = t.memoizedState;
         if (r = i.element, o.isDehydrated) if (o = { element: r, isDehydrated: !1, cache: i.cache, pendingSuspenseBoundaries: i.pendingSuspenseBoundaries, transitions: i.transitions }, t.updateQueue.baseState = o, t.memoizedState = o, t.flags & 256) {
           l = Ml(Error(z(423)), t), t = Lf(e, t, r, n, l);
@@ -5229,38 +5229,38 @@ vh = function(e, t, n) {
         } else if (r !== l) {
           l = Ml(Error(z(424)), t), t = Lf(e, t, r, n, l);
           break e;
-        } else for (Ot = cr(t.stateNode.containerInfo.firstChild), jt = t, Fe = !0, sn = null, n = Tp(t, null, r, n), t.child = n; n; ) n.flags = n.flags & -3 | 4096, n = n.sibling;
+        } else for (Ot = cr(t.stateNode.containerInfo.firstChild), jt = t, be = !0, sn = null, n = Tp(t, null, r, n), t.child = n; n; ) n.flags = n.flags & -3 | 4096, n = n.sibling;
         else {
           if (Tl(), r === l) {
-            t = jn(e, t, n);
+            t = Hn(e, t, n);
             break e;
           }
-          xt(e, t, r, n);
+          wt(e, t, r, n);
         }
         t = t.child;
       }
       return t;
     case 5:
-      return Mp(t), e === null && Rs(t), r = t.type, l = t.pendingProps, o = e !== null ? e.memoizedProps : null, i = l.children, Ns(r, l) ? i = null : o !== null && Ns(r, o) && (t.flags |= 32), Zp(e, t), xt(e, t, i, n), t.child;
+      return Mp(t), e === null && Rs(t), r = t.type, l = t.pendingProps, o = e !== null ? e.memoizedProps : null, i = l.children, Ns(r, l) ? i = null : o !== null && Ns(r, o) && (t.flags |= 32), Zp(e, t), wt(e, t, i, n), t.child;
     case 6:
       return e === null && Rs(t), null;
     case 13:
       return eh(e, t, n);
     case 4:
-      return Wu(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = Cl(t, null, r, n) : xt(e, t, r, n), t.child;
+      return Wu(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = Cl(t, null, r, n) : wt(e, t, r, n), t.child;
     case 11:
-      return r = t.type, l = t.pendingProps, l = t.elementType === r ? l : on(r, l), bf(e, t, r, l, n);
+      return r = t.type, l = t.pendingProps, l = t.elementType === r ? l : on(r, l), Ff(e, t, r, l, n);
     case 7:
-      return xt(e, t, t.pendingProps, n), t.child;
+      return wt(e, t, t.pendingProps, n), t.child;
     case 8:
-      return xt(e, t, t.pendingProps.children, n), t.child;
+      return wt(e, t, t.pendingProps.children, n), t.child;
     case 12:
-      return xt(e, t, t.pendingProps.children, n), t.child;
+      return wt(e, t, t.pendingProps.children, n), t.child;
     case 10:
       e: {
-        if (r = t.type._context, l = t.pendingProps, o = t.memoizedProps, i = l.value, Te(Vi, r._currentValue), r._currentValue = i, o !== null) if (fn(o.value, i)) {
-          if (o.children === l.children && !bt.current) {
-            t = jn(e, t, n);
+        if (r = t.type._context, l = t.pendingProps, o = t.memoizedProps, i = l.value, Te(Qi, r._currentValue), r._currentValue = i, o !== null) if (fn(o.value, i)) {
+          if (o.children === l.children && !Ft.current) {
+            t = Hn(e, t, n);
             break e;
           }
         } else for (o = t.child, o !== null && (o.return = t); o !== null; ) {
@@ -5270,12 +5270,12 @@ vh = function(e, t, n) {
             for (var s = a.firstContext; s !== null; ) {
               if (s.context === r) {
                 if (o.tag === 1) {
-                  s = Fn(-1, n & -n), s.tag = 2;
+                  s = Nn(-1, n & -n), s.tag = 2;
                   var u = o.updateQueue;
                   if (u !== null) {
                     u = u.shared;
-                    var d = u.pending;
-                    d === null ? s.next = s : (s.next = d.next, d.next = s), u.pending = s;
+                    var p = u.pending;
+                    p === null ? s.next = s : (s.next = p.next, p.next = s), u.pending = s;
                   }
                 }
                 o.lanes |= n, s = o.alternate, s !== null && (s.lanes |= n), As(
@@ -5306,17 +5306,17 @@ vh = function(e, t, n) {
           }
           o = i;
         }
-        xt(e, t, l.children, n), t = t.child;
+        wt(e, t, l.children, n), t = t.child;
       }
       return t;
     case 9:
-      return l = t.type, r = t.pendingProps.children, yl(t, n), l = en(l), r = r(l), t.flags |= 1, xt(e, t, r, n), t.child;
+      return l = t.type, r = t.pendingProps.children, yl(t, n), l = en(l), r = r(l), t.flags |= 1, wt(e, t, r, n), t.child;
     case 14:
-      return r = t.type, l = on(r, t.pendingProps), l = on(r.type, l), Ff(e, t, r, l, n);
+      return r = t.type, l = on(r, t.pendingProps), l = on(r.type, l), bf(e, t, r, l, n);
     case 15:
       return Xp(e, t, t.type, t.pendingProps, n);
     case 17:
-      return r = t.type, l = t.pendingProps, l = t.elementType === r ? l : on(r, l), Ei(e, t), t.tag = 1, Ft(r) ? (e = !0, Wi(t)) : e = !1, yl(t, n), Qp(t, r, l), js(t, r, l, n), Ws(null, t, r, !0, e, n);
+      return r = t.type, l = t.pendingProps, l = t.elementType === r ? l : on(r, l), Ti(e, t), t.tag = 1, bt(r) ? (e = !0, Ui(t)) : e = !1, yl(t, n), Qp(t, r, l), js(t, r, l, n), Ws(null, t, r, !0, e, n);
     case 19:
       return th(e, t, n);
     case 22:
@@ -5327,16 +5327,16 @@ vh = function(e, t, n) {
 function gh(e, t) {
   return Ud(e, t);
 }
-function Lv(e, t, n, r) {
+function zv(e, t, n, r) {
   this.tag = e, this.key = n, this.sibling = this.child = this.return = this.stateNode = this.type = this.elementType = null, this.index = 0, this.ref = null, this.pendingProps = t, this.dependencies = this.memoizedState = this.updateQueue = this.memoizedProps = null, this.mode = r, this.subtreeFlags = this.flags = 0, this.deletions = null, this.childLanes = this.lanes = 0, this.alternate = null;
 }
 function Jt(e, t, n, r) {
-  return new Lv(e, t, n, r);
+  return new zv(e, t, n, r);
 }
 function lc(e) {
   return e = e.prototype, !(!e || !e.isReactComponent);
 }
-function zv(e) {
+function Dv(e) {
   if (typeof e == "function") return lc(e) ? 1 : 0;
   if (e != null) {
     if (e = e.$$typeof, e === Eu) return 11;
@@ -5348,7 +5348,7 @@ function hr(e, t) {
   var n = e.alternate;
   return n === null ? (n = Jt(e.tag, t, e.key, e.mode), n.elementType = e.elementType, n.type = e.type, n.stateNode = e.stateNode, n.alternate = e, e.alternate = n) : (n.pendingProps = t, n.type = e.type, n.flags = 0, n.subtreeFlags = 0, n.deletions = null), n.flags = e.flags & 14680064, n.childLanes = e.childLanes, n.lanes = e.lanes, n.child = e.child, n.memoizedProps = e.memoizedProps, n.memoizedState = e.memoizedState, n.updateQueue = e.updateQueue, t = e.dependencies, n.dependencies = t === null ? null : { lanes: t.lanes, firstContext: t.firstContext }, n.sibling = e.sibling, n.index = e.index, n.ref = e.ref, n;
 }
-function _i(e, t, n, r, l, o) {
+function Mi(e, t, n, r, l, o) {
   var i = 2;
   if (r = e, typeof e == "function") lc(e) && (i = 1);
   else if (typeof e == "string") i = 5;
@@ -5400,13 +5400,13 @@ function ns(e, t, n) {
 function rs(e, t, n) {
   return t = Jt(4, e.children !== null ? e.children : [], e.key, t), t.lanes = n, t.stateNode = { containerInfo: e.containerInfo, pendingChildren: null, implementation: e.implementation }, t;
 }
-function Dv(e, t, n, r, l) {
+function Bv(e, t, n, r, l) {
   this.tag = t, this.containerInfo = e, this.finishedWork = this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.pendingContext = this.context = null, this.callbackPriority = 0, this.eventTimes = Ra(0), this.expirationTimes = Ra(-1), this.entangledLanes = this.finishedLanes = this.mutableReadLanes = this.expiredLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = Ra(0), this.identifierPrefix = r, this.onRecoverableError = l, this.mutableSourceEagerHydrationData = null;
 }
 function oc(e, t, n, r, l, o, i, a, s) {
-  return e = new Dv(e, t, n, a, s), t === 1 ? (t = 1, o === !0 && (t |= 8)) : t = 0, o = Jt(3, null, null, t), e.current = o, o.stateNode = e, o.memoizedState = { element: r, isDehydrated: n, cache: null, transitions: null, pendingSuspenseBoundaries: null }, Ku(o), e;
+  return e = new Bv(e, t, n, a, s), t === 1 ? (t = 1, o === !0 && (t |= 8)) : t = 0, o = Jt(3, null, null, t), e.current = o, o.stateNode = e, o.memoizedState = { element: r, isDehydrated: n, cache: null, transitions: null, pendingSuspenseBoundaries: null }, Ku(o), e;
 }
-function Bv(e, t, n) {
+function Rv(e, t, n) {
   var r = 3 < arguments.length && arguments[3] !== void 0 ? arguments[3] : null;
   return { $$typeof: tl, key: r == null ? null : "" + r, children: e, containerInfo: t, implementation: n };
 }
@@ -5422,7 +5422,7 @@ function yh(e) {
           t = t.stateNode.context;
           break e;
         case 1:
-          if (Ft(t.type)) {
+          if (bt(t.type)) {
             t = t.stateNode.__reactInternalMemoizedMergedChildContext;
             break e;
           }
@@ -5433,18 +5433,18 @@ function yh(e) {
   }
   if (e.tag === 1) {
     var n = e.type;
-    if (Ft(n)) return yp(e, n, t);
+    if (bt(n)) return yp(e, n, t);
   }
   return t;
 }
 function xh(e, t, n, r, l, o, i, a, s) {
-  return e = oc(n, r, !0, e, l, o, i, a, s), e.context = yh(null), n = e.current, r = kt(), l = pr(n), o = Fn(r, l), o.callback = t ?? null, fr(n, o, l), e.current.lanes = l, Bo(e, l, r), Nt(e, r), e;
+  return e = oc(n, r, !0, e, l, o, i, a, s), e.context = yh(null), n = e.current, r = kt(), l = pr(n), o = Nn(r, l), o.callback = t ?? null, fr(n, o, l), e.current.lanes = l, Ro(e, l, r), Nt(e, r), e;
 }
 function wa(e, t, n, r) {
   var l = t.current, o = kt(), i = pr(l);
-  return n = yh(n), t.context === null ? t.context = n : t.pendingContext = n, t = Fn(o, i), t.payload = { element: e }, r = r === void 0 ? null : r, r !== null && (t.callback = r), e = fr(l, t, i), e !== null && (cn(e, l, i, o), wi(e, l, i)), i;
+  return n = yh(n), t.context === null ? t.context = n : t.pendingContext = n, t = Nn(o, i), t.payload = { element: e }, r = r === void 0 ? null : r, r !== null && (t.callback = r), e = fr(l, t, i), e !== null && (cn(e, l, i, o), ki(e, l, i)), i;
 }
-function na(e) {
+function ra(e) {
   if (e = e.current, !e.child) return null;
   switch (e.child.tag) {
     case 5:
@@ -5462,7 +5462,7 @@ function Wf(e, t) {
 function ic(e, t) {
   Wf(e, t), (e = e.alternate) && Wf(e, t);
 }
-function Rv() {
+function Av() {
   return null;
 }
 var wh = typeof reportError == "function" ? reportError : function(e) {
@@ -5483,7 +5483,7 @@ ka.prototype.unmount = ac.prototype.unmount = function() {
     var t = e.containerInfo;
     Kr(function() {
       wa(null, e, null, null);
-    }), t[An] = null;
+    }), t[On] = null;
   }
 };
 function ka(e) {
@@ -5505,28 +5505,28 @@ function Sa(e) {
 }
 function Uf() {
 }
-function Av(e, t, n, r, l) {
+function Ov(e, t, n, r, l) {
   if (l) {
     if (typeof r == "function") {
       var o = r;
       r = function() {
-        var u = na(i);
+        var u = ra(i);
         o.call(u);
       };
     }
     var i = xh(t, r, e, 0, null, !1, !1, "", Uf);
-    return e._reactRootContainer = i, e[An] = i.current, yo(e.nodeType === 8 ? e.parentNode : e), Kr(), i;
+    return e._reactRootContainer = i, e[On] = i.current, xo(e.nodeType === 8 ? e.parentNode : e), Kr(), i;
   }
   for (; l = e.lastChild; ) e.removeChild(l);
   if (typeof r == "function") {
     var a = r;
     r = function() {
-      var u = na(s);
+      var u = ra(s);
       a.call(u);
     };
   }
   var s = oc(e, 0, !1, null, null, !1, !1, "", Uf);
-  return e._reactRootContainer = s, e[An] = s.current, yo(e.nodeType === 8 ? e.parentNode : e), Kr(function() {
+  return e._reactRootContainer = s, e[On] = s.current, xo(e.nodeType === 8 ? e.parentNode : e), Kr(function() {
     wa(t, s, n, r);
   }), s;
 }
@@ -5537,13 +5537,13 @@ function Ea(e, t, n, r, l) {
     if (typeof l == "function") {
       var a = l;
       l = function() {
-        var s = na(i);
+        var s = ra(i);
         a.call(s);
       };
     }
     wa(t, i, e, l);
-  } else i = Av(n, t, e, l, r);
-  return na(i);
+  } else i = Ov(n, t, e, l, r);
+  return ra(i);
 }
 Gd = function(e) {
   switch (e.tag) {
@@ -5556,7 +5556,7 @@ Gd = function(e) {
       break;
     case 13:
       Kr(function() {
-        var r = On(e, 1);
+        var r = jn(e, 1);
         if (r !== null) {
           var l = kt();
           cn(r, e, 1, l);
@@ -5566,7 +5566,7 @@ Gd = function(e) {
 };
 Iu = function(e) {
   if (e.tag === 13) {
-    var t = On(e, 134217728);
+    var t = jn(e, 134217728);
     if (t !== null) {
       var n = kt();
       cn(t, e, 134217728, n);
@@ -5576,7 +5576,7 @@ Iu = function(e) {
 };
 Xd = function(e) {
   if (e.tag === 13) {
-    var t = pr(e), n = On(e, t);
+    var t = pr(e), n = jn(e, t);
     if (n !== null) {
       var r = kt();
       cn(n, e, t, r);
@@ -5611,7 +5611,7 @@ Ss = function(e, t, n) {
       }
       break;
     case "textarea":
-      Fd(e, n);
+      bd(e, n);
       break;
     case "select":
       t = n.value, t != null && hl(e, !!n.multiple, t, !1);
@@ -5619,26 +5619,26 @@ Ss = function(e, t, n) {
 };
 Ad = tc;
 Od = Kr;
-var Ov = { usingClientEntryPoint: !1, Events: [Ao, il, pa, Bd, Rd, tc] }, Ul = { findFiberByHostInstance: br, bundleType: 0, version: "18.3.1", rendererPackageName: "react-dom" }, jv = { bundleType: Ul.bundleType, version: Ul.version, rendererPackageName: Ul.rendererPackageName, rendererConfig: Ul.rendererConfig, overrideHookState: null, overrideHookStateDeletePath: null, overrideHookStateRenamePath: null, overrideProps: null, overridePropsDeletePath: null, overridePropsRenamePath: null, setErrorHandler: null, setSuspenseHandler: null, scheduleUpdate: null, currentDispatcherRef: Wn.ReactCurrentDispatcher, findHostInstanceByFiber: function(e) {
+var jv = { usingClientEntryPoint: !1, Events: [Oo, il, pa, Bd, Rd, tc] }, Ul = { findFiberByHostInstance: Fr, bundleType: 0, version: "18.3.1", rendererPackageName: "react-dom" }, Hv = { bundleType: Ul.bundleType, version: Ul.version, rendererPackageName: Ul.rendererPackageName, rendererConfig: Ul.rendererConfig, overrideHookState: null, overrideHookStateDeletePath: null, overrideHookStateRenamePath: null, overrideProps: null, overridePropsDeletePath: null, overridePropsRenamePath: null, setErrorHandler: null, setSuspenseHandler: null, scheduleUpdate: null, currentDispatcherRef: Wn.ReactCurrentDispatcher, findHostInstanceByFiber: function(e) {
   return e = Kd(e), e === null ? null : e.stateNode;
-}, findFiberByHostInstance: Ul.findFiberByHostInstance || Rv, findHostInstancesForRefresh: null, scheduleRefresh: null, scheduleRoot: null, setRefreshHandler: null, getCurrentFiber: null, reconcilerVersion: "18.3.1-next-f1338f8080-20240426" };
+}, findFiberByHostInstance: Ul.findFiberByHostInstance || Av, findHostInstancesForRefresh: null, scheduleRefresh: null, scheduleRoot: null, setRefreshHandler: null, getCurrentFiber: null, reconcilerVersion: "18.3.1-next-f1338f8080-20240426" };
 if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u") {
-  var ui = __REACT_DEVTOOLS_GLOBAL_HOOK__;
-  if (!ui.isDisabled && ui.supportsFiber) try {
-    ua = ui.inject(jv), wn = ui;
+  var ci = __REACT_DEVTOOLS_GLOBAL_HOOK__;
+  if (!ci.isDisabled && ci.supportsFiber) try {
+    ua = ci.inject(Hv), wn = ci;
   } catch {
   }
 }
-Ut.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = Ov;
+Ut.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = jv;
 Ut.createPortal = function(e, t) {
   var n = 2 < arguments.length && arguments[2] !== void 0 ? arguments[2] : null;
   if (!sc(t)) throw Error(z(200));
-  return Bv(e, t, null, n);
+  return Rv(e, t, null, n);
 };
 Ut.createRoot = function(e, t) {
   if (!sc(e)) throw Error(z(299));
   var n = !1, r = "", l = wh;
-  return t != null && (t.unstable_strictMode === !0 && (n = !0), t.identifierPrefix !== void 0 && (r = t.identifierPrefix), t.onRecoverableError !== void 0 && (l = t.onRecoverableError)), t = oc(e, 1, !1, null, null, n, !1, r, l), e[An] = t.current, yo(e.nodeType === 8 ? e.parentNode : e), new ac(t);
+  return t != null && (t.unstable_strictMode === !0 && (n = !0), t.identifierPrefix !== void 0 && (r = t.identifierPrefix), t.onRecoverableError !== void 0 && (l = t.onRecoverableError)), t = oc(e, 1, !1, null, null, n, !1, r, l), e[On] = t.current, xo(e.nodeType === 8 ? e.parentNode : e), new ac(t);
 };
 Ut.findDOMNode = function(e) {
   if (e == null) return null;
@@ -5658,7 +5658,7 @@ Ut.hydrate = function(e, t, n) {
 Ut.hydrateRoot = function(e, t, n) {
   if (!sc(e)) throw Error(z(405));
   var r = n != null && n.hydratedSources || null, l = !1, o = "", i = wh;
-  if (n != null && (n.unstable_strictMode === !0 && (l = !0), n.identifierPrefix !== void 0 && (o = n.identifierPrefix), n.onRecoverableError !== void 0 && (i = n.onRecoverableError)), t = xh(t, null, e, 1, n ?? null, l, !1, o, i), e[An] = t.current, yo(e), r) for (e = 0; e < r.length; e++) n = r[e], l = n._getVersion, l = l(n._source), t.mutableSourceEagerHydrationData == null ? t.mutableSourceEagerHydrationData = [n, l] : t.mutableSourceEagerHydrationData.push(
+  if (n != null && (n.unstable_strictMode === !0 && (l = !0), n.identifierPrefix !== void 0 && (o = n.identifierPrefix), n.onRecoverableError !== void 0 && (i = n.onRecoverableError)), t = xh(t, null, e, 1, n ?? null, l, !1, o, i), e[On] = t.current, xo(e), r) for (e = 0; e < r.length; e++) n = r[e], l = n._getVersion, l = l(n._source), t.mutableSourceEagerHydrationData == null ? t.mutableSourceEagerHydrationData = [n, l] : t.mutableSourceEagerHydrationData.push(
     n,
     l
   );
@@ -5672,7 +5672,7 @@ Ut.unmountComponentAtNode = function(e) {
   if (!Sa(e)) throw Error(z(40));
   return e._reactRootContainer ? (Kr(function() {
     Ea(null, null, e, !1, function() {
-      e._reactRootContainer = null, e[An] = null;
+      e._reactRootContainer = null, e[On] = null;
     });
   }), !0) : !1;
 };
@@ -5692,9 +5692,9 @@ function kh() {
     }
 }
 kh(), kd.exports = Ut;
-var Hv = kd.exports, Sh, $f = Hv;
+var Kv = kd.exports, Sh, $f = Kv;
 Sh = $f.createRoot, $f.hydrateRoot;
-var Ta = "https://qt.gtimg.cn/q=", ls = "https://ifzq.gtimg.cn/appstock/app/minute/query?code=", Kv = "https://web.ifzq.gtimg.cn/appstock/app/day/query?code=", jo = "b2884a393a59ad64002292a3e90d46a5", Eh = {}, oe = {}, Br = localStorage.getItem("show5dVolume") !== "false", uc = "priceAlerts";
+var Ta = "https://qt.gtimg.cn/q=", ls = "https://ifzq.gtimg.cn/appstock/app/minute/query?code=", Wv = "https://web.ifzq.gtimg.cn/appstock/app/day/query?code=", Ho = "b2884a393a59ad64002292a3e90d46a5", Eh = {}, te = {}, Br = localStorage.getItem("show5dVolume") !== "false", uc = "priceAlerts";
 function Qr() {
   try {
     var e = JSON.parse(localStorage.getItem(uc) || "{}");
@@ -5708,13 +5708,13 @@ function cc(e) {
     var t = document.getElementById("alertBanner");
     t && (t.style.display = "none");
   }
-  bc();
+  Fc();
 }
-function Wv() {
+function Uv() {
   var e = {
     exported_at: (/* @__PURE__ */ new Date()).toISOString(),
     list: $n(),
-    groups: Nn,
+    groups: Ln,
     pins: JSON.parse(localStorage.getItem("pinnedStocks") || "[]"),
     alerts: Qr()
   }, t = new Blob([JSON.stringify(e, null, 2)], { type: "application/json" }), n = document.createElement("a");
@@ -5724,7 +5724,7 @@ function Wv() {
   var r = document.getElementById("backupStatus");
   r && (r.textContent = "已导出 " + e.list.length + " 只自选股", r.style.color = "#12b76a");
 }
-function Uv(e) {
+function $v(e) {
   var t = e.files && e.files[0];
   if (t) {
     var n = new FileReader();
@@ -5733,13 +5733,13 @@ function Uv(e) {
       try {
         var l = JSON.parse(n.result);
         if (!Array.isArray(l.list) || !l.list.length) throw new Error("文件中无自选股");
-        Mo = l.list.slice(), Array.isArray(l.groups) && (Nn = l.groups), Array.isArray(l.pins) && localStorage.setItem("pinnedStocks", JSON.stringify(l.pins)), l.alerts && typeof l.alerts == "object" && localStorage.setItem(uc, JSON.stringify(l.alerts)), Pe = null, localStorage.removeItem("wlCurrentGroup");
+        Io = l.list.slice(), Array.isArray(l.groups) && (Ln = l.groups), Array.isArray(l.pins) && localStorage.setItem("pinnedStocks", JSON.stringify(l.pins)), l.alerts && typeof l.alerts == "object" && localStorage.setItem(uc, JSON.stringify(l.alerts)), Pe = null, localStorage.removeItem("wlCurrentGroup");
         var o = Gr(["watchlistSet"]);
         o && Promise.resolve(o.call(gr.api, {
-          symbols: Mo.map(function(i) {
+          symbols: Io.map(function(i) {
             return { symbol: i };
           }),
-          groups: Nn.map(function(i, a) {
+          groups: Ln.map(function(i, a) {
             return { id: Dl(i.name) || "imp" + a, name: i.name };
           })
         })).then(function() {
@@ -5785,9 +5785,9 @@ function Lt(e) {
   var u = e ? e.indexOf(".HK") >= 0 || e.toLowerCase().startsWith("hk") : !1;
   return u ? r >= 540 && r <= 720 || r >= 780 && r <= 970 : e ? r >= 555 && r <= 690 || r >= 780 && r <= 905 : r >= 480 && r <= 975;
 }
-var $v = ["000001.SH", "000680.SH", "000688.SH", "000300.SH", "000016.SH", "399001.SZ", "399006.SZ", "N225", "KS11"];
+var Vv = ["000001.SH", "000680.SH", "000688.SH", "000300.SH", "000016.SH", "399001.SZ", "399006.SZ", "N225", "KS11"];
 function Yr(e) {
-  return e ? $v.indexOf(e) >= 0 || e === "N225" || e === "KS11" || e.startsWith("gz") || e.startsWith("399") && e.indexOf(".SZ") >= 0 : !1;
+  return e ? Vv.indexOf(e) >= 0 || e === "N225" || e === "KS11" || e.startsWith("gz") || e.startsWith("399") && e.indexOf(".SZ") >= 0 : !1;
 }
 function kr(e) {
   return e ? e.indexOf(".HK") >= 0 || e === "N225" || e === "KS11" || /\.US$/.test(e) || Yr(e) : !0;
@@ -5800,7 +5800,7 @@ function pc(e) {
 function Ca(e) {
   return e == null || isNaN(e) || e <= 0 ? "-" : e >= 1e8 ? (e / 1e8).toFixed(2) + "亿" : e >= 1e4 ? (e / 1e4).toFixed(1) + "万" : e.toFixed(0) + "元";
 }
-function Hn(e, t) {
+function Sn(e, t) {
   try {
     sessionStorage.setItem(e, JSON.stringify({ ts: Date.now(), data: t }));
   } catch {
@@ -5837,12 +5837,12 @@ function Un(e) {
   var o = e.getContext("2d");
   return o.resetTransform && o.resetTransform(), o.scale(n, n), { ctx: o, w: r, h: l, dpr: n };
 }
-var Vv = ["600519.SH", "601318.SH", "600036.SH", "00700.HK", "000001.SZ", "000858.SZ", "300750.SZ", "09988.HK"], Mo = Vv.slice(), Ll = "当前宿主未开放自选写入接口, 请在面板「自选」页操作";
+var Qv = ["600519.SH", "601318.SH", "600036.SH", "00700.HK", "000001.SZ", "000858.SZ", "300750.SZ", "09988.HK"], Io = Qv.slice(), Ll = "当前宿主未开放自选写入接口, 请在面板「自选」页操作";
 function $n() {
-  return Mo;
+  return Io;
 }
-function Qv(e) {
-  Mo = e.slice();
+function Yv(e) {
+  Io = e.slice();
 }
 function wl(e) {
   if (e = String(e || "").trim().toUpperCase(), e.indexOf(".HK") >= 0 || e.startsWith("HK") || e.length <= 5 && /^\d+$/.test(e)) {
@@ -5870,7 +5870,7 @@ function zl(e, t) {
   var n = String(e).split("."), r = n[0], l = n[1] || "";
   return l === "HK" || e.toLowerCase().startsWith("hk") ? t ? "r_hk" + r : "hk" + r : l === "US" ? "us" + r : l === "BJ" ? "bj" + r : l === "SH" ? "sh" + r : l === "SZ" ? "sz" + r : e;
 }
-function Ho(e) {
+function Ko(e) {
   for (var t = [], n = /v_(\w+)="([^"]*)"/g, r; (r = n.exec(e)) !== null; ) {
     var l = r[1], o = r[2].split("~");
     if (!(o.length < 35 || !o[1])) {
@@ -5878,14 +5878,14 @@ function Ho(e) {
       if (i) {
         var a = l.startsWith("us"), s = l.startsWith("hk") || l.startsWith("r_hk") || !a && i.length === 5, u = a ? i.split(".")[0] + ".US" : i + (s ? ".HK" : l.startsWith("sh") ? ".SH" : l.startsWith("bj") ? ".BJ" : ".SZ");
         a && (Eh[u] = i);
-        var d = +o[3] || 0, f = +o[4] || 0, c = d > 0 && f > 0 ? +(d - f).toFixed(3) : +o[31] || 0, h = d > 0 && f > 0 ? +((d - f) / f * 100).toFixed(2) : +o[32] || 0, g = parseFloat(o[45]) || 0, m = parseFloat(o[44]) || 0;
+        var p = +o[3] || 0, f = +o[4] || 0, c = p > 0 && f > 0 ? +(p - f).toFixed(3) : +o[31] || 0, h = p > 0 && f > 0 ? +((p - f) / f * 100).toFixed(2) : +o[32] || 0, g = parseFloat(o[45]) || 0, m = parseFloat(o[44]) || 0;
         g === 0 && (g = m);
-        var x = +o[37] || 0, v = s || a ? x / 1e4 : x, p = +o[38] || 0, y = m || g;
-        p === 0 && v > 0 && y > 0 && (p = +(v / (y * 100)).toFixed(2)), t.push({
+        var w = +o[37] || 0, v = s || a ? w / 1e4 : w, d = +o[38] || 0, y = m || g;
+        d === 0 && v > 0 && y > 0 && (d = +(v / (y * 100)).toFixed(2)), t.push({
           _fc: u,
           symbol: i,
           name: o[1],
-          price: d,
+          price: p,
           last_close: f,
           open: +o[5] || 0,
           change_amt: c,
@@ -5894,7 +5894,7 @@ function Ho(e) {
           low: +o[34] || 0,
           volume: +o[36] || 0,
           amount_wan: v,
-          turnover_pct: p,
+          turnover_pct: d,
           pe_ttm: +o[39] || 0,
           amplitude_pct: +o[43] || 0,
           mcap_yi: g,
@@ -5934,7 +5934,7 @@ function Th(e) {
       } catch {
         return new TextDecoder("utf-8").decode(l);
       }
-    }).then(Ho);
+    }).then(Ko);
   })).then(function(r) {
     return [].concat.apply([], r);
   });
@@ -5968,8 +5968,8 @@ function Ch() {
           var a = i.split("~");
           if (a.length >= 6) {
             o.price = +a[3] || 0, o.change_pct = +a[5] || 0;
-            var d = +a[4] || 0;
-            o.last_close = o.price > 0 ? +(o.price - d).toFixed(2) : 0;
+            var p = +a[4] || 0;
+            o.last_close = o.price > 0 ? +(o.price - p).toFixed(2) : 0;
           }
         }
       } else if (o.id === "gzKS11") {
@@ -5978,8 +5978,8 @@ function Ch() {
           var a = i.split("~");
           if (a.length >= 6) {
             o.price = +a[3] || 0, o.change_pct = +a[5] || 0;
-            var d = +a[4] || 0;
-            o.last_close = o.price > 0 ? +(o.price - d).toFixed(2) : 0;
+            var p = +a[4] || 0;
+            o.last_close = o.price > 0 ? +(o.price - p).toFixed(2) : 0;
           }
         }
       }
@@ -5998,7 +5998,7 @@ function tu() {
     }), e.innerHTML = t;
   }
 }
-function Yv(e) {
+function Gv(e) {
   for (var t = null, n = 0; n < so.length; n++)
     if (so[n].code === e) {
       t = so[n];
@@ -6016,7 +6016,7 @@ function Vn() {
   return e;
 }
 var Vf = ["https://push2delay.eastmoney.com", "https://push2test.eastmoney.com"];
-function Ko(e, t, n, r) {
+function Wo(e, t, n, r) {
   var l = 0;
   function o() {
     if (l >= Vf.length) {
@@ -6025,18 +6025,18 @@ function Ko(e, t, n, r) {
     }
     var i = Vf[l++], a = !1, s = null, u = document.createElement("script");
     u.id = t, u.referrerPolicy = "no-referrer";
-    function d() {
+    function p() {
       if (a) return !0;
       a = !0, clearTimeout(s);
       var f = document.getElementById(t);
       return f && f.remove(), delete window[t], !1;
     }
     s = setTimeout(function() {
-      d() || o();
+      p() || o();
     }, n || 4e3), window[t] = function(f) {
-      d() || r(f);
+      p() || r(f);
     }, u.onerror = function() {
-      d() || o();
+      p() || o();
     }, u.src = i + e + "&cb=" + t + "&_=" + Date.now(), document.body.appendChild(u);
   }
   o();
@@ -6044,10 +6044,10 @@ function Ko(e, t, n, r) {
 function nu(e, t) {
   if (!e || e.code !== 0) return null;
   for (var n = (e.data || {})[t] || {}, r = (n.data || {}).data || [], l = [], o = [], i = [], a = [], s = 0, u = 0; u < r.length; u++) {
-    var d = r[u].split(" ");
-    if (!(d.length < 4)) {
-      a.push(d[0]), l.push(+d[1]);
-      var f = +d[2] || 0, c = +d[3] || 0;
+    var p = r[u].split(" ");
+    if (!(p.length < 4)) {
+      a.push(p[0]), l.push(+p[1]);
+      var f = +p[2] || 0, c = +p[3] || 0;
       i.push(f), o.push(Math.max(0, c - s)), s = c;
     }
   }
@@ -6062,37 +6062,37 @@ function nu(e, t) {
   };
 }
 function mc(e, t) {
-  var n = oe[e];
+  var n = te[e];
   if (n && n.prices && n.prices.length > 0 && n.priceTs && (!Lt(e) || Date.now() - n.priceTs < (t ?? 30) * 1e3))
     return Promise.resolve(n);
   if (e === "N225" || e === "KS11") {
     let s = function(f) {
       if (!f || !f.data || !f.data.trends)
         return { prices: [], amounts: [], cumVols: [], rawTimes: [], last_close: 0, turnover_pct: 0 };
-      for (var c = f.data.trends, h = [], g = [], m = [], x = [], v = +f.data.preClose || 0, p = 0; p < c.length; p++) {
-        var y = c[p].split(","), w = (y[0].split(" ")[1] || "").replace(":", "");
-        x.push(w), h.push(parseFloat(y[2]) || 0), g.push(parseFloat(y[6]) || 0), m.push(parseFloat(y[5]) || 0);
+      for (var c = f.data.trends, h = [], g = [], m = [], w = [], v = +f.data.preClose || 0, d = 0; d < c.length; d++) {
+        var y = c[d].split(","), x = (y[0].split(" ")[1] || "").replace(":", "");
+        w.push(x), h.push(parseFloat(y[2]) || 0), g.push(parseFloat(y[6]) || 0), m.push(parseFloat(y[5]) || 0);
       }
-      var C = { prices: h, amounts: g, cumVols: m, rawTimes: x, last_close: v, turnover_pct: 0 };
-      return oe[e] = Object.assign({}, C, { priceTs: Date.now() }), C;
+      var C = { prices: h, amounts: g, cumVols: m, rawTimes: w, last_close: v, turnover_pct: 0 };
+      return te[e] = Object.assign({}, C, { priceTs: Date.now() }), C;
     }, u = function() {
-      var f = "/api/qt/stock/trends2/get?secid=" + r + "&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=1&iscr=0&ut=" + jo;
+      var f = "/api/qt/stock/trends2/get?secid=" + r + "&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=1&iscr=0&ut=" + Ho;
       return new Promise(function(c) {
-        Ko(f, "cb_idx_trends_" + Date.now(), 4e3, function(h) {
+        Wo(f, "cb_idx_trends_" + Date.now(), 4e3, function(h) {
           c(s(h));
         });
       });
-    }, d = function() {
+    }, p = function() {
       var f = Vn();
       return fetch(f + "/em/trends?secid=" + r + "&ndays=1", { cache: "no-cache" }).then(function(c) {
         return c.json();
       }).then(function(c) {
-        return c && c.data && c.data.trends && c.data.trends.length ? s({ data: c.data }) : Gv(r).then(function(h) {
+        return c && c.data && c.data.trends && c.data.trends.length ? s({ data: c.data }) : Xv(r).then(function(h) {
           if (h && h.rows && h.rows.length >= 2) {
             var g = [], m = [];
-            return h.rows.forEach(function(x) {
-              var v = ("0" + new Date(x.t * 1e3).getUTCHours()).slice(-2) + ("0" + new Date(x.t * 1e3).getUTCMinutes()).slice(-2);
-              m.push(v), g.push(x.price);
+            return h.rows.forEach(function(w) {
+              var v = ("0" + new Date(w.t * 1e3).getUTCHours()).slice(-2) + ("0" + new Date(w.t * 1e3).getUTCMinutes()).slice(-2);
+              m.push(v), g.push(w.price);
             }), { prices: g, amounts: [], cumVols: [], rawTimes: m, last_close: h.preClose, turnover_pct: 0 };
           }
           return u();
@@ -6105,21 +6105,21 @@ function mc(e, t) {
     return fetch(ls + l + "&_=" + Date.now(), { cache: "no-cache" }).then(function(f) {
       return f.json();
     }).then(function(f) {
-      for (var c = f && f.code === 0 && f.data ? f.data[l] || {} : {}, h = (c.data || {}).data || [], g = [], m = [], x = [], v = [], p = 0, y = 0; y < h.length; y++) {
-        var w = h[y].split(" ");
-        if (!(w.length < 4)) {
-          v.push(w[0]), g.push(+w[1]);
-          var C = +w[2] || 0, S = +w[3] || 0;
-          x.push(C), m.push(Math.max(0, S - p)), p = S;
+      for (var c = f && f.code === 0 && f.data ? f.data[l] || {} : {}, h = (c.data || {}).data || [], g = [], m = [], w = [], v = [], d = 0, y = 0; y < h.length; y++) {
+        var x = h[y].split(" ");
+        if (!(x.length < 4)) {
+          v.push(x[0]), g.push(+x[1]);
+          var C = +x[2] || 0, S = +x[3] || 0;
+          w.push(C), m.push(Math.max(0, S - d)), d = S;
         }
       }
       if (g.length) {
-        var T = (c.qt || {})[l] || [], _ = { prices: g, amounts: m, cumVols: x, rawTimes: v, last_close: T.length > 4 && +T[4] || 0, turnover_pct: 0 };
-        return oe[e] = Object.assign({}, _, { priceTs: Date.now() }), _;
+        var T = (c.qt || {})[l] || [], _ = { prices: g, amounts: m, cumVols: w, rawTimes: v, last_close: T.length > 4 && +T[4] || 0, turnover_pct: 0 };
+        return te[e] = Object.assign({}, _, { priceTs: Date.now() }), _;
       }
-      return d();
+      return p();
     }).catch(function() {
-      return d();
+      return p();
     });
   }
   var o = zl(e, !1);
@@ -6128,27 +6128,27 @@ function mc(e, t) {
     return Zl[e] > Date.now() || (Zl[e] = Date.now() + 6e4), { prices: [], amounts: [], cumVols: [], rawTimes: [], last_close: 0, turnover_pct: 0 };
   }
   function a(s) {
-    return oe[e] || (oe[e] = {}), Object.assign(oe[e], s, { priceTs: Date.now() }), s;
+    return te[e] || (te[e] = {}), Object.assign(te[e], s, { priceTs: Date.now() }), s;
   }
   return fetch(ls + o + "&_=" + Date.now(), { cache: "no-cache" }).then(function(s) {
     return s.json();
   }).then(function(s) {
     var u = nu(s, o);
-    return u && u.prices.length ? a(u) : o === "sh000680" ? fetch(ls + "sh000688&_=" + Date.now(), { cache: "no-cache" }).then(function(d) {
-      return d.json();
-    }).then(function(d) {
-      var f = nu(d, "sh000688");
+    return u && u.prices.length ? a(u) : o === "sh000680" ? fetch(ls + "sh000688&_=" + Date.now(), { cache: "no-cache" }).then(function(p) {
+      return p.json();
+    }).then(function(p) {
+      var f = nu(p, "sh000688");
       return f && f.prices.length ? (f.turnover_pct = 0, a(f)) : i();
     }) : i();
   });
 }
 function _h(e, t) {
-  if (!Lt(e) && oe[e] && oe[e].day5Trends) {
-    t(oe[e].day5Trends);
+  if (!Lt(e) && te[e] && te[e].day5Trends) {
+    t(te[e].day5Trends);
     return;
   }
   var n = e.indexOf(".HK") >= 0, r = /\.US$/.test(e), l = zl(e, !1);
-  fetch(Kv + l + "&_=" + Date.now(), { cache: "no-cache" }).then(function(o) {
+  fetch(Wv + l + "&_=" + Date.now(), { cache: "no-cache" }).then(function(o) {
     return o.json();
   }).then(function(o) {
     if (!o || o.code !== 0 || !o.data || !o.data[l])
@@ -6168,97 +6168,123 @@ function _h(e, t) {
     });
     var u = [];
     if (s.forEach(function(f) {
-      for (var c = f.itemObj || {}, h = c.data || [], g = f.dateKey, m = g.length >= 8 ? g.substring(0, 4) + "-" + g.substring(4, 6) + "-" + g.substring(6, 8) : g, x = 0, v = 0, p = 0; p < h.length; p++) {
-        var y = h[p].split(" ");
+      for (var c = f.itemObj || {}, h = c.data || [], g = f.dateKey, m = g.length >= 8 ? g.substring(0, 4) + "-" + g.substring(4, 6) + "-" + g.substring(6, 8) : g, w = 0, v = 0, d = 0; d < h.length; d++) {
+        var y = h[d].split(" ");
         if (!(y.length < 2)) {
-          var w = y[0].replace(/[^\d]/g, "");
-          if (w.length < 4 && (w = ("0000" + w).slice(-4)), !(!n && !r && w > "1500") && !(r && w > "1600") && !(w < "0930")) {
-            var C = m + " " + w.substring(0, 2) + ":" + w.substring(2, 4), S = parseFloat(y[1]) || 0, T = parseFloat(y[2]) || 0, _ = p === 0 ? T : Math.max(0, T - x);
-            x = T;
-            var F = 0;
+          var x = y[0].replace(/[^\d]/g, "");
+          if (x.length < 4 && (x = ("0000" + x).slice(-4)), !(!n && !r && x > "1500") && !(r && x > "1600") && !(x < "0930")) {
+            var C = m + " " + x.substring(0, 2) + ":" + x.substring(2, 4), S = parseFloat(y[1]) || 0, T = parseFloat(y[2]) || 0, _ = d === 0 ? T : Math.max(0, T - w);
+            w = T;
+            var b = 0;
             if (y.length >= 4 && parseFloat(y[3]) > 0) {
               var I = parseFloat(y[3]);
-              F = p === 0 ? I : Math.max(0, I - v), v = I;
+              b = d === 0 ? I : Math.max(0, I - v), v = I;
             } else
-              F = _ * (n ? 1 : 100) * S;
-            u.push(C + "," + S + "," + S + "," + S + "," + S + "," + _ + "," + F + "," + S);
+              b = _ * (n ? 1 : 100) * S;
+            u.push(C + "," + S + "," + S + "," + S + "," + S + "," + _ + "," + b + "," + S);
           }
         }
       }
     }), !u.length) throw new Error("trends empty");
-    var d = { trends: u };
-    oe[e] || (oe[e] = {}), oe[e].day5Trends = d, Hn("trends5d_" + e, d), t(d);
+    var p = { trends: u };
+    te[e] || (te[e] = {}), te[e].day5Trends = p, Sn("trends5d_" + e, p), t(p);
   }).catch(function() {
     if (r) {
-      t(oe[e] && oe[e].day5Trends || null);
+      t(te[e] && te[e].day5Trends || null);
       return;
     }
     Mh(e, t);
   });
 }
 function Mh(e, t) {
-  var n = _a("trends5d_" + e), r = e.indexOf(".HK") >= 0, l = e.split("."), o = l[0], i = l[1] || "", a = r ? "116." + ("00000" + o.replace(/[^\d]/g, "")).slice(-5) : (i === "SH" || o.charAt(0) === "6" || o.charAt(0) === "9" ? "1." : "0.") + o, s = "cb_trends5d_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = Vn(), d = "/api/qt/stock/trends2/get?secid=" + a + "&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=5&iscr=0&ut=" + jo;
+  var n = _a("trends5d_" + e), r = e.indexOf(".HK") >= 0, l = e.split("."), o = l[0], i = l[1] || "", a = r ? "116." + ("00000" + o.replace(/[^\d]/g, "")).slice(-5) : (i === "SH" || o.charAt(0) === "6" || o.charAt(0) === "9" ? "1." : "0.") + o, s = "cb_trends5d_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = Vn(), p = "/api/qt/stock/trends2/get?secid=" + a + "&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=5&iscr=0&ut=" + Ho;
   fetch(u + "/em/trends?secid=" + a + "&ndays=5", { cache: "no-cache" }).then(function(f) {
     return f.json();
   }).then(function(f) {
     if (!f || !f.data || !f.data.trends) throw new Error("proxy empty");
-    oe[e] || (oe[e] = {}), oe[e].day5Trends = f.data, Hn("trends5d_" + e, f.data), t(f.data);
+    te[e] || (te[e] = {}), te[e].day5Trends = f.data, Sn("trends5d_" + e, f.data), t(f.data);
   }).catch(function() {
-    Ko(d, s, 9e3, function(f) {
+    Wo(p, s, 9e3, function(f) {
       if (!f || !f.data || !f.data.trends) {
         t(n || null);
         return;
       }
-      oe[e] || (oe[e] = {}), oe[e].day5Trends = f.data, Hn("trends5d_" + e, f.data), t(f.data);
+      te[e] || (te[e] = {}), te[e].day5Trends = f.data, Sn("trends5d_" + e, f.data), t(f.data);
     });
   });
 }
-var wt = "";
+var et = "", Ih = "em";
 function vc(e, t) {
   if (kr(e)) {
     t([]);
     return;
   }
   var n = Date.now();
-  if (oe[e] && oe[e].fundFlow && oe[e].fundFlow.length > 0) {
-    var r = oe[e].fundFlow;
+  if (te[e] && te[e].fundFlow && te[e].fundFlow.length > 0) {
+    var r = te[e].fundFlow;
     if (r[0] && r[0].super === void 0 && r[0].sup !== void 0) {
       for (var l = 0; l < r.length; l++)
         r[l].super = r[l].sup, delete r[l].sup;
       try {
-        Hn("fflow_" + e, r);
+        Sn("fflow_" + e, r);
       } catch {
       }
     }
   }
-  if (!Lt(e) && oe[e] && oe[e].fundFlow && oe[e].fundFlow.length > 0) {
-    wt = "", t(oe[e].fundFlow);
+  if (!Lt(e) && te[e] && te[e].fundFlow && te[e].fundFlow.length > 0) {
+    et = "", t(te[e].fundFlow);
     return;
   }
-  if (oe[e] && oe[e].fundFlow && oe[e].flowTs && n - oe[e].flowTs < 1e4) {
-    t(oe[e].fundFlow);
+  if (te[e] && te[e].fundFlow && te[e].flowTs && n - te[e].flowTs < 1e4) {
+    t(te[e].fundFlow);
     return;
   }
-  Ih(e, t);
+  Ph(e, t);
 }
-function Ih(e, t) {
-  var n = _a("fflow_" + e), r = e.split("."), l = r[0], o = r[1] || "", i = o === "SH" || l.charAt(0) === "6" || l.charAt(0) === "9" || l.charAt(0) === "5" ? "1." : "0.", a = i + l, s = "cb_fflow_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = "/api/qt/stock/fflow/kline/get?lmt=0&klt=1&secid=" + a + "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&ut=" + jo, d = Vn();
-  fetch(d + "/em/fflow?secid=" + a + "&klt=1&lmt=0", { cache: "no-cache" }).then(function(f) {
+function Ph(e, t) {
+  var n = _a("fflow_" + e), r = e.split("."), l = r[0], o = r[1] || "", i = o === "SH" || l.charAt(0) === "6" || l.charAt(0) === "9" || l.charAt(0) === "5" ? "1." : "0.", a = i + l, s = "cb_fflow_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = "/api/qt/stock/fflow/kline/get?lmt=0&klt=1&secid=" + a + "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&ut=" + Ho, p = Vn();
+  fetch(p + "/em/fflow?secid=" + a + "&klt=1&lmt=0", { cache: "no-cache" }).then(function(f) {
     return f.json().then(function(c) {
       return { ok: f.ok, d: c };
     });
   }).then(function(f) {
     var c = f.d && f.d.rows || [];
     if (!c.length) {
-      wt = wt || "东财数据不可用", t(n && n.length > 0 ? n : []);
+      fetch(p + "/tdx/fflow/intraday?secid=" + a, { cache: "no-cache" }).then(function(v) {
+        return v.ok ? v.json() : null;
+      }).then(function(v) {
+        var d = v && v.rows || [];
+        if (d.length < 2) {
+          et = et || "东财数据不可用", t(n && n.length > 0 ? n : []);
+          return;
+        }
+        Ih = "tdx";
+        for (var y = [], x = 0; x < d.length; x++) {
+          var C = String(d[x].date || ""), S = C.split(" ")[1] || C;
+          y.push({
+            time: S.replace(":", ""),
+            timeFull: S,
+            mIdx: uo(S, "cn"),
+            main: parseFloat(d[x].main) || 0,
+            small: parseFloat(d[x].small) || 0,
+            mid: parseFloat(d[x].medium) || 0,
+            large: parseFloat(d[x].large) || 0,
+            super: parseFloat(d[x].super) || 0,
+            approx: !0
+          });
+        }
+        et = "", te[e] || (te[e] = {}), te[e].fundFlow = y, te[e].flowTs = Date.now(), Sn("fflow_" + e, y), t(y);
+      }).catch(function() {
+        et = et || "东财数据不可用", t(n && n.length > 0 ? n : []);
+      });
       return;
     }
     for (var h = [], g = 0; g < c.length; g++) {
-      var m = String(c[g].date || ""), x = m.split(" ")[1] || m;
+      var m = String(c[g].date || ""), w = m.split(" ")[1] || m;
       h.push({
-        time: x.replace(":", ""),
-        timeFull: x,
-        mIdx: oa(x, "cn"),
+        time: w.replace(":", ""),
+        timeFull: w,
+        mIdx: uo(w, "cn"),
         main: parseFloat(c[g].main) || 0,
         small: parseFloat(c[g].small) || 0,
         mid: parseFloat(c[g].medium) || 0,
@@ -6266,22 +6292,22 @@ function Ih(e, t) {
         super: parseFloat(c[g].super) || 0
       });
     }
-    wt = "", oe[e] || (oe[e] = {}), oe[e].fundFlow = h, oe[e].flowTs = Date.now(), Hn("fflow_" + e, h), t(h);
+    et = "", te[e] || (te[e] = {}), te[e].fundFlow = h, te[e].flowTs = Date.now(), Sn("fflow_" + e, h), t(h);
   }).catch(function() {
-    Ko(u, s, 4e3, function(f) {
+    Wo(u, s, 4e3, function(f) {
       if (!f || !f.data || !f.data.klines || !f.data.klines.length) {
-        wt = wt || "东财数据不可用", t(n && n.length > 0 ? n : []);
+        et = et || "东财数据不可用", t(n && n.length > 0 ? n : []);
         return;
       }
-      wt = "";
+      et = "";
       for (var c = [], h = f.data.klines, g = 0; g < h.length; g++) {
         var m = h[g].split(",");
         if (!(m.length < 6)) {
-          var x = m[0].split(" ")[1] || m[0];
+          var w = m[0].split(" ")[1] || m[0];
           c.push({
-            time: x.replace(":", ""),
-            timeFull: x,
-            mIdx: oa(x, "cn"),
+            time: w.replace(":", ""),
+            timeFull: w,
+            mIdx: uo(w, "cn"),
             main: parseFloat(m[1]) || 0,
             small: parseFloat(m[2]) || 0,
             mid: parseFloat(m[3]) || 0,
@@ -6290,11 +6316,11 @@ function Ih(e, t) {
           });
         }
       }
-      oe[e] || (oe[e] = {}), oe[e].fundFlow = c, oe[e].flowTs = Date.now(), Hn("fflow_" + e, c), t(c);
+      te[e] || (te[e] = {}), te[e].fundFlow = c, te[e].flowTs = Date.now(), Sn("fflow_" + e, c), t(c);
     });
   });
 }
-function Ph(e, t) {
+function Fh(e, t) {
   if (kr(e)) {
     t(null);
     return;
@@ -6302,33 +6328,58 @@ function Ph(e, t) {
   bh(e, t);
 }
 function bh(e, t) {
-  var n = _a("dfflow_" + e), r = e.split("."), l = r[0], o = r[1] || "", i = o === "SH" || l.charAt(0) === "6" || l.charAt(0) === "9" || l.charAt(0) === "5" ? "1." : "0.", a = i + l, s = "cb_dayfflow_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = "/api/qt/stock/fflow/daykline/get?lmt=300&klt=101&secid=" + a + "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&ut=" + jo, d = Vn();
-  fetch(d + "/em/fflow?secid=" + a + "&klt=101&lmt=300", { cache: "no-cache" }).then(function(f) {
+  var n = _a("dfflow_" + e), r = e.split("."), l = r[0], o = r[1] || "", i = o === "SH" || l.charAt(0) === "6" || l.charAt(0) === "9" || l.charAt(0) === "5" ? "1." : "0.", a = i + l, s = "cb_dayfflow_" + Date.now() + "_" + Math.floor(Math.random() * 1e3), u = "/api/qt/stock/fflow/daykline/get?lmt=300&klt=101&secid=" + a + "&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&ut=" + Ho, p = Vn();
+  fetch(p + "/em/fflow?secid=" + a + "&klt=101&lmt=300", { cache: "no-cache" }).then(function(f) {
     return f.json().then(function(c) {
       return { ok: f.ok, d: c };
     });
   }).then(function(f) {
     var c = f.d && f.d.rows || [];
     if (!c.length) {
-      t(n || null);
+      fetch(p + "/tdx/fflow/daily?secid=" + a + "&days=20", { cache: "no-cache" }).then(function(v) {
+        return v.ok ? v.json() : null;
+      }).then(function(v) {
+        var d = v && v.rows || [];
+        if (!d.length) {
+          t(n || null);
+          return;
+        }
+        for (var y = {}, x = 0; x < d.length; x++) {
+          var C = String(d[x].date || "").trim();
+          if (C) {
+            var S = {
+              main: parseFloat(d[x].main) || 0,
+              small: parseFloat(d[x].small) || 0,
+              mid: parseFloat(d[x].medium) || 0,
+              large: parseFloat(d[x].large) || 0,
+              super: parseFloat(d[x].super) || 0,
+              approx: !0
+            };
+            y[C] = S, y[C.replace(/-/g, "")] = S;
+          }
+        }
+        t(y);
+      }).catch(function() {
+        t(n || null);
+      });
       return;
     }
     for (var h = {}, g = 0; g < c.length; g++) {
       var m = String(c[g].date || "").trim();
       if (m) {
-        var x = {
+        var w = {
           main: parseFloat(c[g].main) || 0,
           small: parseFloat(c[g].small) || 0,
           mid: parseFloat(c[g].medium) || 0,
           large: parseFloat(c[g].large) || 0,
           super: parseFloat(c[g].super) || 0
         };
-        h[m] = x, h[m.replace(/-/g, "")] = x;
+        h[m] = w, h[m.replace(/-/g, "")] = w;
       }
     }
-    Hn("dfflow_" + e, h), t(h);
+    Sn("dfflow_" + e, h), t(h);
   }).catch(function() {
-    Ko(u, s, 4e3, function(f) {
+    Wo(u, s, 4e3, function(f) {
       if (!f || !f.data || !f.data.klines || !f.data.klines.length) {
         t(n || null);
         return;
@@ -6336,29 +6387,29 @@ function bh(e, t) {
       for (var c = {}, h = 0; h < f.data.klines.length; h++) {
         var g = f.data.klines[h].split(",");
         if (!(g.length < 6)) {
-          var m = g[0].trim(), x = {
+          var m = g[0].trim(), w = {
             main: parseFloat(g[1]) || 0,
             small: parseFloat(g[2]) || 0,
             mid: parseFloat(g[3]) || 0,
             large: parseFloat(g[4]) || 0,
             super: parseFloat(g[5]) || 0
           };
-          c[m] = x, c[m.replace(/-/g, "")] = x;
+          c[m] = w, c[m.replace(/-/g, "")] = w;
         }
       }
-      Hn("dfflow_" + e, c), t(c);
+      Sn("dfflow_" + e, c), t(c);
     });
   });
 }
-function Fh(e, t, n) {
+function Nh(e, t, n) {
   return gc(e, t, n || "1");
 }
 function gc(e, t, n) {
   t = t || "101", n = n || "1";
   var r = "cb_emskline_" + Date.now() + "_" + Math.floor(Math.random() * 1e3);
   function l(a) {
-    for (var s = a && a.data && a.data.klines || [], u = [], d = 0; d < s.length; d++) {
-      var f = s[d].split(",");
+    for (var s = a && a.data && a.data.klines || [], u = [], p = 0; p < s.length; p++) {
+      var f = s[p].split(",");
       if (!(f.length < 7)) {
         var c = +f[1], h = +f[2], g = +f[3], m = +f[4];
         !(c > 0) || !(h > 0) || !(g > 0) || !(m > 0) || g < m || u.push({ date: f[0].trim(), open: c, close: h, high: g, low: m, vol: +f[5] || 0, amt: +f[6] || 0 });
@@ -6380,11 +6431,11 @@ function gc(e, t, n) {
     throw new Error("proxy rows insufficient");
   }).catch(function() {
     return new Promise(function(a) {
-      var s = 0, u = ["https://push2his.eastmoney.com", "https://push2test.eastmoney.com", "https://push2delay.eastmoney.com"], d = null;
+      var s = 0, u = ["https://push2his.eastmoney.com", "https://push2test.eastmoney.com", "https://push2delay.eastmoney.com"], p = null;
       function f() {
         if (s >= u.length) {
-          if (d)
-            a(d);
+          if (p)
+            a(p);
           else
             try {
               yc(e).then(function(v) {
@@ -6399,28 +6450,28 @@ function gc(e, t, n) {
         }
         var c = u[s++], h = !1, g = null, m = document.createElement("script");
         m.id = r, m.referrerPolicy = "no-referrer";
-        function x() {
+        function w() {
           if (h) return !0;
           h = !0, clearTimeout(g);
           var v = document.getElementById(r);
           return v && v.remove(), delete window[r], !1;
         }
         g = setTimeout(function() {
-          x() || f();
+          w() || f();
         }, 5e3), window[r] = function(v) {
-          if (!x()) {
-            var p = l(v);
-            o(p) ? (a(p), x()) : (p.length && (!d || p.length > d.length) && (d = p), f());
+          if (!w()) {
+            var d = l(v);
+            o(d) ? (a(d), w()) : (d.length && (!p || d.length > p.length) && (p = d), f());
           }
         }, m.onerror = function() {
-          x() || f();
-        }, m.src = c + "/api/qt/stock/kline/get?lmt=500&klt=" + t + "&fqt=" + n + "&end=20500101&secid=" + e + "&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57&ut=" + jo + "&cb=" + r + "&_=" + Date.now(), Cr(m);
+          w() || f();
+        }, m.src = c + "/api/qt/stock/kline/get?lmt=500&klt=" + t + "&fqt=" + n + "&end=20500101&secid=" + e + "&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57&ut=" + Ho + "&cb=" + r + "&_=" + Date.now(), Cr(m);
       }
       f();
     });
   });
 }
-function Gv(e) {
+function Xv(e) {
   var t = e === "100.N225" ? "^N225" : e === "100.KS11" ? "^KS11" : null;
   if (!t) return Promise.resolve(null);
   var n = Vn();
@@ -6442,7 +6493,7 @@ function yc(e) {
     return [];
   });
 }
-function Wo(e, t) {
+function Uo(e, t) {
   t = t || "day";
   var n = zl(e, !1), r = e.indexOf(".HK") >= 0, l = /\.US$/.test(e), o = Yr(e);
   if (o && (e === "N225" || e === "KS11") && (n = "gz" + e), l) {
@@ -6453,30 +6504,30 @@ function Wo(e, t) {
       if (!c || c.code !== 0) return [];
       var h = (c.data || {})["us" + i] || {}, g = h[t] || h["qfq" + t] || [];
       return g.map(function(m) {
-        var x = +m[1], v = +m[2], p = +m[3], y = +m[4], w = +m[5] || 0, C = (x + v + p + y) / 4, S = +m[6], T = S && !isNaN(S) && S > 0 ? S : w * C;
-        return { date: m[0], open: x, close: v, high: p, low: y, vol: w, amt: T };
+        var w = +m[1], v = +m[2], d = +m[3], y = +m[4], x = +m[5] || 0, C = (w + v + d + y) / 4, S = +m[6], T = S && !isNaN(S) && S > 0 ? S : x * C;
+        return { date: m[0], open: w, close: v, high: d, low: y, vol: x, amt: T };
       });
     }).catch(function() {
       return [];
     }) : fetch(Ta + "us" + e.slice(0, -3) + "&_=" + Date.now(), { cache: "no-cache" }).then(function(c) {
       return c.text();
     }).then(function(c) {
-      return Ho(c), Wo(e, t);
+      return Ko(c), Uo(e, t);
     }).catch(function() {
       return [];
     });
   }
   function a() {
-    var c = e === "N225" || e === "KS11", h = c ? "100." + e : r ? "116." + e.split(".")[0] : (e.indexOf(".SH") > 0 ? "1." : "0.") + e.split(".")[0], g = o ? Fh(h, "101").then(function(m) {
+    var c = e === "N225" || e === "KS11", h = c ? "100." + e : r ? "116." + e.split(".")[0] : (e.indexOf(".SH") > 0 ? "1." : "0.") + e.split(".")[0], g = o ? Nh(h, "101").then(function(m) {
       return m && m.length ? m : yc(h);
     }) : gc(h, "101", "1");
     return c ? g.then(function(m) {
-      var x = Vn();
-      return fetch(x + "/yahoo/kline?symbol=" + encodeURIComponent(e === "N225" ? "^N225" : "^KS11") + "&range=5y", { cache: "no-cache" }).then(function(v) {
+      var w = Vn();
+      return fetch(w + "/yahoo/kline?symbol=" + encodeURIComponent(e === "N225" ? "^N225" : "^KS11") + "&range=5y", { cache: "no-cache" }).then(function(v) {
         return v.json();
       }).then(function(v) {
-        var p = v && v.rows || [];
-        return p.length > (m || []).length ? p : m || [];
+        var d = v && v.rows || [];
+        return d.length > (m || []).length ? d : m || [];
       }).catch(function() {
         return m || [];
       });
@@ -6486,14 +6537,14 @@ function Wo(e, t) {
     if (!c || c.code !== 0) return [];
     var h = (c.data || {})[n] || {}, g = h["qfq" + t] || h["hk" + t] || h[t] || [];
     return g.map(function(m) {
-      var x = +m[1], v = +m[2], p = +m[3], y = +m[4], w = +m[5] || 0, C = (x + v + p + y) / 4, S = +m[6], T = S && !isNaN(S) && S > 0 ? S : w * (r ? 1 : 100) * C;
-      return { date: m[0], open: x, close: v, high: p, low: y, vol: w, amt: T };
+      var w = +m[1], v = +m[2], d = +m[3], y = +m[4], x = +m[5] || 0, C = (w + v + d + y) / 4, S = +m[6], T = S && !isNaN(S) && S > 0 ? S : x * (r ? 1 : 100) * C;
+      return { date: m[0], open: w, close: v, high: d, low: y, vol: x, amt: T };
     });
   }
-  var u = r ? ["https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/hkfqkline/get?param="] : ["https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=", "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param="], d = 0;
+  var u = r ? ["https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/hkfqkline/get?param="] : ["https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=", "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param=", "https://ifzq.gtimg.cn/appstock/app/fqkline/get?param="], p = 0;
   function f() {
-    if (d >= u.length) return a();
-    var c = u[d++] + n + "," + t + ",,,500,qfq&_=" + Date.now(), h = typeof AbortController < "u" ? new AbortController() : null, g = h ? setTimeout(function() {
+    if (p >= u.length) return a();
+    var c = u[p++] + n + "," + t + ",,,500,qfq&_=" + Date.now(), h = typeof AbortController < "u" ? new AbortController() : null, g = h ? setTimeout(function() {
       try {
         h.abort();
       } catch {
@@ -6503,9 +6554,9 @@ function Wo(e, t) {
       return m.json();
     }).then(function(m) {
       g && clearTimeout(g);
-      var x = s(m);
-      return x.length >= 250 ? x : x.length ? a().then(function(v) {
-        return v && v.length > x.length ? v : x;
+      var w = s(m);
+      return w.length >= 250 ? w : w.length ? a().then(function(v) {
+        return v && v.length > w.length ? v : w;
       }) : f();
     }).catch(function() {
       return g && clearTimeout(g), f();
@@ -6514,14 +6565,14 @@ function Wo(e, t) {
   return f();
 }
 var Qf = {};
-function Nh(e) {
+function Lh(e) {
   return Promise.all(e.map(function(t) {
     var n = t._fc.indexOf(".HK") >= 0, r = lu[t._fc];
     if (!n && !(r && r.bars && r.bars.length >= 2)) return Promise.resolve();
     var l;
     if (n) {
       var o = Qf[t._fc];
-      l = o && Date.now() - o.ts < 6e5 ? Promise.resolve(o.data) : Wo(t._fc).then(function(i) {
+      l = o && Date.now() - o.ts < 6e5 ? Promise.resolve(o.data) : Uo(t._fc).then(function(i) {
         return i && i.length && (Qf[t._fc] = { ts: Date.now(), data: i }), i;
       });
     } else
@@ -6533,33 +6584,33 @@ function Nh(e) {
           var u = i[a - 6].close;
           u > 0 && (t.change_5d = +((s - u) / u * 100).toFixed(2));
         } else if (a >= 2) {
-          var d = i[0].close;
-          d > 0 && (t.change_5d = +((s - d) / d * 100).toFixed(2));
+          var p = i[0].close;
+          p > 0 && (t.change_5d = +((s - p) / p * 100).toFixed(2));
         }
         if (a >= 21) {
           var f = i[a - 21].close;
           f > 0 && (t.change_20d = +((s - f) / f * 100).toFixed(2));
         } else if (a >= 2) {
-          var d = i[0].close;
-          d > 0 && (t.change_20d = +((s - d) / d * 100).toFixed(2));
+          var p = i[0].close;
+          p > 0 && (t.change_20d = +((s - p) / p * 100).toFixed(2));
         }
         if (a >= 61) {
           var c = i[a - 61].close;
           c > 0 && (t.change_60d = +((s - c) / c * 100).toFixed(2));
         } else if (a >= 2) {
-          var d = i[0].close;
-          d > 0 && (t.change_60d = +((s - d) / d * 100).toFixed(2));
+          var p = i[0].close;
+          p > 0 && (t.change_60d = +((s - p) / p * 100).toFixed(2));
         }
         if (a >= 121) {
           var h = i[a - 121].close;
           h > 0 && (t.change_120d = +((s - h) / h * 100).toFixed(2));
         } else if (a >= 2) {
-          var d = i[0].close;
-          d > 0 && (t.change_120d = +((s - d) / d * 100).toFixed(2));
+          var p = i[0].close;
+          p > 0 && (t.change_120d = +((s - p) / p * 100).toFixed(2));
         }
-        for (var g = (/* @__PURE__ */ new Date()).getFullYear().toString(), m = null, x = a - 1; x >= 0; x--)
-          if (i[x].date && !i[x].date.startsWith(g)) {
-            m = i[x];
+        for (var g = (/* @__PURE__ */ new Date()).getFullYear().toString(), m = null, w = a - 1; w >= 0; w--)
+          if (i[w].date && !i[w].date.startsWith(g)) {
+            m = i[w];
             break;
           }
         m && m.close > 0 && (t.ytd_change = +((s - m.close) / m.close * 100).toFixed(2));
@@ -6568,7 +6619,7 @@ function Nh(e) {
     });
   }));
 }
-var xe = [], Io = "change_pct", In = !0, Rr = [
+var xe = [], Po = "change_pct", Pn = !0, Rr = [
   { k: "kthumb", l: "日K图", c: "", f: "", w: "110px" },
   { k: "price", l: "最新价", c: "price", f: "price", w: "75px" },
   { k: "change_pct", l: "涨跌幅", c: "change", f: "pct", w: "70px" },
@@ -6601,8 +6652,8 @@ Rr.forEach(function(e) {
 ["etf_discount", "etf_iopv", "pe_static", "ddy", "ddx"].forEach(function(e) {
   Kn[e] = !1;
 });
-function Xv() {
-  In = !In, document.getElementById("sortDirBtn").textContent = In ? "↓ 降序" : "↑ 升序", dn();
+function Jv() {
+  Pn = !Pn, document.getElementById("sortDirBtn").textContent = Pn ? "↓ 降序" : "↑ 升序", dn();
 }
 function xc() {
   var e = "";
@@ -6618,26 +6669,26 @@ function xc() {
     t.innerHTML = "显示列(" + n + "/" + Rr.length + ") ▾";
   }
 }
-function Jv(e) {
+function Zv(e) {
   Kn[e] = !Kn[e], xc(), dn();
 }
-function Zv(e) {
+function qv(e) {
   e.stopPropagation();
   var t = document.getElementById("colToggles");
   if (t) {
     var n = t.classList.toggle("open"), r = document.getElementById("colDDBtn");
     r && r.classList.toggle("on", n), n ? setTimeout(function() {
-      document.addEventListener("click", ra);
-    }, 0) : document.removeEventListener("click", ra);
+      document.addEventListener("click", la);
+    }, 0) : document.removeEventListener("click", la);
   }
 }
-function ra() {
+function la() {
   var e = document.getElementById("colToggles");
   e && e.classList.remove("open");
   var t = document.getElementById("colDDBtn");
-  t && t.classList.remove("on"), document.removeEventListener("click", ra);
+  t && t.classList.remove("on"), document.removeEventListener("click", la);
 }
-function Lh(e, t) {
+function zh(e, t) {
   if (e == null || e === 0) return "-";
   switch (t) {
     case "price":
@@ -6659,27 +6710,27 @@ function Lh(e, t) {
   }
   return String(e);
 }
-function zh(e, t) {
+function Dh(e, t) {
   return e === "change_pct" || e === "change_amt" || e === "change_5d" || e === "change_20d" || e === "change_60d" || e === "change_120d" || e === "ytd_change" || e === "etf_discount" ? t > 0 ? "up" : t < 0 ? "down" : "" : "";
 }
-function Dh() {
+function Bh() {
   var e = JSON.parse(localStorage.getItem("pinnedStocks") || "[]");
   return xe.slice().sort(function(t, n) {
     var r = t._fc, l = n._fc, o = e.indexOf(r) >= 0, i = e.indexOf(l) >= 0;
     if (o !== i) return o ? -1 : 1;
-    var a = t[Io] || 0, s = n[Io] || 0;
-    return In ? s - a : a - s;
+    var a = t[Po] || 0, s = n[Po] || 0;
+    return Pn ? s - a : a - s;
   });
 }
-function Bh() {
+function Rh() {
   var e = ["140px", "120px"];
   return Rr.forEach(function(t) {
     Kn[t.k] && e.push(t.w || "auto");
   }), e.push("64px"), e.join(" ");
 }
 function dn() {
-  Uo();
-  var e = Bh(), t = Dh(), n = Pe ? Er(Pe) : null;
+  $o();
+  var e = Rh(), t = Bh(), n = Pe ? Er(Pe) : null;
   n && (t = t.filter(function(i) {
     return n.codes.indexOf(i._fc) >= 0;
   }));
@@ -6690,7 +6741,7 @@ function dn() {
         r += '<div class="col-cell header-cell">日K图</div>';
         return;
       }
-      var a = i.k === Io ? '<span class="smark">' + (In ? "▼" : "▲") + "</span>" : "";
+      var a = i.k === Po ? '<span class="smark">' + (Pn ? "▼" : "▲") + "</span>" : "";
       r += `<div class="col-cell header-cell" onclick="doSort('` + i.k + `')"` + (i.k === "change_5d" ? ' title="点击数值查看5日分时走势"' : "") + ">" + i.l + a + "</div>";
     }
   }), r += '<div class="col-cell header-cell" style="width:64px" title="点击★置顶">置顶</div></div>';
@@ -6705,27 +6756,27 @@ function dn() {
           r += `<div class="col-cell" onclick="openKlineModal('` + a + "','" + (i.name || i.symbol) + "'," + (i.float_mcap_yi || 0) + "," + (i.mcap_yi || 0) + ')" title="点击查看日K线图"><canvas width="110" height="32" id="kt_' + i.symbol + '"></canvas></div>';
           return;
         }
-        var d = i[u.k], f = u.k === "change_5d", c = "col-cell " + (u.c || "") + " " + zh(u.k, d) + (f ? " col-5d-btn" : "");
-        r += '<div class="' + c + '"' + (f ? ` onclick="open5DayModal('` + a + "','" + (i.name || i.symbol) + `')"` : "") + ">" + Lh(d, u.f) + "</div>";
+        var p = i[u.k], f = u.k === "change_5d", c = "col-cell " + (u.c || "") + " " + Dh(u.k, p) + (f ? " col-5d-btn" : "");
+        r += '<div class="' + c + '"' + (f ? ` onclick="open5DayModal('` + a + "','" + (i.name || i.symbol) + `')"` : "") + ">" + zh(p, u.f) + "</div>";
       }
-    }), r += `<div class="col-cell" style="text-align:center;white-space:nowrap"><span onclick="togglePin('` + a + `',event)" style="cursor:pointer;color:` + (s ? "#eab308" : "#8b93a3") + `;font-size:.9em" title="置顶/取消置顶">&#9733;</span><span onclick="openNewsModal('` + a + "','" + Ln(i.name || i.symbol) + `')" title="新闻·公告" style="cursor:pointer;color:var(--muted);margin-left:5px;font-size:.9em" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#8b93a3'">&#128240;</span></div>`, r += "</div>";
+    }), r += `<div class="col-cell" style="text-align:center;white-space:nowrap"><span onclick="togglePin('` + a + `',event)" style="cursor:pointer;color:` + (s ? "#eab308" : "#8b93a3") + `;font-size:.9em" title="置顶/取消置顶">&#9733;</span><span onclick="openNewsModal('` + a + "','" + zn(i.name || i.symbol) + `')" title="新闻·公告" style="cursor:pointer;color:var(--muted);margin-left:5px;font-size:.9em" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#8b93a3'">&#128240;</span></div>`, r += "</div>";
   }), n && (r += '<div style="grid-column:1/-1;padding:10px;text-align:center">', r += `<span onclick="openBatchAddDialog()" style="display:inline-block;background:var(--card);border:1px dashed var(--border);color:var(--muted);border-radius:14px;padding:4px 18px;font-size:.78em;cursor:pointer" onmouseover="this.style.color='var(--onchip)';this.style.borderColor='rgba(239,68,68,.5)'" onmouseout="this.style.color='';this.style.borderColor=''">＋ 从全部自选股添加</span></div>`), document.getElementById("tableWrap").innerHTML = r || '<div class="loading-text">暂无数据</div>', t.forEach(function(i) {
     var a = document.getElementById("sp_" + i.symbol);
-    a && Oh(i._fc, a);
+    a && jh(i._fc, a);
   }), t.forEach(function(i) {
     var a = document.getElementById("kt_" + i.symbol);
     a && Sc(i._fc, a);
   });
 }
-function qv(e) {
-  e !== "kthumb" && (Io === e ? In = !In : (Io = e, In = !0), document.getElementById("sortDirBtn").textContent = In ? "↓ 降序" : "↑ 升序", dn());
+function eg(e) {
+  e !== "kthumb" && (Po === e ? Pn = !Pn : (Po = e, Pn = !0), document.getElementById("sortDirBtn").textContent = Pn ? "↓ 降序" : "↑ 升序", dn());
 }
-var Nn = [], ru = {}, Pe = localStorage.getItem("wlCurrentGroup") || null;
+var Ln = [], ru = {}, Pe = localStorage.getItem("wlCurrentGroup") || null;
 Er(Pe) || (Pe = null);
-function eg() {
-  return Nn;
-}
 function tg() {
+  return Ln;
+}
+function ng() {
 }
 function wc() {
   var e = {};
@@ -6739,16 +6790,16 @@ function Dl(e) {
 function It(e) {
   return String(e).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-function Ln(e) {
+function zn(e) {
   return String(e).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 }
 function Er(e) {
   if (e == null) return null;
-  for (var t = 0; t < Nn.length; t++)
-    if (Nn[t].name === e) return Nn[t];
+  for (var t = 0; t < Ln.length; t++)
+    if (Ln[t].name === e) return Ln[t];
   return null;
 }
-function Uo() {
+function $o() {
   var e = document.getElementById("groupBar");
   if (e) {
     var t = $n(), n = function(l) {
@@ -6757,17 +6808,17 @@ function Uo() {
         t.indexOf(i) >= 0 && o++;
       }), o;
     }, r = '<span class="group-chip' + (Pe === null ? " on" : "") + '" onclick="selectGroup(null)">全部 <span style="opacity:.6">' + t.length + "</span></span>";
-    Nn.forEach(function(l) {
-      r += '<span class="group-chip' + (Pe === l.name ? " on" : "") + `" onclick="selectGroup('` + Ln(l.name) + `')">` + It(l.name) + " (" + n(l) + ")" + (Pe === l.name ? '<span class="gops" onclick="event.stopPropagation();renameGroup()" title="重命名">✎</span><span class="gops" onclick="event.stopPropagation();deleteGroup()" title="删除分组">🗑</span>' : "") + "</span>";
+    Ln.forEach(function(l) {
+      r += '<span class="group-chip' + (Pe === l.name ? " on" : "") + `" onclick="selectGroup('` + zn(l.name) + `')">` + It(l.name) + " (" + n(l) + ")" + (Pe === l.name ? '<span class="gops" onclick="event.stopPropagation();renameGroup()" title="重命名">✎</span><span class="gops" onclick="event.stopPropagation();deleteGroup()" title="删除分组">🗑</span>' : "") + "</span>";
     }), r += '<span class="group-chip" onclick="createGroup()">＋ 新建分组</span>', e.innerHTML = r, kc();
   }
 }
 function kc() {
   var e = document.getElementById("tableWrap");
-  if (e && be && !Vo()) {
-    var t = be.getBoundingClientRect(), n = window.innerHeight;
+  if (e && Fe && !Qo()) {
+    var t = Fe.getBoundingClientRect(), n = window.innerHeight;
     try {
-      for (var r = be.parentElement; r && r !== document.documentElement; ) {
+      for (var r = Fe.parentElement; r && r !== document.documentElement; ) {
         var l = getComputedStyle(r).overflowY;
         if ((l === "hidden" || l === "scroll" || l === "auto") && r.getBoundingClientRect().height < window.innerHeight + 40) {
           var o = r.getBoundingClientRect().bottom;
@@ -6778,22 +6829,22 @@ function kc() {
       }
     } catch {
     }
-    var i = t.width && be.clientWidth ? t.width / be.clientWidth : 1;
+    var i = t.width && Fe.clientWidth ? t.width / Fe.clientWidth : 1;
     (!isFinite(i) || i <= 0) && (i = 1);
     var a = (n - t.top) / i - 2;
-    a > 0 && Math.abs(be.clientHeight - a) > 2 && (be.style.minHeight = Math.ceil(a) + "px");
+    a > 0 && Math.abs(Fe.clientHeight - a) > 2 && (Fe.style.minHeight = Math.ceil(a) + "px");
     var s = Math.max(200, Math.ceil((n - e.getBoundingClientRect().top) / i) - 2), u = parseFloat(e.style.height) || 0;
     Math.abs(u - s) > 1 && (e.style.height = s + "px");
   }
 }
-function Rh(e) {
-  Pe = e, e === null ? localStorage.removeItem("wlCurrentGroup") : localStorage.setItem("wlCurrentGroup", e), Uo(), dn();
+function Ah(e) {
+  Pe = e, e === null ? localStorage.removeItem("wlCurrentGroup") : localStorage.setItem("wlCurrentGroup", e), $o(), dn();
 }
-function ng() {
+function rg() {
   var e = (prompt("输入新分组名称:") || "").trim();
   if (e) {
     if (Er(e)) {
-      alert("分组「" + e + "」已存在"), Rh(e);
+      alert("分组「" + e + "」已存在"), Ah(e);
       return;
     }
     var t = Gr(["watchlistGroupCreate"]);
@@ -6808,7 +6859,7 @@ function ng() {
     });
   }
 }
-function rg() {
+function lg() {
   if (!wc()) {
     alert(Ll);
     return;
@@ -6829,7 +6880,7 @@ function rg() {
     }
   }
 }
-function lg() {
+function og() {
   if (!wc()) {
     alert(Ll);
     return;
@@ -6844,7 +6895,7 @@ function lg() {
     });
   }
 }
-function og() {
+function ig() {
   var e = Er(Pe);
   if (e) {
     var t = $n(), n = {};
@@ -6860,20 +6911,20 @@ function og() {
       var a = n[i] || i;
       o += `<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text)" onmouseover="this.style.background='#202733'" onmouseout="this.style.background=''"><input type="checkbox" class="batch-chk" value="` + i + '" onchange="batchUpdateCount()" style="accent-color:#f04438"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + It(a) + ' <span style="color:#8b93a5;font-size:10px">' + i + "</span></span></label>";
     }), o += "</div>", o += '<div style="padding:10px 14px;border-top:1px solid var(--border)"><button id="batchAddBtn" onclick="batchAddConfirm()" style="width:100%;background:rgba(239,68,68,.85);color:#fff;border:none;border-radius:8px;padding:8px;cursor:pointer;font-size:13px">确认添加 (0)</button></div>') : o += '<div style="padding:20px;text-align:center;color:#8b93a5;font-size:12px">全部自选股已在该分组中</div>', o += "</div>", l.innerHTML = o, Cr(l), l.onclick = function(i) {
-      i.target === l && la();
+      i.target === l && oa();
     };
   }
 }
-function la() {
+function oa() {
   var e = document.getElementById("batchAddOverlay");
   e && e.remove();
 }
-function ig(e) {
+function ag(e) {
   document.querySelectorAll(".batch-chk").forEach(function(t) {
     t.checked = e;
-  }), Ah();
+  }), Oh();
 }
-function Ah() {
+function Oh() {
   var e = 0;
   document.querySelectorAll(".batch-chk:checked").forEach(function() {
     e++;
@@ -6881,10 +6932,10 @@ function Ah() {
   var t = document.getElementById("batchAddBtn");
   t && (t.textContent = "确认添加 (" + e + ")");
 }
-function ag() {
+function sg() {
   var e = Er(Pe);
   if (!e) {
-    la();
+    oa();
     return;
   }
   var t = Gr(["watchlistGroupAddMember", "watchlistAdd"]);
@@ -6895,7 +6946,7 @@ function ag() {
   var n = Dl(Pe), r = [];
   document.querySelectorAll(".batch-chk:checked").forEach(function(l) {
     e.codes.indexOf(l.value) < 0 && r.indexOf(l.value) < 0 && r.push(l.value);
-  }), la(), r.length && Promise.all(r.map(function(l) {
+  }), oa(), r.length && Promise.all(r.map(function(l) {
     return Promise.resolve(n ? t.call(gr.api, n, l) : t.call(gr.api, l)).catch(function() {
       return null;
     });
@@ -6903,44 +6954,44 @@ function ag() {
     return Xr();
   });
 }
-Uo();
+$o();
 var Zl = {};
-function Oh(e, t) {
+function jh(e, t) {
   mc(e).then(function(n) {
-    document.body.contains(t) && n.prices && n.prices.length > 1 && jh(t, n.prices, n.last_close);
+    document.body.contains(t) && n.prices && n.prices.length > 1 && Hh(t, n.prices, n.last_close);
   }).catch(function() {
     Zl[e] = Date.now() + 6e4;
   });
 }
-function jh(e, t, n) {
+function Hh(e, t, n) {
   for (var r = Un(e), l = r.ctx, o = r.w, i = r.h, a = 1 / 0, s = -1 / 0, u = 0; u < t.length; u++)
     t[u] < a && (a = t[u]), t[u] > s && (s = t[u]);
   a === s && (a -= 0.01, s += 0.01);
-  var d = t[t.length - 1], f = n > 0 ? n : t[0], c = d >= f ? "#f04438" : "#12b76a";
+  var p = t[t.length - 1], f = n > 0 ? n : t[0], c = p >= f ? "#f04438" : "#12b76a";
   l.beginPath(), l.strokeStyle = c, l.lineWidth = 1;
   for (var h = 2, g = (o - h * 2) / (t.length - 1), u = 0; u < t.length; u++) {
-    var m = h + u * g, x = i - h - (t[u] - a) / (s - a) * (i - h * 2);
-    u === 0 ? l.moveTo(m, x) : l.lineTo(m, x);
+    var m = h + u * g, w = i - h - (t[u] - a) / (s - a) * (i - h * 2);
+    u === 0 ? l.moveTo(m, w) : l.lineTo(m, w);
   }
   l.stroke();
-  var v = h + (t.length - 1) * g, p = i - h - (d - a) / (s - a) * (i - h * 2);
-  l.fillStyle = c, l.beginPath(), l.arc(v, p, 2, 0, Math.PI * 2), l.fill();
+  var v = h + (t.length - 1) * g, d = i - h - (p - a) / (s - a) * (i - h * 2);
+  l.fillStyle = c, l.beginPath(), l.arc(v, d, 2, 0, Math.PI * 2), l.fill();
 }
-var lu = {}, rt = { list: [], active: 0, max: 1, gap: 480, last: 0, fails: 0, pauseUntil: 0 }, ci = {};
-function sg(e) {
-  rt.list.push(e), ou();
+var lu = {}, lt = { list: [], active: 0, max: 1, gap: 480, last: 0, fails: 0, pauseUntil: 0 }, fi = {};
+function ug(e) {
+  lt.list.push(e), ou();
 }
 function ou() {
-  for (; rt.active < rt.max && rt.list.length; ) {
+  for (; lt.active < lt.max && lt.list.length; ) {
     var e = Date.now();
-    if (e < rt.pauseUntil) {
-      setTimeout(ou, rt.pauseUntil - e + 50);
+    if (e < lt.pauseUntil) {
+      setTimeout(ou, lt.pauseUntil - e + 50);
       return;
     }
-    var t = Math.max(0, rt.last + rt.gap - e), n = rt.list.shift();
-    rt.active++, rt.last = e + t, setTimeout(function() {
+    var t = Math.max(0, lt.last + lt.gap - e), n = lt.list.shift();
+    lt.active++, lt.last = e + t, setTimeout(function() {
       n(function(r) {
-        rt.active--, r === !1 ? rt.fails++ : rt.fails = 0, rt.fails >= 3 && (rt.pauseUntil = Date.now() + 45e3, rt.fails = 0), ou();
+        lt.active--, r === !1 ? lt.fails++ : lt.fails = 0, lt.fails >= 3 && (lt.pauseUntil = Date.now() + 45e3, lt.fails = 0), ou();
       });
     }, t);
   }
@@ -6951,17 +7002,17 @@ function Sc(e, t, n) {
     iu(t, r.bars);
     return;
   }
-  ci[e] || (ci[e] = 1, sg(function(l) {
-    Wo(e).then(function(o) {
+  fi[e] || (fi[e] = 1, ug(function(l) {
+    Uo(e).then(function(o) {
       var i = !!(o && o.length);
-      l(i), delete ci[e];
+      l(i), delete fi[e];
       var a = t && t.id && document.getElementById(t.id) || t;
       if (!(!document.body.contains(a) || !i)) {
         var s = o.slice(-60);
         lu[e] = { ts: Date.now(), bars: s }, iu(a, s);
       }
     }).catch(function() {
-      l(!1), delete ci[e];
+      l(!1), delete fi[e];
       var o = n || 0;
       o < 3 && t && setTimeout(function() {
         Sc(e, t, o + 1);
@@ -6973,21 +7024,21 @@ function iu(e, t) {
   for (var n = Un(e), r = n.ctx, l = n.w, o = n.h, i = 1 / 0, a = -1 / 0, s = 0; s < t.length; s++)
     t[s].low < i && (i = t[s].low), t[s].high > a && (a = t[s].high);
   i === a && (i -= 0.01, a += 0.01);
-  for (var u = l / t.length, d = Math.max(1, u * 0.55), s = 0; s < t.length; s++) {
-    var f = t[s], c = f.close >= f.open, h = u * s + u / 2, g = o - 1 - (f.high - i) / (a - i) * (o - 2), m = o - 1 - (f.low - i) / (a - i) * (o - 2), x = o - 1 - (f.open - i) / (a - i) * (o - 2), v = o - 1 - (f.close - i) / (a - i) * (o - 2), p = c ? "#f04438" : "#12b76a";
-    r.strokeStyle = p, r.lineWidth = 1, r.beginPath(), r.moveTo(h, g), r.lineTo(h, m), r.stroke(), r.fillStyle = p, r.fillRect(h - d / 2, Math.min(x, v), d, Math.max(1, Math.abs(v - x)));
+  for (var u = l / t.length, p = Math.max(1, u * 0.55), s = 0; s < t.length; s++) {
+    var f = t[s], c = f.close >= f.open, h = u * s + u / 2, g = o - 1 - (f.high - i) / (a - i) * (o - 2), m = o - 1 - (f.low - i) / (a - i) * (o - 2), w = o - 1 - (f.open - i) / (a - i) * (o - 2), v = o - 1 - (f.close - i) / (a - i) * (o - 2), d = c ? "#f04438" : "#12b76a";
+    r.strokeStyle = d, r.lineWidth = 1, r.beginPath(), r.moveTo(h, g), r.lineTo(h, m), r.stroke(), r.fillStyle = d, r.fillRect(h - p / 2, Math.min(w, v), p, Math.max(1, Math.abs(v - w)));
   }
 }
-var Ht = [], Kt = [], ft = [], Ec = [], he = [], Wr = 0, Zn = 0, Ee = "", Bt = null, Ue = -1, pe = [], gt = { main: !0, super: !0, large: !0, mid: !0, small: !0 };
-function zn(e) {
+var Ht = [], Kt = [], dt = [], Ec = [], he = [], Wr = 0, Zn = 0, Ee = "", Bt = null, Ue = -1, pe = [], yt = { main: !0, super: !0, large: !0, mid: !0, small: !0 };
+function Dn(e) {
   if (e == null || isNaN(e)) return "--";
   var t = Math.abs(e), n = e >= 0 ? "+" : "-";
   return t >= 1e8 ? n + (t / 1e8).toFixed(2) + "亿" : t >= 1e4 ? n + (t / 1e4).toFixed(1) + "万" : n + t.toFixed(0) + "元";
 }
-function Hh(e) {
-  gt[e] = !gt[e];
+function Kh(e) {
+  yt[e] = !yt[e];
   var t = document.getElementById("leg_" + e);
-  t && (t.style.opacity = gt[e] ? "1" : "0.35", t.style.textDecoration = gt[e] ? "none" : "line-through"), pn(Ht, Kt, Ue);
+  t && (t.style.opacity = yt[e] ? "1" : "0.35", t.style.textDecoration = yt[e] ? "none" : "line-through"), pn(Ht, Kt, Ue);
 }
 function Pl(e) {
   if (!pe || !pe.length) return;
@@ -7007,11 +7058,11 @@ function Pl(e) {
   if (t || (t = pe[pe.length - 1]), !t) return;
   function i(a, s) {
     var u = document.getElementById(a);
-    u && (u.textContent = zn(s), u.style.color = s >= 0 ? "#f04438" : "#12b76a");
+    u && (u.textContent = Dn(s), u.style.color = s >= 0 ? "#f04438" : "#12b76a");
   }
   i("val_main", t.main), i("val_super", t.super), i("val_large", t.large), i("val_mid", t.mid), i("val_small", t.small);
 }
-function oa(e, t) {
+function uo(e, t) {
   if (!e) return -1;
   var n = e.replace(":", "");
   if (n.length < 4) return -1;
@@ -7024,7 +7075,7 @@ function ia(e) {
     Bt && (clearInterval(Bt), Bt = null);
     return;
   }
-  if (!Vo()) {
+  if (!Qo()) {
     if (!e && !Lt(Ee)) {
       Bt && (clearInterval(Bt), Bt = null);
       var n = document.getElementById("sparkModalUpdateTime");
@@ -7038,22 +7089,22 @@ function ia(e) {
       }
     mc(Ee, 0).then(function(a) {
       if (r === Ee && a.prices && a.prices.length > 0) {
-        Ht = a.prices, Kt = a.amounts || [], ft = a.cumVols || [], Ec = a.rawTimes || [], Zn = a.turnover_pct > 0 ? a.turnover_pct : l ? l.turnover_pct : 0, a.last_close > 0 && (Wr = a.last_close), pn(a.prices, Kt, Ue);
+        Ht = a.prices, Kt = a.amounts || [], dt = a.cumVols || [], Ec = a.rawTimes || [], Zn = a.turnover_pct > 0 ? a.turnover_pct : l ? l.turnover_pct : 0, a.last_close > 0 && (Wr = a.last_close), pn(a.prices, Kt, Ue);
         var s = document.getElementById("sparkModalUpdateTime");
-        s && (s.textContent = "更新时间：" + (/* @__PURE__ */ new Date()).toLocaleTimeString() + (Lt(Ee) ? "" : "（已停止刷新）"));
+        s && (s.textContent = "更新时间：" + (/* @__PURE__ */ new Date()).toLocaleTimeString() + (Lt(Ee) ? "" : "（已停止刷新）") + (Ih === "tdx" ? " · 资金流:通达信近似" : ""));
       }
     }).catch(function() {
     });
     var i = Ee;
     kr(Ee) || vc(Ee, function(a) {
-      i === Ee && (a && a.length > 0 ? (pe = a, Pl(Ue)) : wt = wt || "东财数据不可用", pn(Ht, Kt, Ue));
+      i === Ee && (a && a.length > 0 ? (pe = a, Pl(Ue)) : et = et || "东财数据不可用", pn(Ht, Kt, Ue));
     });
   }
 }
-function Kh() {
-  wt = "", pe = [];
+function Wh() {
+  et = "", pe = [];
   var e = document.getElementById("sparkFlowRetry");
-  e && (e.style.display = "none"), pn(Ht, Kt, Ue), oe[Ee] && (oe[Ee].fundFlow = null, oe[Ee].flowTs = 0), kr(Ee) || vc(Ee, function(t) {
+  e && (e.style.display = "none"), pn(Ht, Kt, Ue), te[Ee] && (te[Ee].fundFlow = null, te[Ee].flowTs = 0), kr(Ee) || vc(Ee, function(t) {
     t && t.length > 0 && (pe = t, Pl(Ue)), pn(Ht, Kt, Ue);
   });
 }
@@ -7064,9 +7115,9 @@ function Tr(e) {
   })));
 }
 function Ma(e, t, n) {
-  f0();
-  var r = document.getElementById("etfHoldPop") ? { code: bo, name: Jh, lastClose: Wr } : null;
-  Ee = e, Wr = n || 0, Ue = -1, Ht = [], Kt = [], ft = [], Ec = [], he = [], pe = [], r && Zh(r), ba();
+  d0();
+  var r = document.getElementById("etfHoldPop") ? { code: bo, name: Zh, lastClose: Wr } : null;
+  Ee = e, Wr = n || 0, Ue = -1, Ht = [], Kt = [], dt = [], Ec = [], he = [], pe = [], r && qh(r), Fa();
   var l = kr(e), o = document.getElementById("sparkModal");
   if (!o) {
     o = document.createElement("div"), o.id = "sparkModal", o.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;" + Nc, o.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;width:90%;max-width:920px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><span style="font-size:1.1em;font-weight:700;color:var(--text)" id="sparkModalName" onclick="sparkNameClick()"></span><span style="font-size:.8em;color:var(--muted);margin-left:8px;font-variant-numeric:tabular-nums" id="sparkModalCode"></span><span id="sparkModalPriceInfo" style="margin-left:10px;font-size:.85em;font-weight:700"></span><span id="sparkAuctionChip" style="display:none;font-size:.72em;color:#38bdf8;margin-left:12px" title="今日集合竞价09:25撮合"></span><span id="sparkModalTurnoverBox" style="font-size:.75em;color:var(--muted);margin-left:14px">换手率 <span id="sparkModalTurnoverVal" style="color:#a855f7;font-weight:600">--%</span> <span style="color:#a855f7">■</span></span></div><button onclick="closeSparkModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer;padding:0 4px;" onmouseover="this.style.color='var(--onchip)'" onmouseout="this.style.color='#8b93a3'">&times;</button></div><div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px"><div id="sparkFlowLegends" style="display:flex;align-items:center;gap:12px;font-size:.74em;user-select:none"><span onclick="toggleFlowLine('main')" id="leg_main" style="cursor:pointer;color:#facc15;font-weight:700">■ 主力 <span id="val_main">--</span></span><span onclick="toggleFlowLine('super')" id="leg_super" style="cursor:pointer;color:#f04438;font-weight:600">■ 超大 <span id="val_super">--</span></span><span onclick="toggleFlowLine('large')" id="leg_large" style="cursor:pointer;color:#f97316;font-weight:600">■ 大单 <span id="val_large">--</span></span><span onclick="toggleFlowLine('mid')" id="leg_mid" style="cursor:pointer;color:#38bdf8;font-weight:600">■ 中单 <span id="val_mid">--</span></span><span onclick="toggleFlowLine('small')" id="leg_small" style="cursor:pointer;color:#12b76a;font-weight:600">■ 小单 <span id="val_small">--</span></span></div></div><div style="position:relative"><canvas id="sparkModalCanvas" width="880" height="540" style="display:block;width:100%"></canvas><div id="sparkFlowRetry" style="display:none;position:absolute;left:50%;transform:translateX(-50%);top:62%;z-index:12;text-align:center"><div id="sparkFlowErrText" style="font-size:11px;color:#f04438;margin-bottom:6px;text-shadow:0 1px 4px rgba(0,0,0,.9)"></div><button onclick="retrySparkFlow()" style="background:rgba(239,68,68,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 14px;font-size:11px;cursor:pointer">🔄 重新拉取资金流</button></div><div id="sparkTooltip" style="display:none;position:absolute;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:.75em;pointer-events:none;white-space:nowrap;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.5)"><div style="color:var(--muted);margin-bottom:3px" id="sparkTooltipTime"></div><div>价格: <span id="sparkTooltipPrice" style="color:#fff;font-weight:700"></span> (<span id="sparkTooltipPct"></span>)</div><div id="sparkTooltipExtraRow"><div>换手率: <span id="sparkTooltipTurnover" style="color:#a855f7"></span></div><div><span id="sparkTooltipAmt" style="color:var(--text)"></span></div></div><div id="sparkTooltipFlowBox" style="margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)"><div style="font-weight:700;margin-bottom:2px;color:#facc15">主力净流入: <span id="sparkTipMain"></span></div><div style="color:#f04438">超大单: <span id="sparkTipSuper"></span></div><div style="color:#f97316">大单: <span id="sparkTipLarge"></span></div><div style="color:#38bdf8">中单: <span id="sparkTipMid"></span></div><div style="color:#12b76a">小单: <span id="sparkTipSmall"></span></div></div></div></div><div style="text-align:center;color:var(--muted);font-size:.75em;margin-top:8px">当日分时走势图 · <span id="sparkModalUpdateTime">更新时间：--:--:--</span></div></div>`, Cr(o), o.onclick = function(h) {
@@ -7075,20 +7126,20 @@ function Ma(e, t, n) {
     try {
       var i = function(h, g) {
         var m = o.querySelector(h);
-        m && !m._mfWired && (m._mfWired = 1, m.addEventListener("click", function(x) {
-          x.stopPropagation(), g();
+        m && !m._mfWired && (m._mfWired = 1, m.addEventListener("click", function(w) {
+          w.stopPropagation(), g();
         }));
       };
-      i('button[onclick*="closeSparkModal"]', su), i("#sparkFlowRetry button", Kh), ["main", "super", "large", "mid", "small"].forEach(function(h) {
+      i('button[onclick*="closeSparkModal"]', su), i("#sparkFlowRetry button", Wh), ["main", "super", "large", "mid", "small"].forEach(function(h) {
         i("#leg_" + h, function() {
-          Hh(h);
+          Kh(h);
         });
       });
     } catch {
     }
     var a = document.getElementById("sparkModalCanvas");
     a.addEventListener("mousemove", function(h) {
-      Wh(h, a);
+      Uh(h, a);
     }), a.addEventListener("mouseleave", function() {
       Ue = -1, document.getElementById("sparkTooltip").style.display = "none", Pl(-1), pn(Ht, Kt, -1);
     });
@@ -7098,15 +7149,15 @@ function Ma(e, t, n) {
   pc(e) ? (s.style.cursor = "pointer", s.title = "点击查看成分股") : (s.style.cursor = "", s.title = "");
   var u = document.getElementById("sparkFlowLegends");
   u && (u.style.display = l ? "none" : "flex");
-  var d = document.getElementById("sparkModalTurnoverBox");
-  d && (d.style.display = Yr(e) ? "none" : "inline"), o.style.display = "flex", Tr(o);
+  var p = document.getElementById("sparkModalTurnoverBox");
+  p && (p.style.display = Yr(e) ? "none" : "inline"), o.style.display = "flex", Tr(o);
   var f = document.getElementById("sparkModalCanvas"), c = Un(f);
   c.ctx.fillStyle = Sr(f), c.ctx.fillRect(0, 0, c.w, c.h), ia(!0), Bt && (clearInterval(Bt), Bt = null), Lt(Ee) && (Bt = setInterval(function() {
     ia(!1);
   }, 3e3));
 }
 function su() {
-  Bt && (clearInterval(Bt), Bt = null), Ue = -1, ba();
+  Bt && (clearInterval(Bt), Bt = null), Ue = -1, Fa();
   var e = document.getElementById("sparkFlowRetry");
   e && (e.style.display = "none"), document.getElementById("sparkModal").style.display = "none";
   var t = document.getElementById("sparkUnderlay");
@@ -7116,7 +7167,7 @@ function su() {
     aa = null, n && (Ma(n.code, n.name, n.lastClose), Mc(n.code, n.name));
   }
 }
-function Wh(e, t) {
+function Uh(e, t) {
   var n = document.getElementById("sparkTooltip");
   if (!he.length) {
     n.style.display = "none";
@@ -7127,9 +7178,9 @@ function Wh(e, t) {
     Ue !== -1 && (Ue = -1, n.style.display = "none", Pl(-1), pn(Ht, Kt, -1));
     return;
   }
-  for (var s = 0, u = 1 / 0, d = 0; d < he.length; d++) {
-    var f = Math.abs(he[d].x - l);
-    f < u && (u = f, s = d);
+  for (var s = 0, u = 1 / 0, p = 0; p < he.length; p++) {
+    var f = Math.abs(he[p].x - l);
+    f < u && (u = f, s = p);
   }
   var c = Ue;
   Ue = s;
@@ -7139,11 +7190,11 @@ function Wh(e, t) {
   g > r.width - 220 && (g = h.x - 220);
   var m = o - 80;
   m < 10 && (m = 10), n.style.left = g + "px", n.style.top = m + "px";
-  var x = h.rawTime ? h.rawTime.length >= 4 ? h.rawTime.substring(0, 2) + ":" + h.rawTime.substring(2, 4) : h.rawTime : "", v = h.v, p = Wr > 0 ? Wr : Ht[0], y = p > 0 ? (v - p) / p * 100 : 0;
-  document.getElementById("sparkTooltipTime").textContent = x, document.getElementById("sparkTooltipPrice").textContent = v.toFixed(2);
-  var w = document.getElementById("sparkTooltipPct");
-  w.textContent = (y >= 0 ? "+" : "") + y.toFixed(2) + "%", w.style.color = y >= 0 ? "#f04438" : "#12b76a";
-  var C = document.getElementById("sparkTooltipExtraRow"), S = document.getElementById("sparkTooltipTurnover"), T = document.getElementById("sparkTooltipAmt"), _ = S ? S.parentElement : null, F = T ? T.parentElement : null;
+  var w = h.rawTime ? h.rawTime.length >= 4 ? h.rawTime.substring(0, 2) + ":" + h.rawTime.substring(2, 4) : h.rawTime : "", v = h.v, d = Wr > 0 ? Wr : Ht[0], y = d > 0 ? (v - d) / d * 100 : 0;
+  document.getElementById("sparkTooltipTime").textContent = w, document.getElementById("sparkTooltipPrice").textContent = v.toFixed(2);
+  var x = document.getElementById("sparkTooltipPct");
+  x.textContent = (y >= 0 ? "+" : "") + y.toFixed(2) + "%", x.style.color = y >= 0 ? "#f04438" : "#12b76a";
+  var C = document.getElementById("sparkTooltipExtraRow"), S = document.getElementById("sparkTooltipTurnover"), T = document.getElementById("sparkTooltipAmt"), _ = S ? S.parentElement : null, b = T ? T.parentElement : null;
   function I(M) {
     return M >= 1e8 ? (M / 1e8).toFixed(2) + "亿" : (M / 1e4).toFixed(0) + "万";
   }
@@ -7152,11 +7203,11 @@ function Wh(e, t) {
     _ && (_.style.display = "block"), S && (S.textContent = h.toPct ? h.toPct.toFixed(2) + "%" : "0.00%"), h.amt && (P = "成交额: " + I(h.amt));
   else if (_ && (_.style.display = "none"), h.amt)
     P = "成交额: " + I(h.amt);
-  else if (Ue >= 0 && ft.length > Ue) {
-    var b = ft[Ue] - (Ue ? ft[Ue - 1] : 0);
-    b > 0 && (P = "成交量: " + (b >= 1e8 ? (b / 1e8).toFixed(2) + "亿" : b >= 1e4 ? (b / 1e4).toFixed(1) + "万" : String(b)));
+  else if (Ue >= 0 && dt.length > Ue) {
+    var F = dt[Ue] - (Ue ? dt[Ue - 1] : 0);
+    F > 0 && (P = "成交量: " + (F >= 1e8 ? (F / 1e8).toFixed(2) + "亿" : F >= 1e4 ? (F / 1e4).toFixed(1) + "万" : String(F)));
   }
-  C && (C.style.display = !k || P ? "block" : "none"), F && (F.style.display = P ? "block" : "none", T && (T.textContent = P));
+  C && (C.style.display = !k || P ? "block" : "none"), b && (b.style.display = P ? "block" : "none", T && (T.textContent = P));
   var ue = document.getElementById("sparkTooltipFlowBox");
   if (!kr(Ee) && pe && pe.length > 0) {
     ue && (ue.style.display = "block");
@@ -7166,14 +7217,14 @@ function Wh(e, t) {
         break;
       }
     if (!H)
-      for (var te = 1 / 0, N = 0; N < pe.length; N++) {
+      for (var ne = 1 / 0, N = 0; N < pe.length; N++) {
         var L = Math.abs(pe[N].mIdx - h.mIdx);
-        L < te && (te = L, H = pe[N]);
+        L < ne && (ne = L, H = pe[N]);
       }
     if (H) {
       let M = function(R, B) {
         var W = document.getElementById(R);
-        W && (W.textContent = zn(B), W.style.color = B >= 0 ? "#f04438" : "#12b76a");
+        W && (W.textContent = Dn(B), W.style.color = B >= 0 ? "#f04438" : "#12b76a");
       };
       M("sparkTipMain", H.main), M("sparkTipSuper", H.super), M("sparkTipLarge", H.large), M("sparkTipMid", H.mid), M("sparkTipSmall", H.small);
     }
@@ -7189,21 +7240,21 @@ function pn(e, t, n) {
   l && (l.style.display = "none");
   var o = Un(r), i = o.ctx, a = o.w, s = o.h;
   if (i.fillStyle = Sr(r), i.fillRect(0, 0, a, s), !e || e.length < 1) return;
-  var u = Wr > 0 ? Wr : e[0], d = 58, f = 65, c = 25, h = 35, g = a - d - f, m = s - c - h, x = kr(Ee), v = Ee.indexOf(".HK") >= 0, p = /\.US$/.test(Ee), y = Ee === "N225" || Ee === "KS11", w = y || p ? 390 : v ? 330 : 240;
-  y && (x = !0);
-  var C = (!ft.length || !ft.some(function(ae) {
+  var u = Wr > 0 ? Wr : e[0], p = 58, f = 65, c = 25, h = 35, g = a - p - f, m = s - c - h, w = kr(Ee), v = Ee.indexOf(".HK") >= 0, d = /\.US$/.test(Ee), y = Ee === "N225" || Ee === "KS11", x = y || d ? 390 : v ? 330 : 240;
+  y && (w = !0);
+  var C = (!dt.length || !dt.some(function(ae) {
     return ae > 0;
   })) && (!t.length || !t.some(function(ae) {
     return ae > 0;
-  })), S, T, _, F, I;
-  x && C ? (T = 0, F = 0, _ = 0, I = 0, S = m) : C ? (T = m * 0.78, _ = 0, I = 0, S = m - T - 8, F = c + S + 8) : x ? (T = 0, F = 0, S = m * 0.72, _ = m * 0.28, I = c + S + 4) : (S = m * 0.54, T = m * 0.24, F = c + S + 8, _ = m * 0.22 - 14, I = F + T + 6);
-  for (var k = 0, P = 0, b = 0; b < e.length; b++) {
-    var ue = e[b] - u;
+  })), S, T, _, b, I;
+  w && C ? (T = 0, b = 0, _ = 0, I = 0, S = m) : C ? (T = m * 0.78, _ = 0, I = 0, S = m - T - 8, b = c + S + 8) : w ? (T = 0, b = 0, S = m * 0.72, _ = m * 0.28, I = c + S + 4) : (S = m * 0.54, T = m * 0.24, b = c + S + 8, _ = m * 0.22 - 14, I = b + T + 6);
+  for (var k = 0, P = 0, F = 0; F < e.length; F++) {
+    var ue = e[F] - u;
     ue > k && (k = ue), ue < P && (P = ue);
   }
   var H = Math.max(k, -P) * 1.15;
   H < 1e-3 && (H = u * 5e-3 || 0.01);
-  var N = u - H, te = u + H, L = c + S - (u - N) / (te - N) * S, M = ft.length > 0 ? ft[ft.length - 1] : 0, R = Zn > 0 ? Zn : 0.01, B = document.getElementById("sparkModalTurnoverVal");
+  var N = u - H, ne = u + H, L = c + S - (u - N) / (ne - N) * S, M = dt.length > 0 ? dt[dt.length - 1] : 0, R = Zn > 0 ? Zn : 0.01, B = document.getElementById("sparkModalTurnoverVal");
   B && (B.textContent = Zn ? Zn.toFixed(2) + "%" : "0.00%");
   var W = document.getElementById("sparkModalPriceInfo");
   if (W && e.length > 0) {
@@ -7211,16 +7262,16 @@ function pn(e, t, n) {
     W.innerHTML = '<span style="color:' + (Q >= 0 ? "#f04438" : "#12b76a") + '">' + fe.toFixed(2) + " (" + (Q >= 0 ? "+" : "") + Y.toFixed(2) + "%)</span>";
   }
   he = [];
-  for (var ne = p ? "us" : y ? "global" : v ? "hk" : "cn", b = 0; b < e.length; b++) {
-    var $ = Ec[b], se = oa($, ne);
-    se < 0 && (se = e.length > 1 ? Math.round(b / (e.length - 1) * w) : b);
-    var Ne = M > 0 && Zn > 0 ? ft[b] / M * Zn : 0, Ce = d + se / w * g, ve = c + S - (e[b] - N) / (te - N) * S, q = c + S - Ne / R * S * 0.85;
-    he.push({ x: Ce, y: ve, yTo: q, v: e[b], toPct: Ne, amt: t[b], rawTime: $, mIdx: se });
+  for (var re = d ? "us" : y ? "global" : v ? "hk" : "cn", F = 0; F < e.length; F++) {
+    var $ = Ec[F], se = uo($, re);
+    se < 0 && (se = e.length > 1 ? Math.round(F / (e.length - 1) * x) : F);
+    var Ne = M > 0 && Zn > 0 ? dt[F] / M * Zn : 0, Ce = p + se / x * g, ve = c + S - (e[F] - N) / (ne - N) * S, q = c + S - Ne / R * S * 0.85;
+    he.push({ x: Ce, y: ve, yTo: q, v: e[F], toPct: Ne, amt: t[F], rawTime: $, mIdx: se });
   }
   i.strokeStyle = "rgba(255,255,255,.08)", i.lineWidth = 1;
   for (var K = 0; K < 5; K++) {
     var J = c + K * S / 4;
-    i.beginPath(), i.moveTo(d, J), i.lineTo(a - f, J), i.stroke();
+    i.beginPath(), i.moveTo(p, J), i.lineTo(a - f, J), i.stroke();
   }
   if (he.length > 0) {
     var ge = c + S, we = e[e.length - 1], Le = we > u ? "rgba(239,68,68,0.12)" : we < u ? "rgba(34,197,94,0.12)" : "rgba(139,147,163,0.18)";
@@ -7229,30 +7280,30 @@ function pn(e, t, n) {
       i.lineTo(he[V].x, he[V].y);
     i.lineTo(he[he.length - 1].x, ge), i.lineTo(he[0].x, ge), i.closePath(), i.fillStyle = Le, i.fill();
   }
-  i.strokeStyle = "rgba(255,255,255,.35)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(d, L), i.lineTo(a - f, L), i.stroke(), i.setLineDash([]);
+  i.strokeStyle = "rgba(255,255,255,.35)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(p, L), i.lineTo(a - f, L), i.stroke(), i.setLineDash([]);
   var ee = L;
   if (ee > c + S - 10 && (ee = c + S - 10), ee < c + 12 && (ee = c + 12), he.length > 1 && Zn > 0 && !Yr(Ee)) {
     i.strokeStyle = "#a855f7", i.lineWidth = 1.2, i.beginPath(), i.moveTo(he[0].x, he[0].yTo);
-    for (var b = 1; b < he.length; b++)
-      i.lineTo(he[b].x, he[b].yTo);
+    for (var F = 1; F < he.length; F++)
+      i.lineTo(he[F].x, he[F].yTo);
     i.stroke();
   }
-  for (var b = 0; b < he.length - 1; b++) {
-    var Ae = he[b].v >= u || he[b + 1].v >= u ? "#f04438" : "#12b76a";
-    i.beginPath(), i.strokeStyle = Ae, i.lineWidth = 1.5, i.moveTo(he[b].x, he[b].y), i.lineTo(he[b + 1].x, he[b + 1].y), i.stroke();
+  for (var F = 0; F < he.length - 1; F++) {
+    var Ae = he[F].v >= u || he[F + 1].v >= u ? "#f04438" : "#12b76a";
+    i.beginPath(), i.strokeStyle = Ae, i.lineWidth = 1.5, i.moveTo(he[F].x, he[F].y), i.lineTo(he[F + 1].x, he[F + 1].y), i.stroke();
   }
-  var Oe = F + T / 2, je = 1e4;
+  var Oe = b + T / 2, je = 1e4;
   function Ve(ae) {
     return Oe - ae / je * (T / 2);
   }
-  if (!x && T > 0)
-    if (i.strokeStyle = "rgba(255,255,255,.08)", i.lineWidth = 1, i.strokeRect(d, F, g, T), i.strokeStyle = "rgba(255,255,255,.28)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(d, Oe), i.lineTo(a - f, Oe), i.stroke(), i.setLineDash([]), pe && pe.length > 0) {
-      let ae = function(le, Qt, _t, Jr) {
+  if (!w && T > 0)
+    if (i.strokeStyle = "rgba(255,255,255,.08)", i.lineWidth = 1, i.strokeRect(p, b, g, T), i.strokeStyle = "rgba(255,255,255,.28)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(p, Oe), i.lineTo(a - f, Oe), i.stroke(), i.setLineDash([]), pe && pe.length > 0) {
+      let ae = function(oe, Qt, _t, Jr) {
         i.strokeStyle = Qt, i.lineWidth = _t, Jr ? i.setLineDash([5, 3]) : i.setLineDash([]), i.beginPath();
-        for (var Yn = !1, Sn = 0; Sn < pe.length; Sn++) {
-          var rn = pe[Sn];
+        for (var Yn = !1, En = 0; En < pe.length; En++) {
+          var rn = pe[En];
           if (!(rn.mIdx < 0)) {
-            var Bl = d + rn.mIdx / w * g, Qe = Ve(rn[le]);
+            var Bl = p + rn.mIdx / x * g, Qe = Ve(rn[oe]);
             Yn ? i.lineTo(Bl, Qe) : (i.moveTo(Bl, Qe), Yn = !0);
           }
         }
@@ -7260,59 +7311,59 @@ function pn(e, t, n) {
       };
       for (var We = 0, V = 0; V < pe.length; V++) {
         var ke = pe[V];
-        gt.main && Math.abs(ke.main) > We && (We = Math.abs(ke.main)), gt.super && Math.abs(ke.super) > We && (We = Math.abs(ke.super)), gt.large && Math.abs(ke.large) > We && (We = Math.abs(ke.large)), gt.mid && Math.abs(ke.mid) > We && (We = Math.abs(ke.mid)), gt.small && Math.abs(ke.small) > We && (We = Math.abs(ke.small));
+        yt.main && Math.abs(ke.main) > We && (We = Math.abs(ke.main)), yt.super && Math.abs(ke.super) > We && (We = Math.abs(ke.super)), yt.large && Math.abs(ke.large) > We && (We = Math.abs(ke.large)), yt.mid && Math.abs(ke.mid) > We && (We = Math.abs(ke.mid)), yt.small && Math.abs(ke.small) > We && (We = Math.abs(ke.small));
       }
-      We < 1e4 && (We = 1e4), je = We * 1.15, gt.small && ae("small", "#12b76a", 1.2, !1), gt.mid && ae("mid", "#38bdf8", 1.2, !1), gt.large && ae("large", "#f97316", 1.6, !1), gt.super && ae("super", "#f04438", 1.8, !1), gt.main && ae("main", "#facc15", 2.8, !0), i.textAlign = "right", i.font = "10px sans-serif", i.fillStyle = "#f04438", i.fillText("+" + zn(je).replace("+", ""), d - 2, F + 10), i.fillStyle = "#ffffff", i.fillText("0轴", d - 2, Oe + 3), i.fillStyle = "#12b76a", i.fillText("-" + zn(je).replace("+", ""), d - 2, F + T - 2), i.textAlign = "left", i.fillStyle = "#f04438", i.fillText("净流入", a - f + 4, F + 10), i.fillStyle = "#8b93a3", i.fillText("0.00", a - f + 4, Oe + 3), i.fillStyle = "#12b76a", i.fillText("净流出", a - f + 4, F + T - 2);
+      We < 1e4 && (We = 1e4), je = We * 1.15, yt.small && ae("small", "#12b76a", 1.2, !1), yt.mid && ae("mid", "#38bdf8", 1.2, !1), yt.large && ae("large", "#f97316", 1.6, !1), yt.super && ae("super", "#f04438", 1.8, !1), yt.main && ae("main", "#facc15", 2.8, !0), i.textAlign = "right", i.font = "10px sans-serif", i.fillStyle = "#f04438", i.fillText("+" + Dn(je).replace("+", ""), p - 2, b + 10), i.fillStyle = "#ffffff", i.fillText("0轴", p - 2, Oe + 3), i.fillStyle = "#12b76a", i.fillText("-" + Dn(je).replace("+", ""), p - 2, b + T - 2), i.textAlign = "left", i.fillStyle = "#f04438", i.fillText("净流入", a - f + 4, b + 10), i.fillStyle = "#8b93a3", i.fillText("0.00", a - f + 4, Oe + 3), i.fillStyle = "#12b76a", i.fillText("净流出", a - f + 4, b + T - 2);
     } else {
       var l = document.getElementById("sparkFlowRetry");
-      l && (l.style.display = wt ? "block" : "none");
-      var at = document.getElementById("sparkFlowErrText");
-      at && wt && (at.textContent = "资金流拉取失败: " + wt), i.fillStyle = wt ? "#f04438" : "#8b93a3", i.font = "11px sans-serif", i.textAlign = "center", i.fillText(wt ? "资金流拉取失败" : "正在拉取主力资金流向数据...", d + g / 2, F + T / 2 + 4);
+      l && (l.style.display = et ? "block" : "none");
+      var st = document.getElementById("sparkFlowErrText");
+      st && et && (st.textContent = "资金流拉取失败: " + et), i.fillStyle = et ? "#f04438" : "#8b93a3", i.font = "11px sans-serif", i.textAlign = "center", i.fillText(et ? "资金流拉取失败" : "正在拉取主力资金流向数据...", p + g / 2, b + T / 2 + 4);
     }
   if (_ > 0) {
-    for (var He = 0, nt = null, b = 0; b < t.length; b++)
-      t[b] > He && (He = t[b]);
-    if (!(He > 0) && ft.length) {
-      nt = new Array(ft.length);
-      for (var b = 0; b < ft.length; b++)
-        nt[b] = ft[b] - (b ? ft[b - 1] : 0), nt[b] > He && (He = nt[b]);
+    for (var He = 0, rt = null, F = 0; F < t.length; F++)
+      t[F] > He && (He = t[F]);
+    if (!(He > 0) && dt.length) {
+      rt = new Array(dt.length);
+      for (var F = 0; F < dt.length; F++)
+        rt[F] = dt[F] - (F ? dt[F - 1] : 0), rt[F] > He && (He = rt[F]);
     }
     if (He > 0) {
-      let ae = function(le) {
-        return le >= 1e8 ? (le / 1e8).toFixed(1) + "亿" : le >= 1e4 ? (le / 1e4).toFixed(0) + "万" : String(Math.round(le));
+      let ae = function(oe) {
+        return oe >= 1e8 ? (oe / 1e8).toFixed(1) + "亿" : oe >= 1e4 ? (oe / 1e4).toFixed(0) + "万" : String(Math.round(oe));
       };
-      for (var _e = Math.max(1, g / w * 0.75), b = 0; b < he.length; b++) {
-        var zt = he[b], Tt = nt ? nt[b] : zt.amt, Je = Tt / He * _ * 0.88, mt = b === 0 ? u : e[b - 1];
-        i.fillStyle = zt.v >= mt ? "rgba(239,68,68,0.90)" : "rgba(34,197,94,0.90)", i.fillRect(zt.x - _e / 2, I + _ - Je, _e, Je);
+      for (var _e = Math.max(1, g / x * 0.75), F = 0; F < he.length; F++) {
+        var zt = he[F], Tt = rt ? rt[F] : zt.amt, Je = Tt / He * _ * 0.88, vt = F === 0 ? u : e[F - 1];
+        i.fillStyle = zt.v >= vt ? "rgba(239,68,68,0.90)" : "rgba(34,197,94,0.90)", i.fillRect(zt.x - _e / 2, I + _ - Je, _e, Je);
       }
-      i.strokeStyle = "rgba(255,255,255,.15)", i.lineWidth = 1, i.beginPath(), i.moveTo(d, I - 3), i.lineTo(a - f, I - 3), i.stroke(), i.fillStyle = "#8b93a3", i.font = "9px sans-serif", i.textAlign = "right";
-      for (var de = [[1, ae(He)], [0.5, ae(He / 2)], [0, "0"]], vt = 0; vt < de.length; vt++) {
-        var Vt = I + _ - de[vt][0] * _ * 0.88;
-        i.fillText(de[vt][1], d - 2, Vt + 3);
+      i.strokeStyle = "rgba(255,255,255,.15)", i.lineWidth = 1, i.beginPath(), i.moveTo(p, I - 3), i.lineTo(a - f, I - 3), i.stroke(), i.fillStyle = "#8b93a3", i.font = "9px sans-serif", i.textAlign = "right";
+      for (var de = [[1, ae(He)], [0.5, ae(He / 2)], [0, "0"]], gt = 0; gt < de.length; gt++) {
+        var Vt = I + _ - de[gt][0] * _ * 0.88;
+        i.fillText(de[gt][1], p - 2, Vt + 3);
       }
       i.textAlign = "left";
     }
   }
   i.textAlign = "right", i.fillStyle = "#d1d5db", i.font = "11px sans-serif";
   for (var K = 0; K < 5; K++) {
-    var ie = te - K * (te - N) / 4, J = c + K * S / 4;
-    Math.abs(J - ee) < 16 || i.fillText(ie.toFixed(2), d - 2, J + 4);
+    var ie = ne - K * (ne - N) / 4, J = c + K * S / 4;
+    Math.abs(J - ee) < 16 || i.fillText(ie.toFixed(2), p - 2, J + 4);
   }
   i.textAlign = "left";
-  for (var Se = u > 0 ? (te - u) / u * 100 : 0, st = u > 0 ? (N - u) / u * 100 : 0, K = 0; K < 5; K++) {
-    var Ct = Se - K * (Se - st) / 4, J = c + K * S / 4;
+  for (var Se = u > 0 ? (ne - u) / u * 100 : 0, ut = u > 0 ? (N - u) / u * 100 : 0, K = 0; K < 5; K++) {
+    var Ct = Se - K * (Se - ut) / 4, J = c + K * S / 4;
     Math.abs(J - ee) < 18 || (i.fillStyle = Ct >= 0 ? "#f04438" : "#12b76a", i.fillText((Ct >= 0 ? "+" : "") + Ct.toFixed(2) + "%", a - f + 4, J + 4));
   }
-  i.fillStyle = "#ffffff", i.font = "10px sans-serif", i.textAlign = "right", i.fillText("昨收", d - 2, ee - 8), i.fillText(u.toFixed(2), d - 2, ee + 4), i.textAlign = "left", i.fillText("0.00%", a - f + 4, ee + 3);
-  var nn = _ > 0 ? I + _ : T > 0 ? F + T : c + S;
+  i.fillStyle = "#ffffff", i.font = "10px sans-serif", i.textAlign = "right", i.fillText("昨收", p - 2, ee - 8), i.fillText(u.toFixed(2), p - 2, ee + 4), i.textAlign = "left", i.fillText("0.00%", a - f + 4, ee + 3);
+  var nn = _ > 0 ? I + _ : T > 0 ? b + T : c + S;
   i.fillStyle = "#d1d5db", i.font = "10px sans-serif", i.textAlign = "center";
-  var Qn = p ? [{ m: 0, l: "09:30" }, { m: 90, l: "11:00" }, { m: 180, l: "12:00" }, { m: 270, l: "14:00" }, { m: 390, l: "16:00" }] : y ? [{ m: 0, l: "08:00" }, { m: 90, l: "09:30" }, { m: 210, l: "11:30" }, { m: 300, l: "13:00" }, { m: 390, l: "14:30" }] : v ? [{ m: 0, l: "09:30" }, { m: 75, l: "10:45" }, { m: 150, l: "12:00/13:00" }, { m: 240, l: "14:30" }, { m: 330, l: "16:00" }] : [{ m: 0, l: "09:30" }, { m: 60, l: "10:30" }, { m: 120, l: "11:30/13:00" }, { m: 180, l: "14:00" }, { m: 240, l: "15:00" }];
+  var Qn = d ? [{ m: 0, l: "09:30" }, { m: 90, l: "11:00" }, { m: 180, l: "12:00" }, { m: 270, l: "14:00" }, { m: 390, l: "16:00" }] : y ? [{ m: 0, l: "08:00" }, { m: 90, l: "09:30" }, { m: 210, l: "11:30" }, { m: 300, l: "13:00" }, { m: 390, l: "14:30" }] : v ? [{ m: 0, l: "09:30" }, { m: 75, l: "10:45" }, { m: 150, l: "12:00/13:00" }, { m: 240, l: "14:30" }, { m: 330, l: "16:00" }] : [{ m: 0, l: "09:30" }, { m: 60, l: "10:30" }, { m: 120, l: "11:30/13:00" }, { m: 180, l: "14:00" }, { m: 240, l: "15:00" }];
   if (Qn.forEach(function(ae) {
-    var le = d + ae.m / w * g;
-    i.strokeStyle = "rgba(255,255,255,.15)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(le, c), i.lineTo(le, nn), i.stroke(), i.setLineDash([]), i.fillText(ae.l, le, s - h + 14);
+    var oe = p + ae.m / x * g;
+    i.strokeStyle = "rgba(255,255,255,.15)", i.setLineDash([4, 4]), i.beginPath(), i.moveTo(oe, c), i.lineTo(oe, nn), i.stroke(), i.setLineDash([]), i.fillText(ae.l, oe, s - h + 14);
   }), n !== void 0 && n >= 0 && n < he.length) {
     var E = he[n];
-    if (i.strokeStyle = "rgba(255,255,255,0.7)", i.lineWidth = 1, i.setLineDash([3, 3]), i.beginPath(), i.moveTo(E.x, c), i.lineTo(E.x, nn), i.stroke(), i.beginPath(), i.moveTo(d, E.y), i.lineTo(a - f, E.y), i.stroke(), i.setLineDash([]), i.fillStyle = E.v >= u ? "#f04438" : "#12b76a", i.beginPath(), i.arc(E.x, E.y, 4, 0, Math.PI * 2), i.fill(), i.strokeStyle = "#fff", i.lineWidth = 1.5, i.beginPath(), i.arc(E.x, E.y, 4, 0, Math.PI * 2), i.stroke(), !x && T > 0 && pe && pe.length > 0) {
+    if (i.strokeStyle = "rgba(255,255,255,0.7)", i.lineWidth = 1, i.setLineDash([3, 3]), i.beginPath(), i.moveTo(E.x, c), i.lineTo(E.x, nn), i.stroke(), i.beginPath(), i.moveTo(p, E.y), i.lineTo(a - f, E.y), i.stroke(), i.setLineDash([]), i.fillStyle = E.v >= u ? "#f04438" : "#12b76a", i.beginPath(), i.arc(E.x, E.y, 4, 0, Math.PI * 2), i.fill(), i.strokeStyle = "#fff", i.lineWidth = 1.5, i.beginPath(), i.arc(E.x, E.y, 4, 0, Math.PI * 2), i.stroke(), !w && T > 0 && pe && pe.length > 0) {
       for (var A = null, j = 0; j < pe.length; j++)
         if (pe[j].mIdx === E.mIdx) {
           A = pe[j];
@@ -7320,19 +7371,19 @@ function pn(e, t, n) {
         }
       if (!A)
         for (var G = 1 / 0, j = 0; j < pe.length; j++) {
-          var re = Math.abs(pe[j].mIdx - E.mIdx);
-          re < G && (G = re, A = pe[j]);
+          var le = Math.abs(pe[j].mIdx - E.mIdx);
+          le < G && (G = le, A = pe[j]);
         }
-      if (A && gt.main) {
+      if (A && yt.main) {
         var ze = Ve(A.main);
         i.fillStyle = "#facc15", i.beginPath(), i.arc(E.x, ze, 4, 0, Math.PI * 2), i.fill(), i.strokeStyle = "#fff", i.lineWidth = 1.5, i.beginPath(), i.arc(E.x, ze, 4, 0, Math.PI * 2), i.stroke();
       }
     }
   }
 }
-var At = "", Po = null, Ge = [], Pn = -1, Rt = null, vn = 0, tr = 0, $l = !1, Yf = 0, Gf = 0, Ye = [];
-function ug() {
-  Br = !Br, localStorage.setItem("show5dVolume", Br ? "true" : "false"), Tc(), xn(Pn);
+var At = "", Fo = null, Ge = [], Fn = -1, Rt = null, vn = 0, tr = 0, $l = !1, Yf = 0, Gf = 0, Ye = [];
+function cg() {
+  Br = !Br, localStorage.setItem("show5dVolume", Br ? "true" : "false"), Tc(), xn(Fn);
 }
 function Tc() {
   var e = document.getElementById("btnToggle5dVol");
@@ -7344,7 +7395,7 @@ function uu(e) {
     Rt && (clearInterval(Rt), Rt = null);
     return;
   }
-  if (!Vo()) {
+  if (!Qo()) {
     if (!e && !Lt(At)) {
       Rt && (clearInterval(Rt), Rt = null);
       var n = document.getElementById("modal5dUpdateTime");
@@ -7356,41 +7407,41 @@ function uu(e) {
       if (r === At) {
         var o = document.getElementById("modal5dCanvas"), i = Un(o);
         if (!l || !l.trends || !l.trends.length) {
-          Po || (i.ctx.fillStyle = Sr(o), i.ctx.fillRect(0, 0, i.w, i.h), i.ctx.fillStyle = "#f04438", i.ctx.textAlign = "center", i.ctx.fillText("未能获取到5日分时数据", i.w / 2, i.h / 2));
+          Fo || (i.ctx.fillStyle = Sr(o), i.ctx.fillRect(0, 0, i.w, i.h), i.ctx.fillStyle = "#f04438", i.ctx.textAlign = "center", i.ctx.fillText("未能获取到5日分时数据", i.w / 2, i.h / 2));
           return;
         }
-        Po = l, Uh(l), xn(-1);
+        Fo = l, $h(l), xn(-1);
         var a = document.getElementById("modal5dUpdateTime");
         a && (a.textContent = "更新时间：" + (/* @__PURE__ */ new Date()).toLocaleTimeString() + (Lt(At) ? "" : "（已停止刷新）"));
       }
     });
   }
 }
-function cg(e, t) {
-  At = e, Pn = -1, Po = null, Ge = [], tr = 0;
+function fg(e, t) {
+  At = e, Fn = -1, Fo = null, Ge = [], tr = 0;
   var n = document.getElementById("modal5d");
   if (!n) {
     n = document.createElement("div"), n.id = "modal5d", n.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;" + Nc, n.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;width:90%;max-width:920px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:1.1em;font-weight:700;color:var(--text)" id="modal5dName"></span><span style="font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums" id="modal5dCode"></span><span id="modal5dPriceInfo" style="font-size:.85em;font-weight:600;color:var(--text)"></span><span id="modal5dChange5d" style="font-size:.75em;padding:2px 8px;border-radius:4px;font-weight:600"></span></div><div style="display:flex;align-items:center;gap:6px"><button id="btnToggle5dVol" class="kline-btn" onclick="toggle5dVolume()" title="点击开启或关闭下方成交额柱">📊 成交额: 开</button><button onclick="close5DayModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer;padding:0 4px;" onmouseover="this.style.color='var(--onchip)'" onmouseout="this.style.color='#8b93a3'">&times;</button></div></div><div style="position:relative"><canvas id="modal5dCanvas" width="880" height="460" style="display:block;width:100%;cursor:crosshair"></canvas><div id="modal5dTooltip" style="display:none;position:absolute;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.75em;pointer-events:none;white-space:nowrap;z-index:10"><div style="color:#eab308;font-weight:600;margin-bottom:2px" id="modal5dTipTime"></div><div>价格: <span id="modal5dTipPrice" style="color:#fff;font-weight:700"></span></div><div>当日涨跌幅: <span id="modal5dTipDayPct" style="font-weight:600"></span></div><div>均价: <span id="modal5dTipAvg" style="color:#eab308"></span> | 额: <span id="modal5dTipAmt" style="color:var(--muted)"></span></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.75em;margin-top:8px"><span>5日分时走势 · 滚轮缩放 · 拖拽平移 · 双击还原</span><span id="modal5dUpdateTime">更新时间：--:--:--</span></div></div>`, Cr(n), n.onclick = function(i) {
-      i.target === n && $h();
+      i.target === n && Vh();
     };
     var r = document.getElementById("modal5dCanvas");
     r.addEventListener("mousemove", function(i) {
-      Mi(i, r);
+      Ii(i, r);
     }), r.addEventListener("mouseleave", function() {
-      Pn = -1, document.getElementById("modal5dTooltip").style.display = "none", Po && xn(-1);
+      Fn = -1, document.getElementById("modal5dTooltip").style.display = "none", Fo && xn(-1);
     }), r.addEventListener("wheel", function(i) {
       if (i.preventDefault(), !(!Ge || !Ge.length)) {
-        var a = r.getBoundingClientRect(), s = i.clientX - a.left, u = 58, d = 65, f = a.width - u - d, c = Math.max(0, Math.min(1, (s - u) / f)), h = Ge.length, g = h - tr, m = Math.max(0, g - vn), x = m + c * Math.max(0, g - m - 1), v = i.deltaY > 0 ? 1 : -1, p = Math.ceil(vn * 0.15) || 20, y = Math.max(40, Math.min(h, vn + v * p)), w = x - c * Math.max(0, y - 1), C = w + y;
-        w < 0 && (w = 0, C = y), C > h && (C = h, w = Math.max(0, h - y)), vn = y, tr = Math.max(0, Math.round(h - C)), xn(-1), Mi(i, r);
+        var a = r.getBoundingClientRect(), s = i.clientX - a.left, u = 58, p = 65, f = a.width - u - p, c = Math.max(0, Math.min(1, (s - u) / f)), h = Ge.length, g = h - tr, m = Math.max(0, g - vn), w = m + c * Math.max(0, g - m - 1), v = i.deltaY > 0 ? 1 : -1, d = Math.ceil(vn * 0.15) || 20, y = Math.max(40, Math.min(h, vn + v * d)), x = w - c * Math.max(0, y - 1), C = x + y;
+        x < 0 && (x = 0, C = y), C > h && (C = h, x = Math.max(0, h - y)), vn = y, tr = Math.max(0, Math.round(h - C)), xn(-1), Ii(i, r);
       }
     }, { passive: !1 }), r.addEventListener("dblclick", function(i) {
-      i.preventDefault(), !(!Ge || !Ge.length) && ($l = !1, vn = Ge.length, tr = 0, Pn = -1, document.getElementById("modal5dTooltip").style.display = "none", xn(-1), Mi(i, r));
+      i.preventDefault(), !(!Ge || !Ge.length) && ($l = !1, vn = Ge.length, tr = 0, Fn = -1, document.getElementById("modal5dTooltip").style.display = "none", xn(-1), Ii(i, r));
     }), r.addEventListener("mousedown", function(i) {
       i.button === 0 && ($l = !0, r.style.cursor = "grabbing", Yf = i.clientX, Gf = tr);
     }), window.addEventListener("mousemove", function(i) {
       if (!(!$l || !Ge || !Ge.length)) {
-        var a = r.getBoundingClientRect(), s = a.width - 58 - 65, u = s / vn, d = Math.round((i.clientX - Yf) / u);
-        tr = Math.max(0, Math.min(Ge.length - vn, Gf + d)), xn(-1);
+        var a = r.getBoundingClientRect(), s = a.width - 58 - 65, u = s / vn, p = Math.round((i.clientX - Yf) / u);
+        tr = Math.max(0, Math.min(Ge.length - vn, Gf + p)), xn(-1);
       }
     }), window.addEventListener("mouseup", function() {
       $l && ($l = !1, r.style.cursor = "crosshair");
@@ -7402,12 +7453,12 @@ function cg(e, t) {
     uu(!1);
   }, 15e3));
 }
-function Uh(e) {
+function $h(e) {
   var t = e.trends || [];
   if (t.length) {
     var n = {}, r = [];
     t.forEach(function(m) {
-      var x = m.split(",")[0], v = x.split(" ")[0];
+      var w = m.split(",")[0], v = w.split(" ")[0];
       n[v] || (n[v] = [], r.push(v)), n[v].push(m);
     });
     for (var l = t[t.length - 1].split(","), o = parseFloat(l[2]), i = t[0].split(","), a = parseFloat(i[1]) || parseFloat(i[2]), s = null, u = 0; u < xe.length; u++)
@@ -7415,40 +7466,40 @@ function Uh(e) {
         s = xe[u];
         break;
       }
-    var d = a;
-    s && typeof s.change_5d == "number" && s.change_5d !== 0 && (d = +(o / (1 + s.change_5d / 100)).toFixed(2));
+    var p = a;
+    s && typeof s.change_5d == "number" && s.change_5d !== 0 && (p = +(o / (1 + s.change_5d / 100)).toFixed(2));
     for (var f = {}, c = 0; c < r.length; c++) {
       var h = r[c];
       if (c === 0)
-        f[h] = d > 0 ? d : a;
+        f[h] = p > 0 ? p : a;
       else {
         var g = n[r[c - 1]];
         f[h] = parseFloat(g[g.length - 1].split(",")[2]);
       }
     }
     Ge = [], t.forEach(function(m) {
-      var x = m.split(","), v = x[0].trim(), p = v.split(" "), y = p[0], w = p[1] || "", C = parseFloat(x[1]) || parseFloat(x[2]), S = parseFloat(x[2]), T = parseFloat(x[7]), _ = parseFloat(x[5]), F = parseFloat(x[6]) || 0, I = f[y] || S, k = I > 0 ? (S - I) / I * 100 : 0, P = Ca(F);
+      var w = m.split(","), v = w[0].trim(), d = v.split(" "), y = d[0], x = d[1] || "", C = parseFloat(w[1]) || parseFloat(w[2]), S = parseFloat(w[2]), T = parseFloat(w[7]), _ = parseFloat(w[5]), b = parseFloat(w[6]) || 0, I = f[y] || S, k = I > 0 ? (S - I) / I * 100 : 0, P = Ca(b);
       Ge.push({
         dt: v,
         datePart: y,
-        timePart: w,
+        timePart: x,
         open: C,
         price: S,
         avg: isNaN(T) ? S : T,
         vol: _,
-        amt: F,
+        amt: b,
         amtStr: P,
         dayPct: k
       });
     }), vn = Ge.length, tr = 0;
   }
 }
-function $h() {
+function Vh() {
   Rt && (clearInterval(Rt), Rt = null);
   var e = document.getElementById("modal5d");
-  e && (e.style.display = "none"), Pn = -1;
+  e && (e.style.display = "none"), Fn = -1;
 }
-function Mi(e, t) {
+function Ii(e, t) {
   var n = document.getElementById("modal5dTooltip");
   if (!Ye.length) {
     n.style.display = "none";
@@ -7456,25 +7507,25 @@ function Mi(e, t) {
   }
   var r = t.getBoundingClientRect(), l = e.clientX - r.left, o = e.clientY - r.top, i = 58, a = 65;
   if (l < i || l > r.width - a) {
-    Pn !== -1 && (Pn = -1, n.style.display = "none", xn(-1));
+    Fn !== -1 && (Fn = -1, n.style.display = "none", xn(-1));
     return;
   }
-  for (var s = 0, u = 1 / 0, d = 0; d < Ye.length; d++) {
-    var f = Math.abs(Ye[d].x - l);
-    f < u && (u = f, s = d);
+  for (var s = 0, u = 1 / 0, p = 0; p < Ye.length; p++) {
+    var f = Math.abs(Ye[p].x - l);
+    f < u && (u = f, s = p);
   }
-  var c = Pn;
-  Pn = s;
+  var c = Fn;
+  Fn = s;
   var h = Ye[s];
   n.style.display = "block";
   var g = h.x + 15;
   g > r.width - 210 && (g = h.x - 210);
   var m = o - 65;
   m < 10 && (m = 10), n.style.left = g + "px", n.style.top = m + "px";
-  var x = h.datePart ? h.datePart.substring(5) : "", v = (x ? x + " " : "") + h.timePart;
+  var w = h.datePart ? h.datePart.substring(5) : "", v = (w ? w + " " : "") + h.timePart;
   document.getElementById("modal5dTipTime").textContent = v, document.getElementById("modal5dTipPrice").textContent = h.price.toFixed(2);
-  var p = document.getElementById("modal5dTipDayPct");
-  p.textContent = (h.dayPct >= 0 ? "+" : "") + h.dayPct.toFixed(2) + "%", p.style.color = h.dayPct >= 0 ? "#f04438" : "#12b76a", s !== c && (document.getElementById("modal5dTipAvg").textContent = h.avg > 0 ? h.avg.toFixed(2) : "-", document.getElementById("modal5dTipAmt").textContent = h.amtStr, xn(s));
+  var d = document.getElementById("modal5dTipDayPct");
+  d.textContent = (h.dayPct >= 0 ? "+" : "") + h.dayPct.toFixed(2) + "%", d.style.color = h.dayPct >= 0 ? "#f04438" : "#12b76a", s !== c && (document.getElementById("modal5dTipAvg").textContent = h.avg > 0 ? h.avg.toFixed(2) : "-", document.getElementById("modal5dTipAmt").textContent = h.amtStr, xn(s));
 }
 function xn(e) {
   var t = document.getElementById("modal5dCanvas");
@@ -7483,35 +7534,35 @@ function xn(e) {
     r.fillStyle = Sr(t), r.fillRect(0, 0, l, o);
     var i = Ge.length, a = i - tr, s = Math.max(0, a - vn), u = Ge.slice(s, a);
     if (u.length) {
-      for (var d = Ge[i - 1].price, f = null, c = 0; c < xe.length; c++)
+      for (var p = Ge[i - 1].price, f = null, c = 0; c < xe.length; c++)
         if (xe[c]._fc === At) {
           f = xe[c];
           break;
         }
-      var h = Ge[0], g = h && h.open ? h.open : h ? h.price : 0, m = 0, x = g;
-      f && typeof f.change_5d == "number" && f.change_5d !== 0 ? (m = f.change_5d, x = +(d / (1 + m / 100)).toFixed(2)) : g > 0 && (m = +((d - g) / g * 100).toFixed(2), x = g);
-      var v = m >= 0 ? "#f04438" : "#12b76a", p = document.getElementById("modal5dPriceInfo");
-      p && (p.innerHTML = '最新价：<b style="color:' + v + ';font-size:1.05em">' + d.toFixed(2) + "</b>");
+      var h = Ge[0], g = h && h.open ? h.open : h ? h.price : 0, m = 0, w = g;
+      f && typeof f.change_5d == "number" && f.change_5d !== 0 ? (m = f.change_5d, w = +(p / (1 + m / 100)).toFixed(2)) : g > 0 && (m = +((p - g) / g * 100).toFixed(2), w = g);
+      var v = m >= 0 ? "#f04438" : "#12b76a", d = document.getElementById("modal5dPriceInfo");
+      d && (d.innerHTML = '最新价：<b style="color:' + v + ';font-size:1.05em">' + p.toFixed(2) + "</b>");
       var y = document.getElementById("modal5dChange5d");
       y && (y.style.background = m >= 0 ? "rgba(239,68,68,.15)" : "rgba(34,197,94,.15)", y.style.border = "1px solid " + (m >= 0 ? "rgba(239,68,68,.3)" : "rgba(34,197,94,.3)"), y.style.color = v, y.textContent = "5日涨跌幅：" + (m >= 0 ? "+" : "") + m.toFixed(2) + "%");
-      var w = 58, C = 65, S = 30, T = 35, _ = l - w - C, F = o - S - T, I = Br, k, P, b;
-      I ? (k = F * 0.72, P = F * 0.28, b = S + k + 4) : (k = F, P = 0, b = S + k);
+      var x = 58, C = 65, S = 30, T = 35, _ = l - x - C, b = o - S - T, I = Br, k, P, F;
+      I ? (k = b * 0.72, P = b * 0.28, F = S + k + 4) : (k = b, P = 0, F = S + k);
       for (var ue = 0, H = 0, N = 0; N < u.length; N++) {
-        var te = u[N].price - x;
-        te > ue && (ue = te), te < H && (H = te);
+        var ne = u[N].price - w;
+        ne > ue && (ue = ne), ne < H && (H = ne);
       }
       var L = Math.max(ue, -H) * 1.12;
-      L < 1e-3 && (L = x * 0.01);
-      var M = x - L, R = x + L, B = S + k - (x - M) / (R - M) * k;
+      L < 1e-3 && (L = w * 0.01);
+      var M = w - L, R = w + L, B = S + k - (w - M) / (R - M) * k;
       Ye = [];
       for (var W = u.length, N = 0; N < W; N++) {
-        var fe = w + N / Math.max(1, W - 1) * _, Q = S + k - (u[N].price - M) / (R - M) * k, Y = S + k - (u[N].avg - M) / (R - M) * k, ne = Object.assign({}, u[N]);
-        ne.x = fe, ne.y = Q, ne.yAvg = Y, Ye.push(ne);
+        var fe = x + N / Math.max(1, W - 1) * _, Q = S + k - (u[N].price - M) / (R - M) * k, Y = S + k - (u[N].avg - M) / (R - M) * k, re = Object.assign({}, u[N]);
+        re.x = fe, re.y = Q, re.yAvg = Y, Ye.push(re);
       }
       r.strokeStyle = "rgba(255,255,255,.08)", r.lineWidth = 1;
       for (var $ = 0; $ < 5; $++) {
         var se = S + $ * k / 4;
-        r.beginPath(), r.moveTo(w, se), r.lineTo(l - C, se), r.stroke();
+        r.beginPath(), r.moveTo(x, se), r.lineTo(l - C, se), r.stroke();
       }
       for (var Ne = [], Ce = [], ve = "", N = 0; N < Ye.length; N++) {
         var q = Ye[N];
@@ -7538,9 +7589,9 @@ function xn(e) {
           ge.endX = Ye[N].x;
       }
       J.push(ge), r.font = "11px sans-serif", r.textAlign = "center", r.fillStyle = "#eab308", J.forEach(function(ie) {
-        var Se = (ie.startX + ie.endX) / 2, st = ie.dateStr ? ie.dateStr.substring(5) : "";
-        r.fillText(st, Se, S - 8);
-      }), r.strokeStyle = "rgba(255,255,255,.35)", r.setLineDash([4, 4]), r.beginPath(), r.moveTo(w, B), r.lineTo(l - C, B), r.stroke(), r.setLineDash([]);
+        var Se = (ie.startX + ie.endX) / 2, ut = ie.dateStr ? ie.dateStr.substring(5) : "";
+        r.fillText(ut, Se, S - 8);
+      }), r.strokeStyle = "rgba(255,255,255,.35)", r.setLineDash([4, 4]), r.beginPath(), r.moveTo(x, B), r.lineTo(l - C, B), r.stroke(), r.setLineDash([]);
       var ee = B;
       if (ee > S + k - 10 && (ee = S + k - 10), ee < S + 12 && (ee = S + 12), r.strokeStyle = "#eab308", r.lineWidth = 1.2, Ne.forEach(function(ie) {
         if (ie.length) {
@@ -7561,59 +7612,59 @@ function xn(e) {
           u[N].amt > Ae && (Ae = u[N].amt);
         if (Ae > 0)
           for (var Oe = Math.max(1, _ / W * 0.9), N = 0; N < W; N++) {
-            var q = Ye[N], je = q.amt / Ae * P * 0.88, Ve = N === 0 ? x : u[N - 1].price;
-            r.fillStyle = q.price >= Ve ? "rgba(239,68,68,0.85)" : "rgba(34,197,94,0.85)", r.fillRect(q.x - Oe / 2, b + P - je, Oe, je);
+            var q = Ye[N], je = q.amt / Ae * P * 0.88, Ve = N === 0 ? w : u[N - 1].price;
+            r.fillStyle = q.price >= Ve ? "rgba(239,68,68,0.85)" : "rgba(34,197,94,0.85)", r.fillRect(q.x - Oe / 2, F + P - je, Oe, je);
           }
       }
       r.textAlign = "right", r.fillStyle = "#d1d5db", r.font = "11px sans-serif";
       for (var $ = 0; $ < 5; $++) {
         var We = R - $ * (R - M) / 4, se = S + $ * k / 4;
-        Math.abs(se - ee) < 14 || r.fillText(We.toFixed(2), w - 4, se + 4);
+        Math.abs(se - ee) < 14 || r.fillText(We.toFixed(2), x - 4, se + 4);
       }
       r.textAlign = "left";
-      for (var ke = x > 0 ? (R - x) / x * 100 : 0, at = x > 0 ? (M - x) / x * 100 : 0, $ = 0; $ < 5; $++) {
-        var He = ke - $ * (ke - at) / 4, se = S + $ * k / 4;
+      for (var ke = w > 0 ? (R - w) / w * 100 : 0, st = w > 0 ? (M - w) / w * 100 : 0, $ = 0; $ < 5; $++) {
+        var He = ke - $ * (ke - st) / 4, se = S + $ * k / 4;
         Math.abs(se - ee) < 14 || (r.fillStyle = He >= 0 ? "#f04438" : "#12b76a", r.fillText((He >= 0 ? "+" : "") + He.toFixed(2) + "%", l - C + 4, se + 4));
       }
-      r.fillStyle = "#ffffff", r.font = "10px sans-serif", r.textAlign = "right", r.fillText("5日基准", w - 4, ee - 2), r.fillText(x.toFixed(2), w - 4, ee + 10), r.textAlign = "left", r.fillText("0.00%", l - C + 4, ee + 3);
-      var nt = At.indexOf(".HK") >= 0, _e = S + k + P;
+      r.fillStyle = "#ffffff", r.font = "10px sans-serif", r.textAlign = "right", r.fillText("5日基准", x - 4, ee - 2), r.fillText(w.toFixed(2), x - 4, ee + 10), r.textAlign = "left", r.fillText("0.00%", l - C + 4, ee + 3);
+      var rt = At.indexOf(".HK") >= 0, _e = S + k + P;
       r.fillStyle = "#8b93a3", r.font = "10px sans-serif";
       var zt = vn < Ge.length * 0.75;
       if (!zt)
         J.forEach(function(ie) {
           var Se = ie.endX - ie.startX;
           if (!(Se < 35)) {
-            var st = "09:30", Ct = nt ? "12:00/13:00" : "11:30/13:00", nn = nt ? "16:00" : "15:00";
-            At === "N225" ? (st = "08:00", Ct = "10:30/11:30", nn = "14:30") : At === "KS11" ? (st = "08:00", Ct = "11:15", nn = "14:30") : /\.US$/.test(At) && (st = "09:30", Ct = "12:30", nn = "16:00"), r.textAlign = "left", r.fillText(st, ie.startX + 2, _e + 16), r.textAlign = "center", r.fillText(Ct, (ie.startX + ie.endX) / 2, _e + 16), r.textAlign = "right", r.fillText(nn, ie.endX - 2, _e + 16);
+            var ut = "09:30", Ct = rt ? "12:00/13:00" : "11:30/13:00", nn = rt ? "16:00" : "15:00";
+            At === "N225" ? (ut = "08:00", Ct = "10:30/11:30", nn = "14:30") : At === "KS11" ? (ut = "08:00", Ct = "11:15", nn = "14:30") : /\.US$/.test(At) && (ut = "09:30", Ct = "12:30", nn = "16:00"), r.textAlign = "left", r.fillText(ut, ie.startX + 2, _e + 16), r.textAlign = "center", r.fillText(Ct, (ie.startX + ie.endX) / 2, _e + 16), r.textAlign = "right", r.fillText(nn, ie.endX - 2, _e + 16);
           }
         });
       else
         for (var Tt = 5, Je = 0; Je < Tt; Je++) {
-          var mt = Math.round(Je / (Tt - 1) * (Ye.length - 1)), de = Ye[mt];
+          var vt = Math.round(Je / (Tt - 1) * (Ye.length - 1)), de = Ye[vt];
           if (de) {
-            var vt = de.timePart || "";
-            (Je === 0 || Je === Tt - 1 || mt > 0 && de.datePart !== Ye[mt - 1].datePart) && (vt = (de.datePart ? de.datePart.substring(5) + " " : "") + vt), r.textAlign = Je === 0 ? "left" : Je === Tt - 1 ? "right" : "center";
+            var gt = de.timePart || "";
+            (Je === 0 || Je === Tt - 1 || vt > 0 && de.datePart !== Ye[vt - 1].datePart) && (gt = (de.datePart ? de.datePart.substring(5) + " " : "") + gt), r.textAlign = Je === 0 ? "left" : Je === Tt - 1 ? "right" : "center";
             var Vt = Je === 0 ? de.x + 2 : Je === Tt - 1 ? de.x - 2 : de.x;
-            r.fillText(vt, Vt, _e + 16);
+            r.fillText(gt, Vt, _e + 16);
           }
         }
       if (e !== void 0 && e >= 0 && e < Ye.length) {
         var q = Ye[e];
-        r.strokeStyle = "rgba(255,255,255,0.6)", r.lineWidth = 1, r.setLineDash([3, 3]), r.beginPath(), r.moveTo(q.x, S), r.lineTo(q.x, _e), r.stroke(), r.beginPath(), r.moveTo(w, q.y), r.lineTo(l - C, q.y), r.stroke(), r.setLineDash([]), r.fillStyle = "#8b93a3", r.beginPath(), r.arc(q.x, q.y, 4, 0, Math.PI * 2), r.fill(), r.strokeStyle = "#fff", r.lineWidth = 1.5, r.beginPath(), r.arc(q.x, q.y, 4, 0, Math.PI * 2), r.stroke();
+        r.strokeStyle = "rgba(255,255,255,0.6)", r.lineWidth = 1, r.setLineDash([3, 3]), r.beginPath(), r.moveTo(q.x, S), r.lineTo(q.x, _e), r.stroke(), r.beginPath(), r.moveTo(x, q.y), r.lineTo(l - C, q.y), r.stroke(), r.setLineDash([]), r.fillStyle = "#8b93a3", r.beginPath(), r.arc(q.x, q.y, 4, 0, Math.PI * 2), r.fill(), r.strokeStyle = "#fff", r.lineWidth = 1.5, r.beginPath(), r.arc(q.x, q.y, 4, 0, Math.PI * 2), r.stroke();
       }
     }
   }
 }
-var Z = [], Dn = "", yt = 999, Cn = 0, bn = 0, ir = 0, Jn = !1, Xf = 0, Jf = 0, Yt = !1, pt = -1;
-function Ii(e) {
+var Z = [], Bn = "", xt = 999, _n = 0, bn = 0, ir = 0, Jn = !1, Xf = 0, Jf = 0, Yt = !1, ht = -1;
+function Pi(e) {
   var t = document.getElementById("klineModal");
   t && t.querySelectorAll(".kline-btn").forEach(function(n) {
     var r = n.textContent.trim();
     e === 30 && r === "30天" || e === 60 && r === "60天" || e === 120 && r === "120天" || e >= 999 && r === "全部" ? n.classList.add("active") : n.classList.remove("active");
   });
 }
-function Vh(e, t, n, r) {
-  if (f0(), Dn = e, yt = 999, Cn = 0, Jn = !1, Yt = !1, pt = -1, Lg(e), bn = n || 0, ir = r || 0, !bn || !ir) {
+function Qh(e, t, n, r) {
+  if (d0(), Bn = e, xt = 999, _n = 0, Jn = !1, Yt = !1, ht = -1, zg(e), bn = n || 0, ir = r || 0, !bn || !ir) {
     for (var l = 0; l < xe.length; l++)
       if (xe[l]._fc === e) {
         bn || (bn = xe[l].float_mcap_yi || 0), ir || (ir = xe[l].mcap_yi || 0);
@@ -7622,22 +7673,22 @@ function Vh(e, t, n, r) {
   }
   var o = document.getElementById("klineModal");
   if (!o) {
-    o = document.createElement("div"), o.id = "klineModal", o.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;" + Nc, o.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;width:90%;max-width:980px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:1.1em;font-weight:700;color:var(--text)" id="klineModalName"></span><span style="font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums" id="klineModalCode"></span><span style="font-size:.75em;color:var(--muted)" id="klineIndustry"></span><span style="font-size:.75em;color:var(--muted);margin-left:8px">距今涨跌幅 <span id="sincePctVal" style="font-weight:600">-</span></span><span id="klineFlowHeader" style="font-size:.75em;margin-left:8px;display:none;color:var(--muted)">主力净流入: <span id="klineMainFlowVal" style="font-weight:700">-</span></span></div><div id="klineConcepts" style="font-size:.52em;color:#8b93a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:12px"></div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><button class="kline-btn" onclick="setKlineZoom(30, this)">30天</button><button class="kline-btn active" onclick="setKlineZoom(60, this)">60天</button><button class="kline-btn" onclick="setKlineZoom(120, this)">120天</button><button class="kline-btn" onclick="setKlineZoom(999, this)">全部</button><button onclick="closeKlineModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer;padding:0 4px;" onmouseover="this.style.color='var(--onchip)'" onmouseout="this.style.color='#8b93a3'">&times;</button></div></div><div style="position:relative"><canvas id="klineModalCanvas" width="980" height="470" style="display:block;width:100%;cursor:crosshair"></canvas><div id="klineTooltip" style="display:none;position:absolute;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.75em;pointer-events:none;white-space:nowrap;z-index:10;color:var(--text)"></div></div><div style="text-align:center;color:var(--muted);font-size:.75em;margin-top:8px">提示：支持滚轮缩放与鼠标拖拽平移历史 K 线 · 双击左键重置</div></div>`, Cr(o), o.onclick = function(d) {
-      d.target === o && cu();
+    o = document.createElement("div"), o.id = "klineModal", o.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;" + Nc, o.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;width:90%;max-width:980px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:1.1em;font-weight:700;color:var(--text)" id="klineModalName"></span><span style="font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums" id="klineModalCode"></span><span style="font-size:.75em;color:var(--muted)" id="klineIndustry"></span><span style="font-size:.75em;color:var(--muted);margin-left:8px">距今涨跌幅 <span id="sincePctVal" style="font-weight:600">-</span></span><span id="klineFlowHeader" style="font-size:.75em;margin-left:8px;display:none;color:var(--muted)">主力净流入: <span id="klineMainFlowVal" style="font-weight:700">-</span></span></div><div id="klineConcepts" style="font-size:.52em;color:#8b93a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:12px"></div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><button class="kline-btn" onclick="setKlineZoom(30, this)">30天</button><button class="kline-btn active" onclick="setKlineZoom(60, this)">60天</button><button class="kline-btn" onclick="setKlineZoom(120, this)">120天</button><button class="kline-btn" onclick="setKlineZoom(999, this)">全部</button><button onclick="closeKlineModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer;padding:0 4px;" onmouseover="this.style.color='var(--onchip)'" onmouseout="this.style.color='#8b93a3'">&times;</button></div></div><div style="position:relative"><canvas id="klineModalCanvas" width="980" height="470" style="display:block;width:100%;cursor:crosshair"></canvas><div id="klineTooltip" style="display:none;position:absolute;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.75em;pointer-events:none;white-space:nowrap;z-index:10;color:var(--text)"></div></div><div style="text-align:center;color:var(--muted);font-size:.75em;margin-top:8px">提示：支持滚轮缩放与鼠标拖拽平移历史 K 线 · 双击左键重置</div></div>`, Cr(o), o.onclick = function(p) {
+      p.target === o && cu();
     };
     try {
-      o.querySelectorAll(".kline-btn").forEach(function(d) {
-        if (!d._mfWired) {
-          d._mfWired = 1;
-          var f = d.textContent || "", c = f.indexOf("30") >= 0 ? 30 : f.indexOf("60") >= 0 ? 60 : f.indexOf("120") >= 0 ? 120 : 999;
-          d.addEventListener("click", function(h) {
-            h.stopPropagation(), t0(c, d);
+      o.querySelectorAll(".kline-btn").forEach(function(p) {
+        if (!p._mfWired) {
+          p._mfWired = 1;
+          var f = p.textContent || "", c = f.indexOf("30") >= 0 ? 30 : f.indexOf("60") >= 0 ? 60 : f.indexOf("120") >= 0 ? 120 : 999;
+          p.addEventListener("click", function(h) {
+            h.stopPropagation(), n0(c, p);
           });
         }
       });
       var i = o.querySelector("button:not(.kline-btn)");
-      i && !i._mfWired && (i._mfWired = 1, i.addEventListener("click", function(d) {
-        d.stopPropagation(), cu();
+      i && !i._mfWired && (i._mfWired = 1, i.addEventListener("click", function(p) {
+        p.stopPropagation(), cu();
       }));
     } catch {
     }
@@ -7646,29 +7697,29 @@ function Vh(e, t, n, r) {
       this.title = this.scrollWidth > this.clientWidth ? this.textContent : "";
     });
     var s = document.getElementById("klineModalCanvas");
-    s.addEventListener("mousemove", function(d) {
-      Jn || du(d, s);
+    s.addEventListener("mousemove", function(p) {
+      Jn || du(p, s);
     }), s.addEventListener("mouseleave", function() {
-      Jn || (pt = -1, document.getElementById("klineTooltip").style.display = "none", Zt(Z, -1));
-    }), s.addEventListener("wheel", function(d) {
-      if (d.preventDefault(), !(!Z || !Z.length)) {
-        var f = yt, c = pt, h = c >= 0 && c < f ? (c + 0.5) / f : 1, g = Math.ceil(f * 0.12) || 3;
-        if (yt = Math.max(15, Math.min(Z.length, f + (d.deltaY > 0 ? 1 : -1) * g)), yt !== f) {
+      Jn || (ht = -1, document.getElementById("klineTooltip").style.display = "none", Zt(Z, -1));
+    }), s.addEventListener("wheel", function(p) {
+      if (p.preventDefault(), !(!Z || !Z.length)) {
+        var f = xt, c = ht, h = c >= 0 && c < f ? (c + 0.5) / f : 1, g = Math.ceil(f * 0.12) || 3;
+        if (xt = Math.max(15, Math.min(Z.length, f + (p.deltaY > 0 ? 1 : -1) * g)), xt !== f) {
           if (h < 1) {
-            var m = Z.length - Cn - f + c;
-            Cn = Math.round(Math.max(0, Math.min(Z.length - yt, Z.length - m - (1 - h) * yt - 0.5)));
+            var m = Z.length - _n - f + c;
+            _n = Math.round(Math.max(0, Math.min(Z.length - xt, Z.length - m - (1 - h) * xt - 0.5)));
           }
-          Ii(yt), Jn ? Zt(Z, -1) : (pt = -1, du(d, s));
+          Pi(xt), Jn ? Zt(Z, -1) : (ht = -1, du(p, s));
         }
       }
-    }, { passive: !1 }), s.addEventListener("dblclick", function(d) {
-      d.preventDefault(), !(!Z || !Z.length) && (Cn = 0, yt = 999, pt = -1, Ii(999), Zt(Z, -1));
-    }), s.addEventListener("mousedown", function(d) {
-      d.button !== 0 || !Z || !Z.length || (d.preventDefault(), Jn = !0, s.style.cursor = "grabbing", pt = -1, Xf = d.clientX, Jf = Cn, document.getElementById("klineTooltip").style.display = "none");
-    }), window.addEventListener("mousemove", function(d) {
+    }, { passive: !1 }), s.addEventListener("dblclick", function(p) {
+      p.preventDefault(), !(!Z || !Z.length) && (_n = 0, xt = 999, ht = -1, Pi(999), Zt(Z, -1));
+    }), s.addEventListener("mousedown", function(p) {
+      p.button !== 0 || !Z || !Z.length || (p.preventDefault(), Jn = !0, s.style.cursor = "grabbing", ht = -1, Xf = p.clientX, Jf = _n, document.getElementById("klineTooltip").style.display = "none");
+    }), window.addEventListener("mousemove", function(p) {
       if (!(!Jn || !Z || !Z.length)) {
-        var f = s.getBoundingClientRect(), c = Ic(f.width), h = c / yt, g = Math.round((d.clientX - Xf) / h);
-        Cn = Math.max(0, Math.min(Z.length - yt, Jf + g)), Zt(Z, -1);
+        var f = s.getBoundingClientRect(), c = Ic(f.width), h = c / xt, g = Math.round((p.clientX - Xf) / h);
+        _n = Math.max(0, Math.min(Z.length - xt, Jf + g)), Zt(Z, -1);
       }
     }), window.addEventListener("mouseup", function() {
       Jn && (Jn = !1, s.style.cursor = "crosshair");
@@ -7676,7 +7727,7 @@ function Vh(e, t, n, r) {
   }
   document.getElementById("klineModalName").textContent = t, document.getElementById("klineModalCode").textContent = e;
   var u = document.getElementById("klineFlowHeader");
-  u && (u.style.display = "none"), o.style.display = "flex", Tr(o), Ii(999), Qh(), Ia(e);
+  u && (u.style.display = "none"), o.style.display = "flex", Tr(o), Pi(999), Yh(), Ia(e);
 }
 function Ia(e) {
   var t = document.getElementById("klineModalCanvas");
@@ -7686,8 +7737,8 @@ function Ia(e) {
   }
   Z = [];
   var r = e;
-  Wo(e).then(function(l) {
-    if (r === Dn) {
+  Uo(e).then(function(l) {
+    if (r === Bn) {
       if (!l || !l.length) {
         Z = [];
         var o = document.getElementById("klineModal"), i = document.getElementById("klineModalCanvas");
@@ -7697,23 +7748,23 @@ function Ia(e) {
         }
         return;
       }
-      Z = l, pt = -1;
+      Z = l, ht = -1;
       try {
         window._mfKlineLoadTs = Date.now();
       } catch {
       }
-      yt >= 999 && (yt = Z.length), n0(e, bn), Zt(Z, -1), Ph(e, function(s) {
-        if (r === Dn && s && Object.keys(s).length > 0) {
+      xt >= 999 && (xt = Z.length), r0(e, bn), Zt(Z, -1), Fh(e, function(s) {
+        if (r === Bn && s && Object.keys(s).length > 0) {
           var u = !1;
-          Z.forEach(function(d) {
-            var f = d.date.trim(), c = s[f] || s[f.replace(/-/g, "")];
-            c ? (d.mainFlow = c.main, d.superFlow = c.super, d.largeFlow = c.large, u = !0) : d.mainFlow = null;
-          }), Yt = u, Zt(Z, pt >= 0 ? pt : -1);
+          Z.forEach(function(p) {
+            var f = p.date.trim(), c = s[f] || s[f.replace(/-/g, "")];
+            c ? (p.mainFlow = c.main, p.superFlow = c.super, p.largeFlow = c.large, u = !0) : p.mainFlow = null;
+          }), Yt = u, Zt(Z, ht >= 0 ? ht : -1);
         }
       });
     }
   }, function() {
-    if (r === Dn) {
+    if (r === Bn) {
       var l = document.getElementById("klineModal"), o = document.getElementById("klineModalCanvas");
       if (l && o && l.style.display === "flex") {
         var i = o.getContext("2d");
@@ -7723,15 +7774,15 @@ function Ia(e) {
   });
 }
 function cu() {
-  document.getElementById("klineModal").style.display = "none", c0();
+  document.getElementById("klineModal").style.display = "none", f0();
 }
-function Qh(e) {
+function Yh(e) {
   var t = document.getElementById("klineIndustry"), n = document.getElementById("klineConcepts");
   t && (t.textContent = ""), n && (n.textContent = "");
 }
-function fg(e) {
+function dg(e) {
 }
-function dg() {
+function pg() {
   var e = document.getElementById("settingsModal");
   if (e) {
     e.style.display = "flex", Tr(e);
@@ -7751,11 +7802,11 @@ function dg() {
       }
   }
 }
-function pg() {
+function hg() {
   var e = document.getElementById("settingsModal");
   e && (e.style.display = "none");
 }
-function hg() {
+function mg() {
   var e = document.getElementById("proxyBaseInput");
   if (e) {
     var t = (e.value || "").trim().replace(/\/+$/, "");
@@ -7769,7 +7820,7 @@ function hg() {
     }, 2e3));
   }
 }
-function mg() {
+function vg() {
   var e = document.getElementById("fuyaoKeyInput");
   if (e) {
     var t = (e.value || "").trim();
@@ -7783,25 +7834,25 @@ function mg() {
     }, 2e3));
   }
 }
-function Yh() {
+function Gh() {
   try {
     if (localStorage.getItem("autoScale") === "false")
-      return be.style.zoom ? (be.style.zoom = "", !0) : !1;
-    var e = be && be.getBoundingClientRect().width || window.innerWidth, t = Math.round(Math.min(1.25, Math.max(0.5, e / 1920)) * 100) / 100, n = String(t);
-    return be.style.zoom !== n ? (be.style.zoom = n, !0) : !1;
+      return Fe.style.zoom ? (Fe.style.zoom = "", !0) : !1;
+    var e = Fe && Fe.getBoundingClientRect().width || window.innerWidth, t = Math.round(Math.min(1.25, Math.max(0.5, e / 1920)) * 100) / 100, n = String(t);
+    return Fe.style.zoom !== n ? (Fe.style.zoom = n, !0) : !1;
   } catch {
     return !1;
   }
 }
-function vg(e) {
-  localStorage.setItem("autoScale", e ? "true" : "false"), Yh() && dn();
+function gg(e) {
+  localStorage.setItem("autoScale", e ? "true" : "false"), Gh() && dn();
 }
-var Gh = "themeMode";
-function $o() {
-  return localStorage.getItem(Gh) || "dark";
+var Xh = "themeMode";
+function Vo() {
+  return localStorage.getItem(Xh) || "dark";
 }
 function Cc() {
-  var e = $o();
+  var e = Vo();
   if (e !== "auto") return e;
   try {
     var t = document.documentElement;
@@ -7817,25 +7868,25 @@ function Cc() {
   }
 }
 function Pa() {
-  be && be.classList.toggle("theme-light", Cc() === "light"), Ng();
+  Fe && Fe.classList.toggle("theme-light", Cc() === "light"), Lg();
   var e = document.getElementById("themeBtn");
-  e && (e.title = "主题: 跟随TSP面板 → 夜间 → 白天 循环 (独立于面板, 不影响面板)", e.textContent = { dark: "🌙 夜间", light: "☀️ 白天", auto: "🖥 跟随面板" }[$o()]);
+  e && (e.title = "主题: 跟随TSP面板 → 夜间 → 白天 循环 (独立于面板, 不影响面板)", e.textContent = { dark: "🌙 夜间", light: "☀️ 白天", auto: "🖥 跟随面板" }[Vo()]);
 }
-function Xh(e) {
-  localStorage.setItem(Gh, e), Pa();
+function Jh(e) {
+  localStorage.setItem(Xh, e), Pa();
 }
-function gg() {
+function yg() {
   var e = ["dark", "light", "auto"];
-  Xh(e[(e.indexOf($o()) + 1) % 3]);
+  Jh(e[(e.indexOf(Vo()) + 1) % 3]);
 }
 if (window.matchMedia)
   try {
     matchMedia("(prefers-color-scheme: light)").addEventListener("change", function() {
-      $o() === "auto" && Pa();
+      Vo() === "auto" && Pa();
     });
   } catch {
   }
-function yg() {
+function xg() {
   kc(), dn();
   try {
     var e = document.getElementById("sparkModal");
@@ -7843,18 +7894,18 @@ function yg() {
   } catch {
   }
   try {
-    Po && xn(-1);
+    Fo && xn(-1);
   } catch {
   }
   try {
-    Z.length && Zt(Z, pt >= 0 ? pt : -1);
+    Z.length && Zt(Z, ht >= 0 ? ht : -1);
   } catch {
   }
 }
 window.addEventListener("resize", function() {
   try {
     var e = document.getElementById("klineModal");
-    e && e.style.display === "flex" && Z.length && Zt(Z, pt >= 0 ? pt : -1);
+    e && e.style.display === "flex" && Z.length && Zt(Z, ht >= 0 ? ht : -1);
   } catch {
   }
   try {
@@ -7869,11 +7920,11 @@ document.addEventListener("visibilitychange", function() {
       var e = document.getElementById("sparkModal");
       e && e.style.display === "flex" && ia(!1);
       var t = document.getElementById("klineModal");
-      t && t.style.display === "flex" && Dn && Date.now() - (window._mfKlineLoadTs || 0) > 6e4 && Ia(Dn);
+      t && t.style.display === "flex" && Bn && Date.now() - (window._mfKlineLoadTs || 0) > 6e4 && Ia(Bn);
     } catch {
     }
 });
-function xg(e, t) {
+function wg(e, t) {
   var n = $n().indexOf(e) < 0, r = Gr(n ? ["watchlistAdd", "watchlistAddStock"] : ["watchlistRemove", "watchlistRemoveStock"]);
   if (!r) {
     alert(Ll);
@@ -7885,12 +7936,12 @@ function xg(e, t) {
     alert((n ? "关注失败: " : "取消关注失败: ") + (l && l.message || l));
   });
 }
-var bo = "", Bn = null, fi = "", Jh = "", yn = { key: "wpct", dir: -1 }, wg = {}, Zf = {}, aa = null;
+var bo = "", Rn = null, di = "", Zh = "", yn = { key: "wpct", dir: -1 }, kg = {}, Zf = {}, aa = null;
 function _c() {
   var e = document.getElementById("sparkUnderlay");
   e && e.remove();
 }
-function Zh(e) {
+function qh(e) {
   _c(), aa = null;
   var t = document.getElementById("sparkModal"), n = t ? t.querySelector(":scope > div") : null;
   if (!(!n || t.style.display === "none")) {
@@ -7907,46 +7958,46 @@ function Zh(e) {
     a.id = "sparkUnderlay", a.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:" + (au || 400), a.appendChild(r), Cr(a), aa = e;
   }
 }
-function ba() {
+function Fa() {
   var e = document.getElementById("etfHoldPop");
-  e && e.remove(), bo = "", Bn = null;
+  e && e.remove(), bo = "", Rn = null;
 }
-function kg() {
+function Sg() {
   pc(Ee) && Mc(Ee, document.getElementById("sparkModalName").textContent);
 }
-function Sg(e) {
+function Eg(e) {
   yn.key === e ? yn.dir = -yn.dir : (yn.key = e, yn.dir = e === "name" ? 1 : -1), kl();
 }
 function el(e) {
   return yn.key !== e ? "" : yn.dir < 0 ? "▼" : "▲";
 }
-function qh() {
+function e0() {
   return `<span style="flex:1;min-width:0;cursor:pointer" onclick="ehSortBy('name')">股票 ` + el("name") + `</span><span style="width:50px;text-align:right;cursor:pointer" onclick="ehSortBy('price')">股价 ` + el("price") + `</span><span style="width:54px;text-align:right;cursor:pointer" onclick="ehSortBy('pct')">涨跌幅 ` + el("pct") + `</span><span style="width:54px;text-align:right;cursor:pointer" onclick="ehSortBy('wpct')">占净值 ` + el("wpct") + `</span><span style="width:60px;text-align:right;cursor:pointer" onclick="ehSortBy('mcap')">总市值 ` + el("mcap") + "</span>";
 }
 function kl() {
   var e = document.getElementById("ehHead"), t = document.getElementById("ehRows");
   if (t) {
-    if (e && (e.innerHTML = qh()), Bn === null) {
+    if (e && (e.innerHTML = e0()), Rn === null) {
       t.innerHTML = '<div style="padding:16px;text-align:center;color:#8b93a5;font-size:12px">加载中...</div>';
       return;
     }
-    if (!Bn.length) {
+    if (!Rn.length) {
       t.innerHTML = '<div style="padding:16px;text-align:center;color:#8b93a5;font-size:12px">未获取到持仓数据</div>';
       return;
     }
-    for (var n = yn.key, r = yn.dir, l = Bn.slice().sort(function(x, v) {
-      if (n === "name") return r * (x.name || "").localeCompare(v.name || "", "zh");
-      var p = x[n] == null ? -1 / 0 : x[n], y = v[n] == null ? -1 / 0 : v[n];
-      return r * (p - y);
+    for (var n = yn.key, r = yn.dir, l = Rn.slice().sort(function(w, v) {
+      if (n === "name") return r * (w.name || "").localeCompare(v.name || "", "zh");
+      var d = w[n] == null ? -1 / 0 : w[n], y = v[n] == null ? -1 / 0 : v[n];
+      return r * (d - y);
     }), o = "", i = $n(), a = 0; a < l.length; a++) {
-      var s = l[a], u = wl(s.code), d = u && i.indexOf(u) >= 0, f = s.pct == null ? "--" : (s.pct > 0 ? "+" : "") + s.pct.toFixed(2) + "%", c = s.price == null ? "--" : (+s.price).toFixed(3).replace(/\.?0+$/, ""), h = s.wpct == null ? "--" : (+s.wpct).toFixed(2) + "%", g = s.mcap == null ? "--" : (s.mcap / 1e8).toFixed(0) + "亿", m = s.pct == null ? "#8b93a5" : s.pct > 0 ? "#f04438" : s.pct < 0 ? "#12b76a" : "#8b93a5";
-      o += `<div style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--border-soft);font-size:12px"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);cursor:pointer" onclick="openKlineModal('` + s.code + "','" + Ln(s.name) + "'," + (s.fmcap == null ? 0 : s.fmcap / 1e8) + "," + (s.mcap == null ? 0 : s.mcap / 1e8) + `)" onmouseover="this.style.color='#f5b83d'" onmouseout="this.style.color='#e6eaf1'" title="点击查看日K图">` + It(s.name) + hc(s.code) + ' <span style="color:#8b93a5;font-size:10px">' + s.code + "</span></span>" + (u ? `<span onclick="event.stopPropagation();toggleWatch('` + u + "','" + Ln(s.name) + `')" title="` + (d ? "已关注·点击取消关注" : "点击加入关注") + '" style="width:22px;text-align:center;cursor:pointer;color:' + (d ? "#eab308" : "#8b93a5") + '">👁︎</span>' : '<span style="width:22px"></span>') + '<span style="width:50px;text-align:right;color:var(--text)">' + c + '</span><span style="width:54px;text-align:right;color:' + m + `;cursor:pointer" onclick="event.stopPropagation();openSparkModal('` + u + "','" + Ln(s.name) + "'," + (s.lastClose || 0) + ')" title="点击查看分时图">' + f + '</span><span style="width:54px;text-align:right;color:#c9d0da">' + h + '</span><span style="width:60px;text-align:right;color:#c9d0da">' + g + "</span></div>";
+      var s = l[a], u = wl(s.code), p = u && i.indexOf(u) >= 0, f = s.pct == null ? "--" : (s.pct > 0 ? "+" : "") + s.pct.toFixed(2) + "%", c = s.price == null ? "--" : (+s.price).toFixed(3).replace(/\.?0+$/, ""), h = s.wpct == null ? "--" : (+s.wpct).toFixed(2) + "%", g = s.mcap == null ? "--" : (s.mcap / 1e8).toFixed(0) + "亿", m = s.pct == null ? "#8b93a5" : s.pct > 0 ? "#f04438" : s.pct < 0 ? "#12b76a" : "#8b93a5";
+      o += `<div style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--border-soft);font-size:12px"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);cursor:pointer" onclick="openKlineModal('` + s.code + "','" + zn(s.name) + "'," + (s.fmcap == null ? 0 : s.fmcap / 1e8) + "," + (s.mcap == null ? 0 : s.mcap / 1e8) + `)" onmouseover="this.style.color='#f5b83d'" onmouseout="this.style.color='#e6eaf1'" title="点击查看日K图">` + It(s.name) + hc(s.code) + ' <span style="color:#8b93a5;font-size:10px">' + s.code + "</span></span>" + (u ? `<span onclick="event.stopPropagation();toggleWatch('` + u + "','" + zn(s.name) + `')" title="` + (p ? "已关注·点击取消关注" : "点击加入关注") + '" style="width:22px;text-align:center;cursor:pointer;color:' + (p ? "#eab308" : "#8b93a5") + '">👁︎</span>' : '<span style="width:22px"></span>') + '<span style="width:50px;text-align:right;color:var(--text)">' + c + '</span><span style="width:54px;text-align:right;color:' + m + `;cursor:pointer" onclick="event.stopPropagation();openSparkModal('` + u + "','" + zn(s.name) + "'," + (s.lastClose || 0) + ')" title="点击查看分时图">' + f + '</span><span style="width:54px;text-align:right;color:#c9d0da">' + h + '</span><span style="width:60px;text-align:right;color:#c9d0da">' + g + "</span></div>";
     }
     t.innerHTML = o;
   }
 }
-function e0(e) {
-  var t = bo === e ? Bn : null;
+function t0(e) {
+  var t = bo === e ? Rn : null;
   if (!(!t || !t.length)) {
     var n = t.map(function(r) {
       return wl(r.code) ? zl(wl(r.code), !0) : "";
@@ -7956,9 +8007,9 @@ function e0(e) {
     }).then(function(r) {
       if (bo === e) {
         var l = {};
-        Ho(r).forEach(function(o) {
+        Ko(r).forEach(function(o) {
           l[o._fc] = o;
-        }), Bn.forEach(function(o) {
+        }), Rn.forEach(function(o) {
           var i = wl(o.code), a = l[i];
           a && (o.code = i, o.price = a.price || null, o.pct = a.change_pct, o.lastClose = a.last_close || 0, o.mcap = a.mcap_yi ? a.mcap_yi * 1e8 : o.mcap, o.fmcap = a.float_mcap_yi ? a.float_mcap_yi * 1e8 : null);
         }), kl();
@@ -7968,31 +8019,31 @@ function e0(e) {
   }
 }
 function Mc(e, t) {
-  ba();
+  Fa();
   var n = document.querySelector("#sparkModal > div");
   if (!n) return;
   var r = document.createElement("div");
   r.id = "etfHoldPop", r.style.cssText = "position:absolute;top:0;width:470px;background:#141925;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;z-index:20", r.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border)"><span style="font-weight:700;font-size:13px;color:#fff">' + t + ' <span id="ehTitle" style="color:#8b93a5;font-weight:400;font-size:11px">· 成分股（点击表头切换排序）</span></span><button onclick="closeEtfHoldPop()" style="background:none;border:none;color:#8b93a5;font-size:1.3em;cursor:pointer;padding:0 4px">&times;</button></div><div id="ehHead" style="display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--border);font-size:11px;color:#8b93a5"></div><div id="ehRows" style="flex:1;overflow-y:auto;min-height:0;overscroll-behavior:contain"></div>', n.appendChild(r), Tr(r), r.style.width = "470px";
   var l = n.getBoundingClientRect(), o = l.width / n.offsetWidth || 1, i = l.right + 12, a = window.innerWidth - 470 - 8;
-  i > a && (i = Math.max(a, l.left + l.width * 0.45)), r.style.left = (i - l.left) / o + "px", r.style.top = "0", r.style.bottom = "0", bo = e, Jh = t, Bn = null, fi = "", yn = { key: "wpct", dir: -1 }, kl();
-  var s = wg[e];
+  i > a && (i = Math.max(a, l.left + l.width * 0.45)), r.style.left = (i - l.left) / o + "px", r.style.top = "0", r.style.bottom = "0", bo = e, Zh = t, Rn = null, di = "", yn = { key: "wpct", dir: -1 }, kl();
+  var s = kg[e];
   if (s && Date.now() - s.ts < 3e5) {
-    Bn = s.list, fi = s.asof || "", fi && (document.getElementById("ehTitle").textContent = "· 成分股（点击表头切换排序）· " + fi), kl(), e0(e);
+    Rn = s.list, di = s.asof || "", di && (document.getElementById("ehTitle").textContent = "· 成分股（点击表头切换排序）· " + di), kl(), t0(e);
     return;
   }
   if (Zf[e]) return;
-  delete Zf[e], Bn = [], u("持仓数据需本地加速服务, 插件模式下不可用"), kl();
-  function u(d) {
+  delete Zf[e], Rn = [], u("持仓数据需本地加速服务, 插件模式下不可用"), kl();
+  function u(p) {
     var f = document.getElementById("ehRows");
-    f && (f.innerHTML = '<div style="color:#f04438;padding:8px;font-size:11px">' + d + "</div>");
+    f && (f.innerHTML = '<div style="color:#f04438;padding:8px;font-size:11px">' + p + "</div>");
   }
 }
-function t0(e, t) {
+function n0(e, t) {
   t && (t.parentNode.querySelectorAll(".kline-btn").forEach(function(n) {
     n.classList.remove("active");
-  }), t.classList.add("active")), !(!Z || !Z.length) && (yt = e >= 999 ? Z.length : Math.min(e, Z.length), Cn = 0, Zt(Z, -1));
+  }), t.classList.add("active")), !(!Z || !Z.length) && (xt = e >= 999 ? Z.length : Math.min(e, Z.length), _n = 0, Zt(Z, -1));
 }
-function Pi(e, t) {
+function Fi(e, t) {
   for (var n = [], r = 0; r < t.length; r++) {
     if (r < e - 1) {
       n.push(null);
@@ -8003,13 +8054,13 @@ function Pi(e, t) {
   }
   return n;
 }
-var Fo = !1, No = 0, fu = 100, Ur = null, pl = { endIdx: -1, result: null };
+var No = !1, Lo = 0, fu = 100, Ur = null, pl = { endIdx: -1, result: null };
 function Ic(e) {
-  var t = Fo && No > 0 && !!Ur;
+  var t = No && Lo > 0 && !!Ur;
   return e - 58 - (t ? 130 : 20);
 }
-function n0(e, t) {
-  if (Fo = !1, No = 0, Ur = null, fu = 100, pl.endIdx = -1, pl.result = null, !(Yr(e) || e === "N225" || e === "KS11")) {
+function r0(e, t) {
+  if (No = !1, Lo = 0, Ur = null, fu = 100, pl.endIdx = -1, pl.result = null, !(Yr(e) || e === "N225" || e === "KS11")) {
     var n = null;
     if (!(t > 0)) {
       for (var r = 0; r < xe.length; r++)
@@ -8022,50 +8073,50 @@ function n0(e, t) {
     if (!(l <= 0 || !Z.length)) {
       var o = n && n.price > 0 ? n.price : Z[Z.length - 1].close;
       if (!(o <= 0)) {
-        No = l * 1e8 / o, fu = e.indexOf(".HK") >= 0 ? 1 : 100;
+        Lo = l * 1e8 / o, fu = e.indexOf(".HK") >= 0 ? 1 : 100;
         for (var i = 1 / 0, a = -1 / 0, r = 0; r < Z.length; r++)
           Z[r].low < i && (i = Z[r].low), Z[r].high > a && (a = Z[r].high);
-        a <= i || (Ur = { pMin: i * 0.998, pMax: a * 1.002, bins: 220 }, Fo = !0);
+        a <= i || (Ur = { pMin: i * 0.998, pMax: a * 1.002, bins: 220 }, No = !0);
       }
     }
   }
 }
-function r0(e) {
-  if (!Fo || !Ur || e < 0 || e >= Z.length) return null;
+function l0(e) {
+  if (!No || !Ur || e < 0 || e >= Z.length) return null;
   if (pl.endIdx === e) return pl.result;
   for (var t = Ur, n = t.bins, r = (t.pMax - t.pMin) / n, l = new Float32Array(n), o = 0; o <= e; o++) {
     var i = Z[o], a = (i.vol || 0) * fu;
     if (!(a <= 0 || i.high <= 0)) {
-      var s = Math.min(1, a / No);
+      var s = Math.min(1, a / Lo);
       if (!(s <= 0)) {
         for (var u = 0; u < n; u++) l[u] *= 1 - s;
-        var d, f, c, h;
-        i.high <= i.low ? (c = i.close, h = 0, d = f = Math.max(0, Math.min(n - 1, Math.round((c - t.pMin) / r)))) : (c = i.amt > 0 ? i.amt / a : (i.open + i.close + i.high + i.low) / 4, c < i.low ? c = i.low : c > i.high && (c = i.high), h = i.high - i.low, d = Math.max(0, Math.floor((i.low - t.pMin) / r)), f = Math.min(n - 1, Math.ceil((i.high - t.pMin) / r)));
-        for (var g = 0, u = d; u <= f; u++) {
-          var m = t.pMin + (u + 0.5) * r, x = h === 0 ? 1 : 1 - Math.abs(m - c) / h;
-          x > 0 && (g += x);
+        var p, f, c, h;
+        i.high <= i.low ? (c = i.close, h = 0, p = f = Math.max(0, Math.min(n - 1, Math.round((c - t.pMin) / r)))) : (c = i.amt > 0 ? i.amt / a : (i.open + i.close + i.high + i.low) / 4, c < i.low ? c = i.low : c > i.high && (c = i.high), h = i.high - i.low, p = Math.max(0, Math.floor((i.low - t.pMin) / r)), f = Math.min(n - 1, Math.ceil((i.high - t.pMin) / r)));
+        for (var g = 0, u = p; u <= f; u++) {
+          var m = t.pMin + (u + 0.5) * r, w = h === 0 ? 1 : 1 - Math.abs(m - c) / h;
+          w > 0 && (g += w);
         }
         if (g > 0)
-          for (var v = s / g, u = d; u <= f; u++) {
-            var p = t.pMin + (u + 0.5) * r, y = h === 0 ? 1 : 1 - Math.abs(p - c) / h;
+          for (var v = s / g, u = p; u <= f; u++) {
+            var d = t.pMin + (u + 0.5) * r, y = h === 0 ? 1 : 1 - Math.abs(d - c) / h;
             y > 0 && (l[u] += y * v);
           }
       }
     }
   }
-  for (var w = 0, C = 0, S = 0, T = Z[e].close, u = 0; u < n; u++)
+  for (var x = 0, C = 0, S = 0, T = Z[e].close, u = 0; u < n; u++)
     if (!(l[u] <= 0)) {
-      w += l[u];
+      x += l[u];
       var m = t.pMin + (u + 0.5) * r;
       C += l[u] * m, m <= T && (S += l[u]);
     }
-  if (w <= 0) return null;
-  for (var _ = 0, F = 0, I = 0, u = 0; u < n; u++)
-    if (_ += l[u], F === 0 && _ >= w * 0.05 && (F = t.pMin + (u + 0.5) * r), _ >= w * 0.95) {
+  if (x <= 0) return null;
+  for (var _ = 0, b = 0, I = 0, u = 0; u < n; u++)
+    if (_ += l[u], b === 0 && _ >= x * 0.05 && (b = t.pMin + (u + 0.5) * r), _ >= x * 0.95) {
       I = t.pMin + (u + 0.5) * r;
       break;
     }
-  var k = { dist: l, profit: S / w, avgCost: C / w, p05: F, p95: I, binW: r };
+  var k = { dist: l, profit: S / x, avgCost: C / x, p05: b, p95: I, binW: r };
   return pl.endIdx = e, pl.result = k, k;
 }
 function du(e, t) {
@@ -8074,25 +8125,25 @@ function du(e, t) {
     n.style.display = "none";
     return;
   }
-  var r = t.getBoundingClientRect(), l = 58, o = Ic(r.width), i = e.clientX - r.left, a = pt;
+  var r = t.getBoundingClientRect(), l = 58, o = Ic(r.width), i = e.clientX - r.left, a = ht;
   if (i < l || i > l + o) {
-    pt = -1, n.style.display = "none", a !== -1 && Zt(Z, -1);
+    ht = -1, n.style.display = "none", a !== -1 && Zt(Z, -1);
     return;
   }
-  var s = Z.length - Cn, u = Math.max(0, s - yt), d = Z.slice(u, s);
-  if (d.length) {
-    var f = o / d.length, c = Math.floor((i - l) / f);
-    c = Math.max(0, Math.min(d.length - 1, c)), pt = c, n.style.display = "block";
+  var s = Z.length - _n, u = Math.max(0, s - xt), p = Z.slice(u, s);
+  if (p.length) {
+    var f = o / p.length, c = Math.floor((i - l) / f);
+    c = Math.max(0, Math.min(p.length - 1, c)), ht = c, n.style.display = "block";
     var h = i - 215;
     h < 5 && (h = i + 15);
     var g = e.clientY - r.top - 80;
     if (g < 10 && (g = 10), n.style.left = h + "px", n.style.top = g + "px", c !== a) {
-      var m = d[c], x = u + c, v = x > 0 ? Z[x - 1].close : m.open, p = m.close - v, y = v > 0 ? (p / v * 100).toFixed(2) : "0.00", w = m.amt || 0, C = Ca(w), S = "";
+      var m = p[c], w = u + c, v = w > 0 ? Z[w - 1].close : m.open, d = m.close - v, y = v > 0 ? (d / v * 100).toFixed(2) : "0.00", x = m.amt || 0, C = Ca(x), S = "";
       if (Yt && m.mainFlow != null) {
         var T = m.mainFlow >= 0 ? "#f04438" : "#12b76a";
-        S = '<div>主力净流入: <span style="color:' + T + ';font-weight:700">' + zn(m.mainFlow) + "</span></div>";
+        S = '<div>主力净流入: <span style="color:' + T + ';font-weight:700">' + Dn(m.mainFlow) + "</span></div>";
       }
-      n.innerHTML = "<div>日期: " + m.date + "</div><div>开盘: " + m.open.toFixed(2) + " 收盘: " + m.close.toFixed(2) + "</div><div>最高: " + m.high.toFixed(2) + " 最低: " + m.low.toFixed(2) + '</div><div>涨跌: <span style="color:' + (p >= 0 ? "#f04438" : "#12b76a") + '">' + (p >= 0 ? "+" : "") + y + "%</span></div><div>成交额: " + C + "</div>" + S, Zt(Z, c);
+      n.innerHTML = "<div>日期: " + m.date + "</div><div>开盘: " + m.open.toFixed(2) + " 收盘: " + m.close.toFixed(2) + "</div><div>最高: " + m.high.toFixed(2) + " 最低: " + m.low.toFixed(2) + '</div><div>涨跌: <span style="color:' + (d >= 0 ? "#f04438" : "#12b76a") + '">' + (d >= 0 ? "+" : "") + y + "%</span></div><div>成交额: " + C + "</div>" + S, Zt(Z, c);
     }
   }
 }
@@ -8101,46 +8152,46 @@ function Zt(e, t) {
   if (!n) return;
   var r = Un(n), l = r.ctx, o = r.w, i = r.h;
   if (l.fillStyle = Sr(n), l.fillRect(0, 0, o, i), !e || !e.length) return;
-  var a = e.length - Cn, s = Math.max(0, a - yt), u = e.slice(s, a), d = Pi(5, e).slice(s, a), f = Pi(10, e).slice(s, a), c = Pi(20, e).slice(s, a), h = e[e.length - 1].close, g = document.getElementById("sincePctVal");
+  var a = e.length - _n, s = Math.max(0, a - xt), u = e.slice(s, a), p = Fi(5, e).slice(s, a), f = Fi(10, e).slice(s, a), c = Fi(20, e).slice(s, a), h = e[e.length - 1].close, g = document.getElementById("sincePctVal");
   if (t >= 0 && t < u.length) {
     var m = u[t].close;
     if (h > 0 && m > 0) {
-      var x = (h - m) / m * 100;
-      g && (g.style.color = x >= 0 ? "#f04438" : "#12b76a", g.textContent = (x >= 0 ? "+" : "") + x.toFixed(2) + "%");
+      var w = (h - m) / m * 100;
+      g && (g.style.color = w >= 0 ? "#f04438" : "#12b76a", g.textContent = (w >= 0 ? "+" : "") + w.toFixed(2) + "%");
     } else g && (g.style.color = "#8b93a3", g.textContent = "-");
   } else
     g && (g.style.color = "#8b93a3", g.textContent = "-");
-  var v = document.getElementById("klineFlowHeader"), p = document.getElementById("klineMainFlowVal");
-  if (v && (v.style.display = Yt ? "inline" : "none"), Yt && p) {
+  var v = document.getElementById("klineFlowHeader"), d = document.getElementById("klineMainFlowVal");
+  if (v && (v.style.display = Yt ? "inline" : "none"), Yt && d) {
     var y = t >= 0 && t < u.length ? u[t].mainFlow : u.length ? u[u.length - 1].mainFlow : null;
-    y != null ? (p.textContent = zn(y), p.style.color = y >= 0 ? "#f04438" : "#12b76a") : (p.textContent = "-", p.style.color = "#8b93a3");
+    y != null ? (d.textContent = Dn(y), d.style.color = y >= 0 ? "#f04438" : "#12b76a") : (d.textContent = "-", d.style.color = "#8b93a3");
   }
-  var w = 58, C = 25, S = 35, T = Fo && No > 0 && !!Ur, _ = T ? 12 : 20, F = 118, I = 0, k = 0;
-  T && (I = o - _ - F + 6, k = F - 12);
-  var P = o - w - _ - (T ? F : 0), b = i - C - S, ue = Dn === "N225" || Dn === "KS11";
+  var x = 58, C = 25, S = 35, T = No && Lo > 0 && !!Ur, _ = T ? 12 : 20, b = 118, I = 0, k = 0;
+  T && (I = o - _ - b + 6, k = b - 12);
+  var P = o - x - _ - (T ? b : 0), F = i - C - S, ue = Bn === "N225" || Bn === "KS11";
   ue && (Yt = !1);
-  for (var H = 1 / 0, N = -1 / 0, te = 0, L = 0, M = 0; M < u.length; M++)
-    if (u[M].low < H && (H = u[M].low), u[M].high > N && (N = u[M].high), u[M].amt > te && (te = u[M].amt), Yt && u[M].mainFlow != null) {
+  for (var H = 1 / 0, N = -1 / 0, ne = 0, L = 0, M = 0; M < u.length; M++)
+    if (u[M].low < H && (H = u[M].low), u[M].high > N && (N = u[M].high), u[M].amt > ne && (ne = u[M].amt), Yt && u[M].mainFlow != null) {
       var R = Math.abs(u[M].mainFlow);
       R > L && (L = R);
     }
   H === N && (H -= 1, N += 1);
   var B, W, fe, Q, Y;
-  Yt ? (B = b * 0.54, W = b * 0.22, Q = C + B + 6, fe = b * 0.24 - 10, Y = Q + W + 4) : te > 0 ? (B = b * 0.72, W = 0, Q = 0, fe = b * 0.28, Y = C + B + 4) : (B = b, W = 0, Q = 0, fe = 0, Y = 0);
-  var ne = fe > 0 ? Y + fe : C + B;
+  Yt ? (B = F * 0.54, W = F * 0.22, Q = C + B + 6, fe = F * 0.24 - 10, Y = Q + W + 4) : ne > 0 ? (B = F * 0.72, W = 0, Q = 0, fe = F * 0.28, Y = C + B + 4) : (B = F, W = 0, Q = 0, fe = 0, Y = 0);
+  var re = fe > 0 ? Y + fe : C + B;
   function $(G) {
     return C + B - (G - H) / (N - H) * B;
   }
   l.strokeStyle = "rgba(255,255,255,.08)", l.lineWidth = 1;
   for (var se = 0; se < 5; se++) {
     var Ne = C + se * B / 4;
-    l.beginPath(), l.moveTo(w, Ne), l.lineTo(w + P, Ne), l.stroke();
+    l.beginPath(), l.moveTo(x, Ne), l.lineTo(x + P, Ne), l.stroke();
   }
   l.strokeStyle = "rgba(255,255,255,.16)";
   var Ce = Yt ? Q - 3 : Y - 2;
-  l.beginPath(), l.moveTo(0, Ce), l.lineTo(w + P, Ce), l.stroke(), Yt && (l.beginPath(), l.moveTo(0, Y - 2), l.lineTo(w + P, Y - 2), l.stroke());
+  l.beginPath(), l.moveTo(0, Ce), l.lineTo(x + P, Ce), l.stroke(), Yt && (l.beginPath(), l.moveTo(0, Y - 2), l.lineTo(x + P, Y - 2), l.stroke());
   for (var ve = P / u.length, q = Math.max(1, ve * 0.72), M = 0; M < u.length; M++) {
-    var K = u[M], J = w + M * ve + ve / 2, ge = K.close >= K.open, we = ge ? "#f04438" : "#12b76a";
+    var K = u[M], J = x + M * ve + ve / 2, ge = K.close >= K.open, we = ge ? "#f04438" : "#12b76a";
     l.strokeStyle = we, l.lineWidth = 1.2, l.beginPath(), l.moveTo(J, $(K.high)), l.lineTo(J, $(K.low)), l.stroke();
     var Le = $(K.open), V = $(K.close);
     l.fillStyle = we, l.fillRect(J - q / 2, Math.min(Le, V), q, Math.max(1, Math.abs(Le - V)));
@@ -8150,72 +8201,72 @@ function Zt(e, t) {
     return ee - G / Ae * (W / 2 * 0.9);
   }
   if (Yt && W > 0) {
-    l.strokeStyle = "rgba(255,255,255,.08)", l.lineWidth = 1, l.strokeRect(w, Q, P, W), l.strokeStyle = "rgba(255,255,255,.28)", l.setLineDash([4, 4]), l.beginPath(), l.moveTo(w, ee), l.lineTo(w + P, ee), l.stroke(), l.setLineDash([]);
+    l.strokeStyle = "rgba(255,255,255,.08)", l.lineWidth = 1, l.strokeRect(x, Q, P, W), l.strokeStyle = "rgba(255,255,255,.28)", l.setLineDash([4, 4]), l.beginPath(), l.moveTo(x, ee), l.lineTo(x + P, ee), l.stroke(), l.setLineDash([]);
     for (var M = 0; M < u.length; M++) {
-      var K = u[M], J = w + M * ve + ve / 2;
+      var K = u[M], J = x + M * ve + ve / 2;
       if (K.mainFlow != null) {
         var je = Oe(K.mainFlow), Ve = K.mainFlow >= 0 ? je : ee, We = Math.max(1, Math.abs(ee - je));
         l.fillStyle = K.mainFlow >= 0 ? "rgba(239,68,68,0.85)" : "rgba(34,197,94,0.85)", l.fillRect(J - q / 2, Ve, q, We);
       }
     }
-    l.textAlign = "right", l.font = "10px sans-serif", l.fillStyle = "#f04438", l.fillText("+" + zn(Ae).replace("+", ""), w - 4, Q + 10), l.fillStyle = "#ffffff", l.fillText("主力", w - 4, ee + 3), l.fillStyle = "#12b76a", l.fillText("-" + zn(Ae).replace("+", ""), w - 4, Q + W - 2), l.font = "9px sans-serif", l.textAlign = "right", l.fillStyle = "#8b93a3", l.fillText("净流入", w - 4, Q + 21), l.fillText("净流出", w - 4, Q + W - 14), l.textAlign = "left", l.fillText("0", w + 4, ee + 3);
+    l.textAlign = "right", l.font = "10px sans-serif", l.fillStyle = "#f04438", l.fillText("+" + Dn(Ae).replace("+", ""), x - 4, Q + 10), l.fillStyle = "#ffffff", l.fillText("主力", x - 4, ee + 3), l.fillStyle = "#12b76a", l.fillText("-" + Dn(Ae).replace("+", ""), x - 4, Q + W - 2), l.font = "9px sans-serif", l.textAlign = "right", l.fillStyle = "#8b93a3", l.fillText("净流入", x - 4, Q + 21), l.fillText("净流出", x - 4, Q + W - 14), l.textAlign = "left", l.fillText("0", x + 4, ee + 3);
   }
-  if (te > 0 && fe > 0) {
-    l.strokeStyle = "rgba(255,255,255,.08)", l.lineWidth = 1, l.strokeRect(w, Y, P, fe);
+  if (ne > 0 && fe > 0) {
+    l.strokeStyle = "rgba(255,255,255,.08)", l.lineWidth = 1, l.strokeRect(x, Y, P, fe);
     for (var M = 0; M < u.length; M++) {
-      var K = u[M], J = w + M * ve + ve / 2, ge = K.close >= K.open, ke = K.amt / te * fe * 0.88;
+      var K = u[M], J = x + M * ve + ve / 2, ge = K.close >= K.open, ke = K.amt / ne * fe * 0.88;
       l.fillStyle = ge ? "rgba(239,68,68,0.85)" : "rgba(34,197,94,0.85)", l.fillRect(J - q / 2, Y + fe - ke, q, ke);
     }
-    l.textAlign = "right", l.font = "10px sans-serif", l.fillStyle = "#8b93a3", l.fillText(Ca(te), w - 4, Y + 10), l.fillText("0", w - 4, Y + fe - 2), l.font = "9px sans-serif", l.textAlign = "right", l.fillStyle = "#8b93a3", l.fillText("成交额", w - 4, Y + 21);
+    l.textAlign = "right", l.font = "10px sans-serif", l.fillStyle = "#8b93a3", l.fillText(Ca(ne), x - 4, Y + 10), l.fillText("0", x - 4, Y + fe - 2), l.font = "9px sans-serif", l.textAlign = "right", l.fillStyle = "#8b93a3", l.fillText("成交额", x - 4, Y + 21);
   }
-  function at(G, re) {
-    l.strokeStyle = re, l.lineWidth = 1.5, l.beginPath();
+  function st(G, le) {
+    l.strokeStyle = le, l.lineWidth = 1.5, l.beginPath();
     for (var ze = !1, ae = 0; ae < G.length; ae++)
       if (G[ae] != null) {
-        var le = w + ae * ve + ve / 2, Qt = $(G[ae]);
-        ze ? l.lineTo(le, Qt) : (l.moveTo(le, Qt), ze = !0);
+        var oe = x + ae * ve + ve / 2, Qt = $(G[ae]);
+        ze ? l.lineTo(oe, Qt) : (l.moveTo(oe, Qt), ze = !0);
       }
     l.stroke();
   }
-  at(d, "#eab308"), at(f, "#38bdf8"), at(c, "#a855f7"), l.textAlign = "right", l.fillStyle = "#d1d5db", l.font = "11px sans-serif";
+  st(p, "#eab308"), st(f, "#38bdf8"), st(c, "#a855f7"), l.textAlign = "right", l.fillStyle = "#d1d5db", l.font = "11px sans-serif";
   for (var se = 0; se < 5; se++)
-    l.fillText((N - se * (N - H) / 4).toFixed(2), w - 4, C + se * B / 4 + 4);
+    l.fillText((N - se * (N - H) / 4).toFixed(2), x - 4, C + se * B / 4 + 4);
   l.textAlign = "center", l.font = "10px sans-serif", l.fillStyle = "#d1d5db";
   for (var He = Math.max(1, Math.floor(u.length / 4)), M = 0; M < u.length; M += He)
-    l.fillText(u[M].date, w + M * ve + ve / 2, i - S + 14);
+    l.fillText(u[M].date, x + M * ve + ve / 2, i - S + 14);
   if (T) {
-    var nt = s + (t >= 0 && t < u.length ? t : u.length - 1), _e = r0(nt);
+    var rt = s + (t >= 0 && t < u.length ? t : u.length - 1), _e = l0(rt);
     if (_e) {
-      var zt = e[nt].close, Tt = Ur, Je = Tt.bins;
+      var zt = e[rt].close, Tt = Ur, Je = Tt.bins;
       l.fillStyle = "rgba(255,255,255,.035)", l.fillRect(I, C, k, B);
-      for (var mt = 0, de = 0; de < Je; de++)
-        _e.dist[de] > mt && (mt = _e.dist[de]);
-      if (mt > 0)
+      for (var vt = 0, de = 0; de < Je; de++)
+        _e.dist[de] > vt && (vt = _e.dist[de]);
+      if (vt > 0)
         for (var ke = Math.max(1, B * _e.binW / (N - H)), de = 0; de < Je; de++) {
-          var vt = _e.dist[de];
-          if (!(vt <= 0)) {
+          var gt = _e.dist[de];
+          if (!(gt <= 0)) {
             var Vt = Tt.pMin + (de + 0.5) * _e.binW;
             if (!(Vt < H || Vt > N)) {
-              var ie = $(Vt), Se = vt / mt * (k - 4);
+              var ie = $(Vt), Se = gt / vt * (k - 4);
               l.fillStyle = Vt <= zt ? "rgba(239,68,68,.82)" : "rgba(34,197,94,.82)", l.fillRect(I + 2, ie - ke / 2, Se, Math.max(1, ke - 0.5));
             }
           }
         }
       l.strokeStyle = "rgba(250,204,21,.75)", l.lineWidth = 1, l.setLineDash([3, 3]);
-      var st = $(_e.avgCost);
-      st >= C && st <= C + B && (l.beginPath(), l.moveTo(I, st), l.lineTo(I + k, st), l.stroke(), l.textAlign = "right", l.font = "9px sans-serif", l.fillStyle = "#facc15", l.fillText("成本 " + _e.avgCost.toFixed(2), I + k - 2, st - 3)), l.setLineDash([]), l.textAlign = "center", l.font = "10px sans-serif", l.fillStyle = "#8b93a3", l.fillText("筹码分布", I + k / 2, C + 13);
+      var ut = $(_e.avgCost);
+      ut >= C && ut <= C + B && (l.beginPath(), l.moveTo(I, ut), l.lineTo(I + k, ut), l.stroke(), l.textAlign = "right", l.font = "9px sans-serif", l.fillStyle = "#facc15", l.fillText("成本 " + _e.avgCost.toFixed(2), I + k - 2, ut - 3)), l.setLineDash([]), l.textAlign = "center", l.font = "10px sans-serif", l.fillStyle = "#8b93a3", l.fillText("筹码分布", I + k / 2, C + 13);
       var Ct = C + B;
       l.fillStyle = "#d1d5db", l.fillText("获利 " + (_e.profit * 100).toFixed(1) + "%", I + k / 2, Ct + 15), l.fillText("成本 " + _e.avgCost.toFixed(2), I + k / 2, Ct + 30), l.font = "9px sans-serif", l.fillText("90%[" + _e.p05.toFixed(2) + "~" + _e.p95.toFixed(2) + "]", I + k / 2, Ct + 44);
     }
   }
   var nn = (T ? I + k : o - 10) - 59, Qn = C + B + 58;
   l.textAlign = "center", l.font = "9px sans-serif";
-  function E(G, re) {
-    Qn <= i - 6 && (l.fillStyle = re, l.fillText(G, nn, Qn)), Qn += 13;
+  function E(G, le) {
+    Qn <= i - 6 && (l.fillStyle = le, l.fillText(G, nn, Qn)), Qn += 13;
   }
   if (ir > 0 && E("总市值 " + (ir < 1e4 ? ir.toFixed(0) + "亿" : (ir / 1e4).toFixed(2) + "万亿"), "#ffffff"), bn > 0 && E("流通市值 " + (bn < 1e4 ? bn.toFixed(0) + "亿" : (bn / 1e4).toFixed(2) + "万亿"), "#ffffff"), t >= 0 && t < u.length) {
-    var K = u[t], J = w + t * ve + ve / 2, A = $(K.close);
-    l.strokeStyle = "rgba(255,255,255,0.75)", l.lineWidth = 1, l.setLineDash([4, 4]), l.beginPath(), l.moveTo(J, C), l.lineTo(J, ne), l.stroke(), l.beginPath(), l.moveTo(w, A), l.lineTo(T ? I + k : o - _, A), l.stroke(), l.setLineDash([]);
+    var K = u[t], J = x + t * ve + ve / 2, A = $(K.close);
+    l.strokeStyle = "rgba(255,255,255,0.75)", l.lineWidth = 1, l.setLineDash([4, 4]), l.beginPath(), l.moveTo(J, C), l.lineTo(J, re), l.stroke(), l.beginPath(), l.moveTo(x, A), l.lineTo(T ? I + k : o - _, A), l.stroke(), l.setLineDash([]);
     var j = K.close >= K.open ? "#f04438" : "#12b76a";
     if (l.fillStyle = j, l.beginPath(), l.arc(J, A, 4.5, 0, Math.PI * 2), l.fill(), l.strokeStyle = "#ffffff", l.lineWidth = 2, l.beginPath(), l.arc(J, A, 4.5, 0, Math.PI * 2), l.stroke(), Yt && W > 0 && K.mainFlow != null) {
       var je = Oe(K.mainFlow);
@@ -8223,12 +8274,12 @@ function Zt(e, t) {
     }
   }
 }
-function Eg(e, t) {
+function Tg(e, t) {
   t && t.stopPropagation();
   var n = JSON.parse(localStorage.getItem("pinnedStocks") || "[]"), r = n.indexOf(e);
   r >= 0 ? n.splice(r, 1) : n.unshift(e), localStorage.setItem("pinnedStocks", JSON.stringify(n)), dn();
 }
-function Tg() {
+function Cg() {
   var e = document.getElementById("addStockInput").value, t = wl(e);
   if (!t) {
     alert("无法识别代码: " + e);
@@ -8249,16 +8300,16 @@ function Tg() {
     alert("添加失败: " + (r && r.message || r));
   });
 }
-var di = !1;
+var pi = !1;
 function pu() {
   xe.length ? (document.getElementById("refreshTime").innerHTML = "数据日 " + fc() + "<br>更新 " + (/* @__PURE__ */ new Date()).toLocaleTimeString() + '（拉取失败） <span id="tradeStatus" style="display:inline-flex;align-items:center;gap:4px"></span>', dc()) : document.getElementById("tableWrap").innerHTML = '<div class="loading-text">行情获取失败，请检查网络后刷新</div>';
 }
 function Pc() {
-  if (!di) {
-    di = !0;
+  if (!pi) {
+    pi = !0;
     var e = $n();
     Ch(), Th(e).then(function(t) {
-      if (di = !1, Lo(), !t.length) {
+      if (pi = !1, zo(), !t.length) {
         pu();
         return;
       }
@@ -8268,16 +8319,16 @@ function Pc() {
       }), xe = [], e.forEach(function(r) {
         var l = n[r];
         l && xe.push(l);
-      }), xc(), dn(), s0(), document.getElementById("stockCount").textContent = xe.length + "只", document.getElementById("refreshTime").innerHTML = "数据日 " + fc() + "<br>更新 " + (/* @__PURE__ */ new Date()).toLocaleTimeString() + ' <span id="tradeStatus" style="display:inline-flex;align-items:center;gap:4px"></span>', dc(), Nh(xe).then(function() {
+      }), xc(), dn(), u0(), document.getElementById("stockCount").textContent = xe.length + "只", document.getElementById("refreshTime").innerHTML = "数据日 " + fc() + "<br>更新 " + (/* @__PURE__ */ new Date()).toLocaleTimeString() + ' <span id="tradeStatus" style="display:inline-flex;align-items:center;gap:4px"></span>', dc(), Lh(xe).then(function() {
         dn();
       });
     }).catch(function() {
-      di = !1, Lo(), pu();
+      pi = !1, zo(), pu();
     });
   }
 }
-var Vl = "", Pr = null, bi = !1, hu = !1, Fi = "";
-function Cg() {
+var Vl = "", Pr = null, bi = !1, hu = !1, Ni = "";
+function _g() {
   try {
     return (localStorage.getItem("wl.fuyaoKey") || "").trim();
   } catch {
@@ -8289,16 +8340,16 @@ function qf(e) {
 }
 function ed() {
   var e = document.getElementById("newsModalFoot");
-  e && (e.textContent = Fi === "fuyao" ? "数据来自 fuyao 分时新闻 · 点击标题跳转原文" : "数据来自东方财富 · 资讯点击标题跳转原文");
+  e && (e.textContent = Ni === "fuyao" ? "数据来自 fuyao 分时新闻 · 点击标题跳转原文" : "数据来自东方财富 · 资讯点击标题跳转原文");
 }
-function _g(e, t) {
+function Mg(e, t) {
   var n = document.getElementById("newsModal");
   n || (n = document.createElement("div"), n.id = "newsModal", n.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center", n.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;max-width:96vw;max-height:84vh;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:1.02em;font-weight:700;color:var(--text)" id="newsModalTitle"></span><button onclick="closeNewsModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer;padding:0 4px" onmouseover="this.style.color='var(--onchip)'" onmouseout="this.style.color='#8b93a3'">&times;</button></div><div id="newsModalBody" style="flex:1;min-height:0;font-size:12.5px"></div><div id="newsModalFoot" style="text-align:center;color:var(--muted);font-size:.7em;margin-top:6px">数据来自东方财富 · 资讯点击标题跳转原文</div></div>`, Cr(n), n.onclick = function(o) {
-    o.target === n && l0();
-  }), document.getElementById("newsModalTitle").textContent = (t || e) + " · 个股资讯", Vl = e, Pr = null, bi = !1, hu = !1, Fi = "", n.style.display = "flex", Tr(n), Ir();
-  var r = Cg();
+    o.target === n && o0();
+  }), document.getElementById("newsModalTitle").textContent = (t || e) + " · 个股资讯", Vl = e, Pr = null, bi = !1, hu = !1, Ni = "", n.style.display = "flex", Tr(n), Ir();
+  var r = _g();
   if (qf(e) && r)
-    Fi = "fuyao", ed(), fetch("https://fuyao.aicubes.cn/api/news/stock/timeline-list?thscode=" + encodeURIComponent(e) + "&offset=first&size=60", { cache: "no-cache", headers: { "X-api-key": r } }).then(function(o) {
+    Ni = "fuyao", ed(), fetch("https://fuyao.aicubes.cn/api/news/stock/timeline-list?thscode=" + encodeURIComponent(e) + "&offset=first&size=60", { cache: "no-cache", headers: { "X-api-key": r } }).then(function(o) {
       return o.json();
     }).then(function(o) {
       if (Vl !== e) return;
@@ -8307,7 +8358,7 @@ function _g(e, t) {
         return ("0" + u).slice(-2);
       }
       Pr = a.map(function(u) {
-        var d = u.publish_time_ms ? new Date(u.publish_time_ms) : null, f = d ? d.getFullYear() + "-" + s(d.getMonth() + 1) + "-" + s(d.getDate()) + " " + s(d.getHours()) + ":" + s(d.getMinutes()) : "";
+        var p = u.publish_time_ms ? new Date(u.publish_time_ms) : null, f = p ? p.getFullYear() + "-" + s(p.getMonth() + 1) + "-" + s(p.getDate()) + " " + s(p.getHours()) + ":" + s(p.getMinutes()) : "";
         return {
           title: u.title || "",
           url: u.jump_url || "",
@@ -8322,7 +8373,7 @@ function _g(e, t) {
   else if (qf(e))
     hu = !0, Ir();
   else {
-    Fi = "em", ed();
+    Ni = "em", ed();
     var l = Vn();
     fetch(l + "/astock/emnews?code=" + encodeURIComponent(e), { cache: "no-cache" }).then(function(o) {
       return o.json();
@@ -8355,47 +8406,47 @@ function Ir() {
   }
   var n = [], r = {};
   t.forEach(function(m) {
-    var x = (m.date || "").split(" ")[0] || "--";
-    r[x] || (r[x] = [], n.push(x)), r[x].push(m);
+    var w = (m.date || "").split(" ")[0] || "--";
+    r[w] || (r[w] = [], n.push(w)), r[w].push(m);
   });
   var l = ["日", "一", "二", "三", "四", "五", "六"];
-  function o(m, x) {
-    var v = /* @__PURE__ */ new Date((/* @__PURE__ */ new Date()).getFullYear() + "/" + m + " 12:00:00"), p = isNaN(v) ? "" : " 周" + l[v.getDay()];
-    return It(m) + p + ' <span style="color:var(--muted);font-weight:400">' + x + "条</span>";
+  function o(m, w) {
+    var v = /* @__PURE__ */ new Date((/* @__PURE__ */ new Date()).getFullYear() + "/" + m + " 12:00:00"), d = isNaN(v) ? "" : " 周" + l[v.getDay()];
+    return It(m) + d + ' <span style="color:var(--muted);font-weight:400">' + w + "条</span>";
   }
   function i(m) {
-    var x = m.type === "公告", v = m.type === "研报", p = x ? "background:rgba(56,189,248,.15);color:#38bdf8" : v ? "background:rgba(167,139,250,.15);color:#a78bfa" : "background:rgba(234,179,8,.12);color:#eab308", y = (m.date || "").split(" ")[1] || "", w = m.source ? '<span style="color:#697186;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11em">' + It(m.source) + "</span>" : "", C = m.url ? '<a href="' + It(m.url) + `" target="_blank" rel="noopener" style="display:block;color:var(--text);text-decoration:none;line-height:1.45;margin-top:2px;font-size:11.5px" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#e6eaf1'">` + It(m.title) + "</a>" : '<div style="color:var(--text);line-height:1.45;margin-top:2px;font-size:11.5px">' + It(m.title) + "</div>";
-    return '<div style="padding:7px 2px;border-bottom:1px solid #1d2430"><div style="display:flex;align-items:baseline;gap:6px;min-width:0"><span style="flex:none;font-size:10px;padding:1px 6px;border-radius:8px;' + p + '">' + (x ? "公告" : v ? "研报" : "新闻") + '</span><span style="flex:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums">' + It(y) + "</span>" + w + "</div>" + C + "</div>";
+    var w = m.type === "公告", v = m.type === "研报", d = w ? "background:rgba(56,189,248,.15);color:#38bdf8" : v ? "background:rgba(167,139,250,.15);color:#a78bfa" : "background:rgba(234,179,8,.12);color:#eab308", y = (m.date || "").split(" ")[1] || "", x = m.source ? '<span style="color:#697186;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11em">' + It(m.source) + "</span>" : "", C = m.url ? '<a href="' + It(m.url) + `" target="_blank" rel="noopener" style="display:block;color:var(--text);text-decoration:none;line-height:1.45;margin-top:2px;font-size:11.5px" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#e6eaf1'">` + It(m.title) + "</a>" : '<div style="color:var(--text);line-height:1.45;margin-top:2px;font-size:11.5px">' + It(m.title) + "</div>";
+    return '<div style="padding:7px 2px;border-bottom:1px solid #1d2430"><div style="display:flex;align-items:baseline;gap:6px;min-width:0"><span style="flex:none;font-size:10px;padding:1px 6px;border-radius:8px;' + d + '">' + (w ? "公告" : v ? "研报" : "新闻") + '</span><span style="flex:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums">' + It(y) + "</span>" + x + "</div>" + C + "</div>";
   }
   var a = document.getElementById("newsModal"), s = a.firstElementChild;
   s.style.width = Math.min(1100, window.innerWidth * 0.96) + "px", e.style.display = "flex", e.style.gap = "12px", e.style.overflow = "hidden";
-  var u = Math.ceil(t.length / 2) || 1, d = [];
+  var u = Math.ceil(t.length / 2) || 1, p = [];
   n.forEach(function(m) {
-    for (var x = r[m], v = Math.max(1, Math.min(x.length, u)), p = 0; p < x.length; p += v) {
-      var y = x.slice(p, p + v);
-      d.push({ day: m, items: y, cnt: y.length });
+    for (var w = r[m], v = Math.max(1, Math.min(w.length, u)), d = 0; d < w.length; d += v) {
+      var y = w.slice(d, d + v);
+      p.push({ day: m, items: y, cnt: y.length });
     }
   });
   var f = [[], []], c = 0;
-  d.forEach(function(m) {
-    var x = c >= u ? 1 : 0;
-    f[x].push(m), c += m.cnt;
+  p.forEach(function(m) {
+    var w = c >= u ? 1 : 0;
+    f[w].push(m), c += m.cnt;
   });
   function h(m) {
-    return m.map(function(x) {
-      return '<div style="text-align:center;font-size:11.5px;font-weight:700;color:#eab308;padding:2px 0 6px;position:sticky;top:-6px;background:var(--card)">' + o(x.day, x.cnt) + "</div>" + x.items.map(i).join("");
+    return m.map(function(w) {
+      return '<div style="text-align:center;font-size:11.5px;font-weight:700;color:#eab308;padding:2px 0 6px;position:sticky;top:-6px;background:var(--card)">' + o(w.day, w.cnt) + "</div>" + w.items.map(i).join("");
     }).join("");
   }
-  function g(m, x) {
-    return '<div style="flex:1 1 0;min-width:0;min-height:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;' + (x ? "padding-left:12px;border-left:1px solid var(--border)" : "padding-right:12px;border-right:1px solid var(--border)") + '">' + m + "</div>";
+  function g(m, w) {
+    return '<div style="flex:1 1 0;min-width:0;min-height:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;' + (w ? "padding-left:12px;border-left:1px solid var(--border)" : "padding-right:12px;border-right:1px solid var(--border)") + '">' + m + "</div>";
   }
   e.innerHTML = g(h(f[0]), !1) + g(h(f[1]), !0);
 }
-function l0() {
+function o0() {
   var e = document.getElementById("newsModal");
   e && (e.style.display = "none");
 }
-function o0() {
+function i0() {
   try {
     var e = JSON.parse(localStorage.getItem("priceAlertsFired") || "{}");
     return e && typeof e == "object" && !Array.isArray(e) ? e : {};
@@ -8403,38 +8454,38 @@ function o0() {
     return {};
   }
 }
-function i0() {
+function a0() {
   if (window.Notification && Notification.permission === "default")
     try {
       Notification.requestPermission();
     } catch {
     }
 }
-function bc() {
+function Fc() {
   var e = Object.keys(Qr()).length, t = document.getElementById("alertCnt");
   t && (t.textContent = e ? "(" + e + ")" : "");
   var n = document.getElementById("alertBtn");
   n && n.classList.toggle("on", e > 0);
 }
-function Mg(e, t, n) {
+function Ig(e, t, n) {
   var r = Qr(), l = parseFloat(n);
-  r[e] || (r[e] = {}), isNaN(l) || l <= 0 ? delete r[e][t] : r[e][t] = l, !r[e].hi && !r[e].lo && delete r[e], cc(r), i0();
+  r[e] || (r[e] = {}), isNaN(l) || l <= 0 ? delete r[e][t] : r[e][t] = l, !r[e].hi && !r[e].lo && delete r[e], cc(r), a0();
 }
-function Ig(e) {
+function Pg(e) {
   var t = Qr();
-  delete t[e], cc(t), Fc();
+  delete t[e], cc(t), bc();
 }
-function Pg() {
+function Fg() {
   var e = document.getElementById("alertModal");
   e || (e = document.createElement("div"), e.id = "alertModal", e.style.cssText = "display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:210;background:rgba(0,0,0,.75);align-items:center;justify-content:center", e.innerHTML = '<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;width:92%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.45)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:1.02em;font-weight:700;color:var(--text)">🔔 到价提醒 <span style="font-size:.72em;color:var(--muted);font-weight:400">触发时横幅+浏览器通知(页面需保持打开)</span></span><button onclick="closeAlertModal()" style="background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer">&times;</button></div><div id="alertRows" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;font-size:12px"></div></div>', Cr(e), e.onclick = function(t) {
-    t.target === e && a0();
-  }), Fc(), e.style.display = "flex", Tr(e);
+    t.target === e && s0();
+  }), bc(), e.style.display = "flex", Tr(e);
 }
-function a0() {
+function s0() {
   var e = document.getElementById("alertModal");
   e && (e.style.display = "none");
 }
-function Fc() {
+function bc() {
   var e = document.getElementById("alertRows");
   if (e) {
     var t = Qr(), n = $n(), r = {};
@@ -8455,23 +8506,23 @@ function Fc() {
           s = xe[u];
           break;
         }
-      var d = s && s.price ? s.price.toFixed(2) : "--", f = It(r[i] || i);
-      o += '<div style="display:flex;align-items:center;gap:6px;padding:6px 2px;border-bottom:1px solid var(--border-soft)"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + f + ' <span style="color:var(--muted);font-size:10px">' + It(i) + '</span> <b style="color:var(--text);font-variant-numeric:tabular-nums">' + d + '</b></span><input type="number" step="any" value="' + (a.hi || "") + `" placeholder="上限" onchange="setAlert('` + Ln(i) + `','hi',this.value)" style="width:86px;box-sizing:border-box;background:var(--card);border:1px solid ` + (a.hi && s && s.price >= a.hi ? "rgba(239,68,68,.6)" : "var(--border)") + ';color:var(--text);padding:4px 6px;border-radius:5px;font-size:11.5px;outline:none"><input type="number" step="any" value="' + (a.lo || "") + `" placeholder="下限" onchange="setAlert('` + Ln(i) + `','lo',this.value)" style="width:86px;box-sizing:border-box;background:var(--card);border:1px solid ` + (a.lo && s && s.price <= a.lo ? "rgba(34,197,94,.6)" : "var(--border)") + `;color:var(--text);padding:4px 6px;border-radius:5px;font-size:11.5px;outline:none"><span onclick="removeAlert('` + Ln(i) + `')" title="删除提醒" style="width:24px;text-align:center;cursor:pointer;color:var(--muted)" onmouseover="this.style.color='#f04438'" onmouseout="this.style.color='#8b93a3'">&#10005;</span></div>`;
+      var p = s && s.price ? s.price.toFixed(2) : "--", f = It(r[i] || i);
+      o += '<div style="display:flex;align-items:center;gap:6px;padding:6px 2px;border-bottom:1px solid var(--border-soft)"><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + f + ' <span style="color:var(--muted);font-size:10px">' + It(i) + '</span> <b style="color:var(--text);font-variant-numeric:tabular-nums">' + p + '</b></span><input type="number" step="any" value="' + (a.hi || "") + `" placeholder="上限" onchange="setAlert('` + zn(i) + `','hi',this.value)" style="width:86px;box-sizing:border-box;background:var(--card);border:1px solid ` + (a.hi && s && s.price >= a.hi ? "rgba(239,68,68,.6)" : "var(--border)") + ';color:var(--text);padding:4px 6px;border-radius:5px;font-size:11.5px;outline:none"><input type="number" step="any" value="' + (a.lo || "") + `" placeholder="下限" onchange="setAlert('` + zn(i) + `','lo',this.value)" style="width:86px;box-sizing:border-box;background:var(--card);border:1px solid ` + (a.lo && s && s.price <= a.lo ? "rgba(34,197,94,.6)" : "var(--border)") + `;color:var(--text);padding:4px 6px;border-radius:5px;font-size:11.5px;outline:none"><span onclick="removeAlert('` + zn(i) + `')" title="删除提醒" style="width:24px;text-align:center;cursor:pointer;color:var(--muted)" onmouseover="this.style.color='#f04438'" onmouseout="this.style.color='#8b93a3'">&#10005;</span></div>`;
     }), e.innerHTML = o;
   }
 }
-function s0() {
+function u0() {
   var e = Qr();
   if (Object.keys(e).length) {
-    var t = o0(), n = [];
+    var t = i0(), n = [];
     xe.forEach(function(r) {
       var l = e[r._fc];
       !l || !r.price || (l.hi && r.price >= l.hi ? t[r._fc] !== "hi" && (t[r._fc] = "hi", n.push(r._fc + " 触及上限 " + l.hi + "（现价 " + r.price + "）")) : t[r._fc] === "hi" && r.price < l.hi && delete t[r._fc], l.lo && r.price <= l.lo ? t[r._fc] !== "lo" && (t[r._fc] = "lo", n.push(r._fc + " 跌破下限 " + l.lo + "（现价 " + r.price + "）")) : t[r._fc] === "lo" && r.price > l.lo && delete t[r._fc]);
-    }), localStorage.setItem("priceAlertsFired", JSON.stringify(t)), n.length && u0(n);
+    }), localStorage.setItem("priceAlertsFired", JSON.stringify(t)), n.length && c0(n);
   }
 }
 var td = null;
-function u0(e) {
+function c0(e) {
   var t = document.getElementById("alertBanner");
   t || (t = document.createElement("div"), t.id = "alertBanner", t.onclick = function() {
     t.style.display = "none";
@@ -8486,25 +8537,25 @@ function u0(e) {
     }
   });
 }
-bc();
+Fc();
 Pa();
 var Ql = null;
-function Lo() {
-  if (Ql && clearTimeout(Ql), Vo()) {
-    Ql = setTimeout(Lo, 2e3);
+function zo() {
+  if (Ql && clearTimeout(Ql), Qo()) {
+    Ql = setTimeout(zo, 2e3);
     return;
   }
   if (!Lt()) {
-    Ql = setTimeout(Lo, 6e4);
+    Ql = setTimeout(zo, 6e4);
     return;
   }
   Ql = setTimeout(function() {
     Pc();
   }, 3e3 + Math.floor(Math.random() * 2001));
 }
-var gr = null, be = null;
+var gr = null, Fe = null;
 function Cr(e) {
-  (be || document.body).appendChild(e);
+  (Fe || document.body).appendChild(e);
 }
 function Gr(e) {
   for (var t = {}, n = 0; n < e.length; n++)
@@ -8527,7 +8578,7 @@ function bg() {
     function u(h) {
       return String(typeof h == "string" ? h : h && (h.symbol || h.code) || "").toUpperCase();
     }
-    function d(h) {
+    function p(h) {
       if (h && typeof h == "object") {
         if (Array.isArray(h.group_ids)) return h.group_ids.map(function(g) {
           return String(g);
@@ -8545,21 +8596,21 @@ function bg() {
     var c = [];
     i.forEach(function(h) {
       var g = u(h);
-      !g || c.indexOf(g) >= 0 || (c.push(g), d(h).forEach(function(m) {
-        var x = f[m];
-        x && x.codes.indexOf(g) < 0 && x.codes.push(g);
+      !g || c.indexOf(g) >= 0 || (c.push(g), p(h).forEach(function(m) {
+        var w = f[m];
+        w && w.codes.indexOf(g) < 0 && w.codes.push(g);
       }));
-    }), c.length && (Mo = c), Nn = a, Pe && !Er(Pe) && (Pe = null);
+    }), c.length && (Io = c), Ln = a, Pe && !Er(Pe) && (Pe = null);
   });
 }
 function Xr() {
   return bg().then(function() {
-    Uo(), dn();
+    $o(), dn();
   });
 }
-var pi = null;
-function Fg() {
-  if (pi) return pi;
+var hi = null;
+function Ng() {
+  if (hi) return hi;
   var e = {}, t = {}, n = !1;
   try {
     for (var r = 0; r < document.styleSheets.length; r++) {
@@ -8575,8 +8626,8 @@ function Fg() {
           if (!(!i.selectorText || !i.style)) {
             var a = i.selectorText, s = a === "html.dark" || a === ".dark" || a === "html.dark:root", u = a === ":root" || a === "html" || a === ":root:root" || a === "html:root";
             if (!(!s && !u))
-              for (var d = 0; d < i.style.length; d++) {
-                var f = i.style[d];
+              for (var p = 0; p < i.style.length; p++) {
+                var f = i.style[p];
                 f.charCodeAt(0) !== 45 || f.charCodeAt(1) !== 45 || (s ? (t[f] = i.style.getPropertyValue(f).trim(), n = !0) : e[f] = i.style.getPropertyValue(f).trim());
               }
           }
@@ -8584,29 +8635,29 @@ function Fg() {
     }
   } catch {
   }
-  return n && (pi = { light: e, dark: t }), pi;
+  return n && (hi = { light: e, dark: t }), hi;
 }
-function Ng() {
-  if (be) {
-    var e = Fg(), t = e ? Cc() === "light" ? e.light : e.dark : null, n = [["--base", "--bg"], ["--surface", "--card"], ["--border", "--border"], ["--fg-primary", "--text"], ["--fg-muted", "--muted"], ["--bull", "--up"], ["--bear", "--down"]];
+function Lg() {
+  if (Fe) {
+    var e = Ng(), t = e ? Cc() === "light" ? e.light : e.dark : null, n = [["--base", "--bg"], ["--surface", "--card"], ["--border", "--border"], ["--fg-primary", "--text"], ["--fg-muted", "--muted"], ["--bull", "--up"], ["--bear", "--down"]];
     if (t && t["--base"]) {
       for (var r = 0; r < n.length; r++) {
         var l = t[n[r][0]];
-        l && be.style.setProperty(n[r][1], "hsl(" + l + ")");
+        l && Fe.style.setProperty(n[r][1], "hsl(" + l + ")");
       }
-      t["--fg-primary"] && be.style.setProperty("--hover", "hsl(" + t["--fg-primary"] + " / 0.06)"), t["--border"] && be.style.setProperty("--border-soft", "hsl(" + t["--border"] + " / 0.55)");
+      t["--fg-primary"] && Fe.style.setProperty("--hover", "hsl(" + t["--fg-primary"] + " / 0.06)"), t["--border"] && Fe.style.setProperty("--border-soft", "hsl(" + t["--border"] + " / 0.55)");
     } else
-      for (var o = ["--bg", "--card", "--border", "--text", "--muted", "--up", "--down", "--hover", "--border-soft"], i = 0; i < o.length; i++) be.style.removeProperty(o[i]);
+      for (var o = ["--bg", "--card", "--border", "--text", "--muted", "--up", "--down", "--hover", "--border-soft"], i = 0; i < o.length; i++) Fe.style.removeProperty(o[i]);
   }
 }
 var Lr = null;
-function Lg(e) {
-  c0();
+function zg(e) {
+  f0();
   var t = function() {
     Lr = null;
     var n = document.getElementById("klineModal");
-    if (!(!n || n.style.display !== "flex" || e !== Dn)) {
-      if (Vo()) {
+    if (!(!n || n.style.display !== "flex" || e !== Bn)) {
+      if (Qo()) {
         Lr = setTimeout(t, 3e4);
         return;
       }
@@ -8615,34 +8666,34 @@ function Lg(e) {
   };
   Lr = setTimeout(t, Lt() ? 6e5 : 36e5);
 }
-function c0() {
+function f0() {
   Lr && (clearTimeout(Lr), Lr = null);
 }
-var Ni = null;
-function zg(e) {
-  Ni = e;
+var Li = null;
+function Dg(e) {
+  Li = e;
 }
-function Vo() {
+function Qo() {
   try {
     if (document.hidden) return !0;
   } catch {
   }
   try {
-    if (Ni && (Ni.offsetWidth === 0 || Ni.offsetHeight === 0)) return !0;
+    if (Li && (Li.offsetWidth === 0 || Li.offsetHeight === 0)) return !0;
   } catch {
   }
-  if (!be) return !0;
+  if (!Fe) return !0;
   try {
-    return be.getBoundingClientRect().width < 2;
+    return Fe.getBoundingClientRect().width < 2;
   } catch {
     return !0;
   }
 }
-var Dg = [
+var Bg = [
   ["getPriceAlerts", Qr],
   ["saveAlerts", cc],
-  ["exportWatchlist", Wv],
-  ["importWatchlistFile", Uv],
+  ["exportWatchlist", Uv],
+  ["importWatchlistFile", $v],
   ["dataDateStr", fc],
   ["updTradeStatus", dc],
   ["isTradingTime", Lt],
@@ -8650,169 +8701,169 @@ var Dg = [
   ["isNoFlow", kr],
   ["isEtfCode", pc],
   ["formatMoneyUnit", Ca],
-  ["saveSessionItem", Hn],
+  ["saveSessionItem", Sn],
   ["getSessionItem", _a],
   ["themeCardBg", Sr],
   ["setupHdCanvas", Un],
   ["getList", $n],
-  ["saveList", Qv],
+  ["saveList", Yv],
   ["normalizeCode", wl],
   ["boardTagHtml", hc],
   ["toTQ", zl],
-  ["parseQuoteText", Ho],
+  ["parseQuoteText", Ko],
   ["fetchQuotes", Th],
   ["fetchMarketIndices", Ch],
   ["renderIndexBubbles", tu],
-  ["openIndexModal", Yv],
-  ["emJsonp", Ko],
+  ["openIndexModal", Gv],
+  ["emJsonp", Wo],
   ["parseTxMinuteResp", nu],
   ["fetchIntraday", mc],
   ["fetch5DayTrends", _h],
   ["fetchEastmoney5DayTrends", Mh],
   ["fetchIntradayFundFlow", vc],
-  ["fetchRemoteIntradayFundFlow", Ih],
-  ["fetchDailyFundFlow", Ph],
+  ["fetchRemoteIntradayFundFlow", Ph],
+  ["fetchDailyFundFlow", Fh],
   ["fetchRemoteDailyFundFlow", bh],
-  ["fetchEMIndexKline", Fh],
+  ["fetchEMIndexKline", Nh],
   ["fetchEMStockKline", gc],
   ["fetchKlineProxy", yc],
-  ["fetchKline", Wo],
-  ["enrichMultiDayData", Nh],
-  ["toggleDir", Xv],
+  ["fetchKline", Uo],
+  ["enrichMultiDayData", Lh],
+  ["toggleDir", Jv],
   ["renderToggles", xc],
-  ["toggleCol", Jv],
-  ["toggleColDD", Zv],
-  ["closeColDD", ra],
-  ["fmt", Lh],
-  ["getDir", zh],
-  ["sortedData", Dh],
-  ["buildGridCSS", Bh],
+  ["toggleCol", Zv],
+  ["toggleColDD", qv],
+  ["closeColDD", la],
+  ["fmt", zh],
+  ["getDir", Dh],
+  ["sortedData", Bh],
+  ["buildGridCSS", Rh],
   ["render", dn],
-  ["doSort", qv],
-  ["loadGroups", eg],
-  ["saveGroups", tg],
+  ["doSort", eg],
+  ["loadGroups", tg],
+  ["saveGroups", ng],
   ["tspGroupWrites", wc],
   ["tspGroupId", Dl],
   ["escHtml", It],
-  ["escJs", Ln],
+  ["escJs", zn],
   ["groupByName", Er],
-  ["renderGroupBar", Uo],
+  ["renderGroupBar", $o],
   ["updateTableH", kc],
-  ["selectGroup", Rh],
-  ["createGroup", ng],
-  ["renameGroup", rg],
-  ["deleteGroup", lg],
-  ["openBatchAddDialog", og],
-  ["closeBatchAdd", la],
-  ["batchToggleAll", ig],
-  ["batchUpdateCount", Ah],
-  ["batchAddConfirm", ag],
-  ["loadSpark", Oh],
-  ["drawSpark", jh],
+  ["selectGroup", Ah],
+  ["createGroup", rg],
+  ["renameGroup", lg],
+  ["deleteGroup", og],
+  ["openBatchAddDialog", ig],
+  ["closeBatchAdd", oa],
+  ["batchToggleAll", ag],
+  ["batchUpdateCount", Oh],
+  ["batchAddConfirm", sg],
+  ["loadSpark", jh],
+  ["drawSpark", Hh],
   ["loadKlineThumb", Sc],
   ["drawKlineThumb", iu],
-  ["formatFlowMoney", zn],
-  ["toggleFlowLine", Hh],
+  ["formatFlowMoney", Dn],
+  ["toggleFlowLine", Kh],
   ["updateHeaderFlowValues", Pl],
-  ["getMinuteIndex", oa],
+  ["getMinuteIndex", uo],
   ["refreshSparkData", ia],
-  ["retrySparkFlow", Kh],
+  ["retrySparkFlow", Wh],
   ["bringModalFront", Tr],
   ["openSparkModal", Ma],
   ["closeSparkModal", su],
-  ["onSparkHover", Wh],
+  ["onSparkHover", Uh],
   ["drawBigSpark", pn],
-  ["toggle5dVolume", ug],
+  ["toggle5dVolume", cg],
   ["update5dVolBtn", Tc],
   ["refresh5DayData", uu],
-  ["open5DayModal", cg],
-  ["parseAndPrepare5DayData", Uh],
-  ["close5DayModal", $h],
-  ["on5DayHover", Mi],
+  ["open5DayModal", fg],
+  ["parseAndPrepare5DayData", $h],
+  ["close5DayModal", Vh],
+  ["on5DayHover", Ii],
   ["draw5DayChart", xn],
-  ["syncKlineBtnState", Ii],
-  ["openKlineModal", Vh],
+  ["syncKlineBtnState", Pi],
+  ["openKlineModal", Qh],
   ["loadKlineData", Ia],
   ["closeKlineModal", cu],
-  ["loadKlineBoards", Qh],
-  ["loadKlineEvents", fg],
-  ["openSettingsModal", dg],
-  ["closeSettingsModal", pg],
-  ["saveProxyBase", hg],
-  ["saveFuyaoKey", mg],
-  ["applyAutoScale", Yh],
-  ["toggleAutoScale", vg],
-  ["getThemeMode", $o],
+  ["loadKlineBoards", Yh],
+  ["loadKlineEvents", dg],
+  ["openSettingsModal", pg],
+  ["closeSettingsModal", hg],
+  ["saveProxyBase", mg],
+  ["saveFuyaoKey", vg],
+  ["applyAutoScale", Gh],
+  ["toggleAutoScale", gg],
+  ["getThemeMode", Vo],
   ["resolvedTheme", Cc],
   ["applyTheme", Pa],
-  ["setThemeMode", Xh],
-  ["cycleTheme", gg],
-  ["redrawForScaleChange", yg],
-  ["toggleWatch", xg],
+  ["setThemeMode", Jh],
+  ["cycleTheme", yg],
+  ["redrawForScaleChange", xg],
+  ["toggleWatch", wg],
   ["removeSparkUnderlay", _c],
-  ["sparkFreezeUnderlay", Zh],
-  ["closeEtfHoldPop", ba],
-  ["sparkNameClick", kg],
-  ["ehSortBy", Sg],
+  ["sparkFreezeUnderlay", qh],
+  ["closeEtfHoldPop", Fa],
+  ["sparkNameClick", Sg],
+  ["ehSortBy", Eg],
   ["ehArrow", el],
-  ["ehHeaderHtml", qh],
+  ["ehHeaderHtml", e0],
   ["renderEtfHoldRows", kl],
-  ["applyEtfQuotes", e0],
+  ["applyEtfQuotes", t0],
   ["openEtfHoldPop", Mc],
-  ["setKlineZoom", t0],
-  ["calcMA", Pi],
+  ["setKlineZoom", n0],
+  ["calcMA", Fi],
   ["klineCandleAreaW", Ic],
-  ["initChipDist", n0],
-  ["computeChipDist", r0],
+  ["initChipDist", r0],
+  ["computeChipDist", l0],
   ["onKlineHover", du],
   ["drawKlineChart", Zt],
-  ["togglePin", Eg],
-  ["addStock", Tg],
+  ["togglePin", Tg],
+  ["addStock", Cg],
   ["showFetchError", pu],
   ["loadData", Pc],
-  ["openNewsModal", _g],
+  ["openNewsModal", Mg],
   ["renderNewsBody", Ir],
-  ["closeNewsModal", l0],
-  ["getAlertFired", o0],
-  ["requestNotifyPermission", i0],
-  ["updateAlertBadge", bc],
-  ["setAlert", Mg],
-  ["removeAlert", Ig],
-  ["openAlertModal", Pg],
-  ["closeAlertModal", a0],
-  ["renderAlertRows", Fc],
-  ["checkPriceAlerts", s0],
-  ["fireAlertBanner", u0],
-  ["scheduleNextRefresh", Lo]
-], Nc = "--card:var(--tf-surface,#1a2029);--border:var(--mf-border,rgba(255,255,255,.10));--text:var(--tf-fg,#e6eaf1);--muted:var(--tf-muted,#8b93a3);--onchip:#fff;--up:#ef4444;--down:#22c55e;--accent:#8b5cf6", Bg = "#klineModal .kline-btn,#modal5d .kline-btn{background:rgba(255,255,255,.08);color:#8b93a3;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:2px 8px;font-size:.72em;cursor:pointer;transition:.15s}#klineModal .kline-btn:hover,#klineModal .kline-btn.active,#modal5d .kline-btn.active{background:#f04438;color:#fff;border-color:#f04438}";
-function f0() {
+  ["closeNewsModal", o0],
+  ["getAlertFired", i0],
+  ["requestNotifyPermission", a0],
+  ["updateAlertBadge", Fc],
+  ["setAlert", Ig],
+  ["removeAlert", Pg],
+  ["openAlertModal", Fg],
+  ["closeAlertModal", s0],
+  ["renderAlertRows", bc],
+  ["checkPriceAlerts", u0],
+  ["fireAlertBanner", c0],
+  ["scheduleNextRefresh", zo]
+], Nc = "--card:var(--tf-surface,#1a2029);--border:var(--mf-border,rgba(255,255,255,.10));--text:var(--tf-fg,#e6eaf1);--muted:var(--tf-muted,#8b93a3);--onchip:#fff;--up:#ef4444;--down:#22c55e;--accent:#8b5cf6", Rg = "#klineModal .kline-btn,#modal5d .kline-btn{background:rgba(255,255,255,.08);color:#8b93a3;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:2px 8px;font-size:.72em;cursor:pointer;transition:.15s}#klineModal .kline-btn:hover,#klineModal .kline-btn.active,#modal5d .kline-btn.active{background:#f04438;color:#fff;border-color:#f04438}";
+function d0() {
   try {
     if (!document.getElementById("wl-charts-style")) {
       var e = document.createElement("style");
-      e.id = "wl-charts-style", e.textContent = Bg, document.head.appendChild(e);
+      e.id = "wl-charts-style", e.textContent = Rg, document.head.appendChild(e);
     }
   } catch {
   }
   try {
-    be = document.body;
+    Fe = document.body;
   } catch {
   }
   try {
     var t = { closeSparkModal: 1, toggleFlowLine: 1, retrySparkFlow: 1, sparkNameClick: 1, setKlineZoom: 1, closeKlineModal: 1 };
-    Dg.forEach(function(n) {
+    Bg.forEach(function(n) {
       t[n[0]] && (window[n[0]] = n[1]);
     });
   } catch {
   }
 }
-const zo = (() => {
+const Do = (() => {
   try {
     const e = localStorage.getItem("moneyflow.api");
     if (e) return e.replace(/\/+$/, "");
   } catch {
   }
   return location.protocol + "//" + (location.hostname || "127.0.0.1") + ":8911";
-})(), Rg = 12, nd = [
+})(), Ag = 12, nd = [
   "#ef4444",
   "#38bdf8",
   "#facc15",
@@ -8825,7 +8876,7 @@ const zo = (() => {
   "#e879f9",
   "#a3e635",
   "#60a5fa"
-], d0 = {
+], p0 = {
   bg: "#0f1319",
   card: "#1a2029",
   text: "#e6eaf1",
@@ -8845,7 +8896,7 @@ const zo = (() => {
   tipShadow: "0 8px 24px rgba(0,0,0,.5)",
   up: "#ef4444",
   down: "#22c55e"
-}, p0 = {
+}, h0 = {
   bg: "#f3f5f8",
   card: "#ffffff",
   text: "#1f2733",
@@ -8866,8 +8917,8 @@ const zo = (() => {
   up: "#ef4444",
   down: "#22c55e"
 };
-function Ag(e, t) {
-  const n = e ? d0 : p0;
+function Og(e, t) {
+  const n = e ? p0 : h0;
   if (!t) return n;
   try {
     const r = getComputedStyle(t), l = (o, i) => r.getPropertyValue(o).trim() || i;
@@ -8883,7 +8934,7 @@ function Ag(e, t) {
     return n;
   }
 }
-function Og(e) {
+function jg(e) {
   let t = 0, n = 0, r = 0;
   const l = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e.trim());
   if (l) {
@@ -8918,7 +8969,7 @@ function rd() {
   const n = e.getHours() * 60 + e.getMinutes();
   return n >= 555 && n <= 690 || n >= 780 && n <= 905;
 }
-function jg(e) {
+function Hg(e) {
   return !(document.hidden || e && (e.offsetWidth === 0 || e.offsetHeight === 0));
 }
 function Lc(e) {
@@ -8929,7 +8980,7 @@ function Lc(e) {
 function ld(e) {
   return e == null || isNaN(e) ? "--" : (e >= 0 ? "+" : "") + e.toFixed(2) + "%";
 }
-function Hg(e) {
+function Kg(e) {
   return e == null || isNaN(e) ? "--" : e.toFixed(2);
 }
 function od() {
@@ -8940,44 +8991,44 @@ function os(e) {
   const t = new Date(e * 1e3), n = (r) => (r < 10 ? "0" : "") + r;
   return n(t.getHours()) + ":" + n(t.getMinutes());
 }
-function h0(e, t, n) {
+function m0(e, t, n) {
   const r = t - e || 1, l = r / n, o = Math.pow(10, Math.floor(Math.log(l) / Math.LN10)), i = l / o, a = (i < 1.5 ? 1 : i < 3 ? 2 : i < 7 ? 5 : 10) * o, s = Math.floor(e / a) * a, u = [];
-  for (let d = s; d <= t + a * 1e-3; d += a) u.push(d);
+  for (let p = s; p <= t + a * 1e-3; p += a) u.push(p);
   return u;
 }
-function m0(e) {
+function v0(e) {
   if (!/^\d{6}$/.test(e)) return e;
   if (e.startsWith("920")) return e + ".BJ";
   const t = e[0];
   return t === "6" || t === "9" || t === "5" ? e + ".SH" : t === "4" || t === "8" ? e + ".BJ" : e + ".SZ";
 }
-function Kg(e) {
+function Wg(e) {
   if (!/^\d{6}$/.test(e)) return e;
   const t = e[0];
   return t === "6" || t === "9" || t === "5" ? "sh" + e : t === "4" || t === "8" ? "bj" + e : "sz" + e;
 }
-async function Wg(e) {
+async function Ug(e) {
   let t = 0, n = 0;
   try {
-    const r = await fetch(zo + "/astock/tencent_quote?list=" + Kg(e.code), { cache: "no-cache" }).then((o) => o.json()), l = Ho(r && r.raw || "")[0];
+    const r = await fetch(Do + "/astock/tencent_quote?list=" + Wg(e.code), { cache: "no-cache" }).then((o) => o.json()), l = Ko(r && r.raw || "")[0];
     l && (t = l.float_mcap_yi || 0, n = l.mcap_yi || 0);
   } catch {
   }
   try {
-    Vh(m0(e.code), e.name, t, n);
+    Qh(v0(e.code), e.name, t, n);
   } catch (r) {
     console.error("打开日K失败", r);
   }
 }
-function Ug(e) {
+function $g(e) {
   const t = e.price && e.pct != null ? e.price / (1 + e.pct / 100) : 0;
   try {
-    Ma(m0(e.code), e.name, t);
+    Ma(v0(e.code), e.name, t);
   } catch (n) {
     console.error("打开分时失败", n);
   }
 }
-function $g(e) {
+function Vg(e) {
   if (!/^\d{6}$/.test(e)) return e;
   const t = e[0];
   let n;
@@ -8992,7 +9043,7 @@ function id(e) {
 }
 function is(e, t) {
   if (t === "stock") {
-    const n = $g(e.code);
+    const n = Vg(e.code);
     try {
       localStorage.setItem("last_stock:stock-analysis", JSON.stringify({ symbol: n, name: e.name }));
     } catch {
@@ -9002,7 +9053,7 @@ function is(e, t) {
   }
   id(t === "industry" ? "/industry-analysis" : "/concept-analysis");
 }
-function hi(e, t, n = "f62") {
+function mi(e, t, n = "f62") {
   const r = {
     stock: "m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23",
     industry: "m%3A90%2Bt%3A2",
@@ -9012,7 +9063,7 @@ function hi(e, t, n = "f62") {
     const a = "cbMF" + Date.now() + Math.floor(Math.random() * 1e4), s = document.createElement("script");
     s.referrerPolicy = "no-referrer", s.id = a;
     let u = !1;
-    const d = () => {
+    const p = () => {
       clearTimeout(f);
       const c = document.getElementById(a);
       c && c.remove();
@@ -9021,11 +9072,11 @@ function hi(e, t, n = "f62") {
       } catch {
       }
     }, f = setTimeout(() => {
-      u || (u = !0, d(), i(new Error("push2test 超时")));
+      u || (u = !0, p(), i(new Error("push2test 超时")));
     }, 1e4);
     window[a] = (c) => {
       if (u) return;
-      u = !0, d();
+      u = !0, p();
       const h = c && c.data || {}, g = (h.diff || []).map((m) => ({
         code: String(m.f12 || ""),
         name: String(m.f14 || ""),
@@ -9037,14 +9088,14 @@ function hi(e, t, n = "f62") {
       })).filter((m) => m.code);
       o({ total: h.total || g.length, rows: g, ts: Math.floor(Date.now() / 1e3), metric: n });
     }, s.onerror = () => {
-      u || (u = !0, d(), i(new Error("push2test 网络不可达")));
+      u || (u = !0, p(), i(new Error("push2test 网络不可达")));
     }, s.src = "https://push2test.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=" + t + "&np=1&fltt=2&invt=2&fid=" + n + "&fs=" + r[e] + "&fields=f12,f14,f2,f3,f62,f184,f164,f174&ut=" + l + "&cb=" + a + "&_=" + Date.now(), document.body.appendChild(s);
   });
 }
 async function qr(e, t = 12e3) {
   const n = new AbortController(), r = setTimeout(() => n.abort(), t);
   try {
-    const l = await fetch(zo + e, { signal: n.signal, cache: "no-store" });
+    const l = await fetch(Do + e, { signal: n.signal, cache: "no-store" });
     if (l.status === 502) {
       const o = await l.json().catch(() => ({}));
       throw new Error(o.error || "上游不可达");
@@ -9052,12 +9103,12 @@ async function qr(e, t = 12e3) {
     if (!l.ok) throw new Error("HTTP " + l.status);
     return await l.json();
   } catch (l) {
-    throw (l == null ? void 0 : l.name) === "AbortError" || /Failed to fetch|NetworkError/i.test(String(l == null ? void 0 : l.message)) ? new Error("数据代理未启动 (" + zo + ")") : l;
+    throw (l == null ? void 0 : l.name) === "AbortError" || /Failed to fetch|NetworkError/i.test(String(l == null ? void 0 : l.message)) ? new Error("数据代理未启动 (" + Do + ")") : l;
   } finally {
     clearTimeout(r);
   }
 }
-function Vg(e) {
+function Qg(e) {
   const t = new Date(e * 1e3 + 288e5), n = t.getUTCHours() * 60 + t.getUTCMinutes();
   return n <= 570 ? 0 : n <= 690 ? n - 570 : n <= 779 ? 119 : n <= 900 ? 120 + (n - 780) : 239;
 }
@@ -9071,50 +9122,50 @@ function as(e = /* @__PURE__ */ new Date()) {
   return `${r.getFullYear()}-${l(r.getMonth() + 1)}-${l(r.getDate())}`;
 }
 const ad = 96;
-function Qg(e) {
-  const { samples: t, selKeys: n, colors: r, names: l, emptyHint: o, pal: i } = e, a = X.useRef(null), s = X.useRef(null), u = X.useRef(null), d = X.useRef(null), f = X.useRef(-1), c = X.useRef([]), h = X.useRef(null), g = X.useRef(null);
+function Yg(e) {
+  const { samples: t, selKeys: n, colors: r, names: l, emptyHint: o, pal: i } = e, a = X.useRef(null), s = X.useRef(null), u = X.useRef(null), p = X.useRef(null), f = X.useRef(-1), c = X.useRef([]), h = X.useRef(null), g = X.useRef(null);
   return h.current = e.onToggle || null, X.useEffect(() => {
-    const m = s.current, x = u.current;
+    const m = s.current, w = u.current;
     function v() {
       const S = [];
       for (const T of n) {
         const _ = [];
-        for (const F of t) {
-          const I = F.data[T];
-          I != null && !isNaN(I) && _.push({ t: F.t, v: I });
+        for (const b of t) {
+          const I = b.data[T];
+          I != null && !isNaN(I) && _.push({ t: b.t, v: I });
         }
         _.length && S.push({ code: T, name: l[T] || T, color: r[T] || "#94a3b8", pts: _ });
       }
       return S;
     }
-    function p() {
+    function d() {
       const S = s.current;
       if (!S) return;
-      const T = S.getBoundingClientRect(), _ = window.devicePixelRatio || 1, F = T.width > 0 ? T.width : 860, I = T.height > 0 ? T.height : 420;
-      S.width = Math.round(F * _), S.height = Math.round(I * _);
+      const T = S.getBoundingClientRect(), _ = window.devicePixelRatio || 1, b = T.width > 0 ? T.width : 860, I = T.height > 0 ? T.height : 420;
+      S.width = Math.round(b * _), S.height = Math.round(I * _);
       const k = S.getContext("2d");
-      k.setTransform(_, 0, 0, _, 0, 0), k.fillStyle = i.card, k.fillRect(0, 0, F, I);
+      k.setTransform(_, 0, 0, _, 0, 0), k.fillStyle = i.card, k.fillRect(0, 0, b, I);
       const P = v();
       if (!P.length) {
-        k.fillStyle = i.muted, k.font = "13px sans-serif", k.textAlign = "center", k.textBaseline = "middle", k.fillText(o, F / 2, I / 2), d.current = null;
+        k.fillStyle = i.muted, k.font = "13px sans-serif", k.textAlign = "center", k.textBaseline = "middle", k.fillText(o, b / 2, I / 2), p.current = null;
         return;
       }
-      let b = 1 / 0, ue = -1 / 0, H = 1 / 0, N = -1 / 0;
+      let F = 1 / 0, ue = -1 / 0, H = 1 / 0, N = -1 / 0;
       P.forEach((q) => q.pts.forEach((K) => {
-        K.t < b && (b = K.t), K.t > ue && (ue = K.t), K.v < H && (H = K.v), K.v > N && (N = K.v);
+        K.t < F && (F = K.t), K.t > ue && (ue = K.t), K.v < H && (H = K.v), K.v > N && (N = K.v);
       }));
-      const te = ue - b < 60, L = ad, M = 64, R = 16 + L, B = 16, W = 28, fe = F - M - R, Q = I - B - W;
+      const ne = ue - F < 60, L = ad, M = 64, R = 16 + L, B = 16, W = 28, fe = b - M - R, Q = I - B - W;
       isFinite(H) || (H = -1e8, N = 1e8), H === N && (H -= 1e8, N += 1e8);
       const Y = (N - H) * 0.08;
       H -= Y, N += Y;
-      const ne = (q) => te ? M + fe * 0.5 : M + Vg(q) / 239 * fe, $ = (q) => B + (N - q) / (N - H) * Q, se = h0(H, N, 5), Ne = se.length > 1 ? se[1] - se[0] : 1e8;
+      const re = (q) => ne ? M + fe * 0.5 : M + Qg(q) / 239 * fe, $ = (q) => B + (N - q) / (N - H) * Q, se = m0(H, N, 5), Ne = se.length > 1 ? se[1] - se[0] : 1e8;
       k.font = "11px sans-serif", k.textAlign = "right", k.textBaseline = "middle", se.forEach((q) => {
         const K = $(q);
-        k.strokeStyle = i.grid, k.beginPath(), k.moveTo(M, K), k.lineTo(F - R, K), k.stroke(), k.fillStyle = i.muted, k.fillText((q / 1e8).toFixed(Ne / 1e8 >= 1 ? 1 : 2), M - 8, K);
-      }), H < 0 && N > 0 && (k.save(), k.setLineDash([4, 4]), k.strokeStyle = i.axisLine, k.beginPath(), k.moveTo(M, $(0)), k.lineTo(F - R, $(0)), k.stroke(), k.restore());
+        k.strokeStyle = i.grid, k.beginPath(), k.moveTo(M, K), k.lineTo(b - R, K), k.stroke(), k.fillStyle = i.muted, k.fillText((q / 1e8).toFixed(Ne / 1e8 >= 1 ? 1 : 2), M - 8, K);
+      }), H < 0 && N > 0 && (k.save(), k.setLineDash([4, 4]), k.strokeStyle = i.axisLine, k.beginPath(), k.moveTo(M, $(0)), k.lineTo(b - R, $(0)), k.stroke(), k.restore());
       const Ce = f.current, ve = Ce >= 0 && P[0] && P[0].pts[Ce] ? P[0].pts[Ce].t : null;
-      if (te)
-        k.fillStyle = i.muted, k.font = "12px sans-serif", k.textAlign = "center", k.textBaseline = "top", k.fillText("交易时段每 30s 采样积累曲线 · 当前 " + os(b) + " 快照", F / 2, B + 4), k.fillText(os(b), ne(b), I - W + 8);
+      if (ne)
+        k.fillStyle = i.muted, k.font = "12px sans-serif", k.textAlign = "center", k.textBaseline = "top", k.fillText("交易时段每 30s 采样积累曲线 · 当前 " + os(F) + " 快照", b / 2, B + 4), k.fillText(os(F), re(F), I - W + 8);
       else {
         k.textAlign = "center", k.textBaseline = "top", [
           [0, "09:30"],
@@ -9132,37 +9183,37 @@ function Qg(e) {
           if (V === 0)
             Oe = "left", je = M - 2;
           else if (V === 239)
-            Oe = "right", je = F - R + 2;
-          else if (Ae < M + 16 || Ae > F - R - 16) return;
+            Oe = "right", je = b - R + 2;
+          else if (Ae < M + 16 || Ae > b - R - 16) return;
           k.fillStyle = i.muted, k.textAlign = Oe, k.fillText(ee, je, I - W + 8), k.strokeStyle = i.gridSoft, k.beginPath(), k.moveTo(Ae, B), k.lineTo(Ae, I - W), k.stroke();
         }), k.textAlign = "center", c.current = [];
         const K = [];
         P.forEach((V) => {
           const ee = V.pts[V.pts.length - 1];
-          K.push({ code: V.code, name: V.name, color: V.color, v: ee.v, ex: ne(ee.t), ey: $(ee.v) });
+          K.push({ code: V.code, name: V.name, color: V.color, v: ee.v, ex: re(ee.t), ey: $(ee.v) });
         });
-        const J = K.filter((V) => V.v >= 0).sort((V, ee) => ee.v - V.v).slice(0, 10).sort((V, ee) => V.ey - ee.ey), ge = K.filter((V) => V.v < 0).sort((V, ee) => V.v - ee.v).slice(0, 10).sort((V, ee) => V.ey - ee.ey), we = F - L + 8, Le = (V, ee, Ae) => {
+        const J = K.filter((V) => V.v >= 0).sort((V, ee) => ee.v - V.v).slice(0, 10).sort((V, ee) => V.ey - ee.ey), ge = K.filter((V) => V.v < 0).sort((V, ee) => V.v - ee.v).slice(0, 10).sort((V, ee) => V.ey - ee.ey), we = b - L + 8, Le = (V, ee, Ae) => {
           const Oe = V.length;
           if (!Oe) return;
           const je = Math.max(7.5, Math.min(8.5, (Ae - ee) / Oe - 3));
           V.forEach((Ve, We) => {
-            const ke = ee + (Ae - ee) * (Oe === 1 ? 0.5 : (We + 0.5) / Oe), at = g.current === Ve.code, He = g.current != null && !at;
-            k.strokeStyle = Ve.color, k.fillStyle = Ve.color, k.globalAlpha = at ? 1 : He ? 0.3 : 0.4, k.lineWidth = 1, k.beginPath(), k.moveTo(Math.min(Ve.ex + 4, we - 7), Ve.ey), k.lineTo(we - 5, ke), k.stroke();
+            const ke = ee + (Ae - ee) * (Oe === 1 ? 0.5 : (We + 0.5) / Oe), st = g.current === Ve.code, He = g.current != null && !st;
+            k.strokeStyle = Ve.color, k.fillStyle = Ve.color, k.globalAlpha = st ? 1 : He ? 0.3 : 0.4, k.lineWidth = 1, k.beginPath(), k.moveTo(Math.min(Ve.ex + 4, we - 7), Ve.ey), k.lineTo(we - 5, ke), k.stroke();
             const _e = Ve.v >= 0 ? "#f04438" : "#12b76a";
-            k.globalAlpha = He ? 0.3 : 1, k.beginPath(), k.arc(we - 3, ke, 2, 0, Math.PI * 2), k.fill(), k.font = (at ? "bold " : "") + je.toFixed(1) + "px sans-serif", k.textAlign = "left", k.textBaseline = "middle", k.fillStyle = "#ffffff", k.fillText("· " + Ve.name, we, ke);
+            k.globalAlpha = He ? 0.3 : 1, k.beginPath(), k.arc(we - 3, ke, 2, 0, Math.PI * 2), k.fill(), k.font = (st ? "bold " : "") + je.toFixed(1) + "px sans-serif", k.textAlign = "left", k.textBaseline = "middle", k.fillStyle = "#ffffff", k.fillText("· " + Ve.name, we, ke);
             const zt = k.measureText("· " + Ve.name).width;
             k.fillStyle = _e, He || (k.font = "bold " + je.toFixed(1) + "px sans-serif"), k.fillText((Ve.v >= 0 ? "+" : "") + (Ve.v / 1e8).toFixed(2) + "亿", we + zt + 3, ke), k.globalAlpha = 1, c.current.push({ code: Ve.code, x: we - 8, y: ke - 8, w: L - 12, h: 16 });
           });
         };
-        Le(J, B + 4, B + Q * 0.52), Le(ge, B + Q * 0.52 + 8, I - W - 2), ve != null && (k.save(), k.setLineDash([3, 3]), k.strokeStyle = i.hoverLine, k.beginPath(), k.moveTo(ne(ve), B), k.lineTo(ne(ve), I - W), k.stroke(), k.restore());
+        Le(J, B + 4, B + Q * 0.52), Le(ge, B + Q * 0.52 + 8, I - W - 2), ve != null && (k.save(), k.setLineDash([3, 3]), k.strokeStyle = i.hoverLine, k.beginPath(), k.moveTo(re(ve), B), k.lineTo(re(ve), I - W), k.stroke(), k.restore());
       }
       k.save(), k.beginPath(), k.rect(M, 0, fe, I - W), k.clip(), P.forEach((q) => {
         const K = g.current != null && g.current !== q.code;
-        if (k.globalAlpha = K ? 0.3 : 1, k.strokeStyle = q.color, k.fillStyle = q.color, k.lineWidth = g.current === q.code ? 2.5 : 1.2, te) {
+        if (k.globalAlpha = K ? 0.3 : 1, k.strokeStyle = q.color, k.fillStyle = q.color, k.lineWidth = g.current === q.code ? 2.5 : 1.2, ne) {
           const J = q.pts[q.pts.length - 1];
-          k.beginPath(), k.arc(ne(J.t), $(J.v), 3.5, 0, Math.PI * 2), k.fill();
+          k.beginPath(), k.arc(re(J.t), $(J.v), 3.5, 0, Math.PI * 2), k.fill();
         } else if (k.beginPath(), q.pts.forEach((J, ge) => {
-          const we = ne(J.t), Le = $(J.v);
+          const we = re(J.t), Le = $(J.v);
           ge === 0 ? k.moveTo(we, Le) : k.lineTo(we, Le);
         }), k.stroke(), ve != null) {
           let J = null, ge = 1 / 0;
@@ -9170,59 +9221,59 @@ function Qg(e) {
             const Le = Math.abs(we.t - ve);
             Le < ge && (ge = Le, J = we);
           }
-          J && (k.beginPath(), k.arc(ne(J.t), $(J.v), 3, 0, Math.PI * 2), k.fill());
+          J && (k.beginPath(), k.arc(re(J.t), $(J.v), 3, 0, Math.PI * 2), k.fill());
         }
         k.globalAlpha = 1;
-      }), k.restore(), d.current = { vis: P, X: ne, single: te };
+      }), k.restore(), p.current = { vis: P, X: re, single: ne };
     }
     function y(S) {
-      const T = s.current, _ = T.getBoundingClientRect(), F = S.clientX - _.left, I = S.clientY - _.top;
-      if (F > _.width - ad) {
-        x.style.display = "none";
-        const Y = c.current.find(($) => F >= $.x && F <= $.x + $.w && I >= $.y && I <= $.y + $.h), ne = Y ? Y.code : null;
-        ne !== g.current && (g.current = ne, p());
+      const T = s.current, _ = T.getBoundingClientRect(), b = S.clientX - _.left, I = S.clientY - _.top;
+      if (b > _.width - ad) {
+        w.style.display = "none";
+        const Y = c.current.find(($) => b >= $.x && b <= $.x + $.w && I >= $.y && I <= $.y + $.h), re = Y ? Y.code : null;
+        re !== g.current && (g.current = re, d());
         return;
       }
-      g.current && (g.current = null, p());
-      const k = d.current;
+      g.current && (g.current = null, d());
+      const k = p.current;
       if (!k || k.single) return;
-      const P = s.current, b = P.getBoundingClientRect(), ue = S.clientX - b.left, H = k.vis[0].pts;
-      let N = -1, te = 1 / 0;
+      const P = s.current, F = P.getBoundingClientRect(), ue = S.clientX - F.left, H = k.vis[0].pts;
+      let N = -1, ne = 1 / 0;
       for (let Y = 0; Y < H.length; Y++) {
-        const ne = Math.abs(k.X(H[Y].t) - ue);
-        ne < te && (te = ne, N = Y);
+        const re = Math.abs(k.X(H[Y].t) - ue);
+        re < ne && (ne = re, N = Y);
       }
       if (N < 0) return;
-      f.current = N, p();
+      f.current = N, d();
       const L = H[N].t, M = k.vis.map((Y) => {
-        let ne = null, $ = 1 / 0;
+        let re = null, $ = 1 / 0;
         for (const se of Y.pts) {
           const Ne = Math.abs(se.t - L);
-          Ne < $ && ($ = Ne, ne = se);
+          Ne < $ && ($ = Ne, re = se);
         }
-        return ne ? { name: Y.name, color: Y.color, v: ne.v } : null;
-      }).filter((Y) => Y != null).sort((Y, ne) => ne.v - Y.v);
+        return re ? { name: Y.name, color: Y.color, v: re.v } : null;
+      }).filter((Y) => Y != null).sort((Y, re) => re.v - Y.v);
       let R = '<div style="color:' + i.muted + ';margin-bottom:2px;font-size:9px">' + os(H[N].t) + " · 累计主力净流入</div>";
       M.forEach((Y) => {
         R += '<div style="display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;line-height:1.4"><span style="width:5px;height:5px;border-radius:50%;background:' + Y.color + '"></span><span style="max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + Y.name + '</span><span style="margin-left:auto;color:' + (Y.v >= 0 ? "#ef4444" : "#22c55e") + '">' + Lc(Y.v) + "</span></div>";
-      }), x.innerHTML = R, x.style.display = "block";
-      const B = x.offsetWidth, W = x.offsetHeight;
+      }), w.innerHTML = R, w.style.display = "block";
+      const B = w.offsetWidth, W = w.offsetHeight;
       let fe = k.X(H[N].t) + 14;
-      fe + B > b.width - 8 && (fe = k.X(H[N].t) - B - 14);
-      let Q = S.clientY - b.top - W / 2;
-      Q < 6 && (Q = 6), Q + W > b.height - 6 && (Q = b.height - W - 6), x.style.left = fe + "px", x.style.top = Q + "px";
+      fe + B > F.width - 8 && (fe = k.X(H[N].t) - B - 14);
+      let Q = S.clientY - F.top - W / 2;
+      Q < 6 && (Q = 6), Q + W > F.height - 6 && (Q = F.height - W - 6), w.style.left = fe + "px", w.style.top = Q + "px";
     }
-    function w() {
-      f.current = -1, g.current = null, x.style.display = "none", p();
+    function x() {
+      f.current = -1, g.current = null, w.style.display = "none", d();
     }
-    p(), m.addEventListener("mousemove", y), m.addEventListener("mouseleave", w);
-    const C = new ResizeObserver(p);
+    d(), m.addEventListener("mousemove", y), m.addEventListener("mouseleave", x);
+    const C = new ResizeObserver(d);
     return C.observe(a.current), () => {
-      m.removeEventListener("mousemove", y), m.removeEventListener("mouseleave", w), C.disconnect();
+      m.removeEventListener("mousemove", y), m.removeEventListener("mouseleave", x), C.disconnect();
     };
   }, [t, n, r, l, o, i]), /* @__PURE__ */ D.jsxs("div", { ref: a, style: { position: "relative", flex: "1.7 1 0", minWidth: 0, background: U.card, border: "1px solid " + U.borderSoft, borderRadius: 10, overflow: "hidden" }, children: [
     /* @__PURE__ */ D.jsx("canvas", { ref: s, onClick: (m) => {
-      const x = m.target.getBoundingClientRect(), v = m.clientX - x.left, p = m.clientY - x.top, y = c.current.find((w) => v >= w.x && v <= w.x + w.w && p >= w.y && p <= w.y + w.h);
+      const w = m.target.getBoundingClientRect(), v = m.clientX - w.left, d = m.clientY - w.top, y = c.current.find((x) => v >= x.x && v <= x.x + x.w && d >= x.y && d <= x.y + x.h);
       y && h.current && h.current(y.code);
     }, style: { display: "block", width: "100%", height: "100%", cursor: "crosshair" } }),
     /* @__PURE__ */ D.jsx("div", { ref: u, style: {
@@ -9241,7 +9292,7 @@ function Qg(e) {
   ] });
 }
 function sd(e) {
-  const { title: t, rows: n, metric: r, kind: l, sel: o, colors: i, onToggle: a, onOpen: s, boardMap: u } = e, d = l !== "stock", f = r === "f164", c = l === "stock", h = f ? c ? "20px 10px minmax(88px,1.3fr) 56px 80px 56px minmax(64px,0.8fr) minmax(72px,1fr) 26px" : l === "industry" ? "20px 10px minmax(88px,1.3fr) 56px 80px 56px minmax(64px,0.9fr) 26px" : "20px 10px minmax(88px,1.3fr) 56px 80px 56px 26px" : c ? "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px minmax(64px,0.8fr) minmax(72px,1fr) 26px" : l === "industry" ? "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px minmax(64px,0.9fr) 26px" : "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px 26px", g = (x) => x == null ? U.muted : x >= 0 ? U.up : U.down, m = {
+  const { title: t, rows: n, metric: r, kind: l, sel: o, colors: i, onToggle: a, onOpen: s, boardMap: u } = e, p = l !== "stock", f = r === "f164", c = l === "stock", h = f ? c ? "20px 10px minmax(88px,1.3fr) 56px 80px 56px minmax(64px,0.8fr) minmax(72px,1fr) 26px" : l === "industry" ? "20px 10px minmax(88px,1.3fr) 56px 80px 56px minmax(64px,0.9fr) 26px" : "20px 10px minmax(88px,1.3fr) 56px 80px 56px 26px" : c ? "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px minmax(64px,0.8fr) minmax(72px,1fr) 26px" : l === "industry" ? "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px minmax(64px,0.9fr) 26px" : "20px 10px minmax(88px,1.3fr) 56px 80px minmax(96px,1.1fr) 56px 26px", g = (w) => w == null ? U.muted : w >= 0 ? U.up : U.down, m = {
     display: "grid",
     gridTemplateColumns: h,
     gap: 4,
@@ -9277,8 +9328,8 @@ function sd(e) {
         l === "industry" && /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center" }, children: "涨/跌家数" }),
         /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center" }, children: "曲线" })
       ] }),
-      n.length === 0 ? /* @__PURE__ */ D.jsx("div", { style: { textAlign: "center", padding: 16, color: U.muted, fontSize: 12 }, children: "暂无数据" }) : n.map((x, v) => {
-        const p = !!o[x.code], y = l === "stock" ? "个股" : l === "industry" ? "行业" : "概念";
+      n.length === 0 ? /* @__PURE__ */ D.jsx("div", { style: { textAlign: "center", padding: 16, color: U.muted, fontSize: 12 }, children: "暂无数据" }) : n.map((w, v) => {
+        const d = !!o[w.code], y = l === "stock" ? "个股" : l === "industry" ? "行业" : "概念";
         return /* @__PURE__ */ D.jsxs("div", { style: {
           display: "grid",
           gridTemplateColumns: h,
@@ -9287,74 +9338,74 @@ function sd(e) {
           padding: "4px 8px",
           fontSize: 12,
           borderBottom: "1px solid " + U.borderSoft,
-          background: p ? "rgba(139,92,246,.10)" : void 0
+          background: d ? "rgba(139,92,246,.10)" : void 0
         }, children: [
           /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", color: U.muted, fontVariantNumeric: "tabular-nums" }, children: v + 1 }),
-          /* @__PURE__ */ D.jsx("span", { children: /* @__PURE__ */ D.jsx("span", { style: { width: 7, height: 7, borderRadius: "50%", display: "inline-block", background: p ? i[x.code] || "#94a3b8" : "transparent" } }) }),
+          /* @__PURE__ */ D.jsx("span", { children: /* @__PURE__ */ D.jsx("span", { style: { width: 7, height: 7, borderRadius: "50%", display: "inline-block", background: d ? i[w.code] || "#94a3b8" : "transparent" } }) }),
           /* @__PURE__ */ D.jsxs(
             "span",
             {
               title: c ? "点击查看日K线图" : "查看" + y + "详情",
-              onClick: () => c ? Wg(x) : s(x),
+              onClick: () => c ? Ug(w) : s(w),
               style: { textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", cursor: "pointer" },
-              onMouseEnter: (w) => {
-                w.currentTarget.style.color = U.accent;
+              onMouseEnter: (x) => {
+                x.currentTarget.style.color = U.accent;
               },
-              onMouseLeave: (w) => {
-                w.currentTarget.style.color = "";
+              onMouseLeave: (x) => {
+                x.currentTarget.style.color = "";
               },
               children: [
-                x.name,
-                /* @__PURE__ */ D.jsx("span", { style: { color: U.muted, fontSize: 10, marginLeft: 4, fontVariantNumeric: "tabular-nums" }, children: x.code })
+                w.name,
+                /* @__PURE__ */ D.jsx("span", { style: { color: U.muted, fontSize: 10, marginLeft: 4, fontVariantNumeric: "tabular-nums" }, children: w.code })
               ]
             }
           ),
-          /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums" }, children: Hg(x.price) }),
-          /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", fontWeight: 600, color: g(f ? x.main5 : x.main) }, children: Lc(f ? x.main5 : x.main) }),
-          !f && /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: g(x.ratio) }, children: ld(x.ratio) }),
+          /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums" }, children: Kg(w.price) }),
+          /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", fontWeight: 600, color: g(f ? w.main5 : w.main) }, children: Lc(f ? w.main5 : w.main) }),
+          !f && /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: g(w.ratio) }, children: ld(w.ratio) }),
           /* @__PURE__ */ D.jsx(
             "span",
             {
               title: c ? "点击查看分时图" : void 0,
-              onClick: c ? () => Ug(x) : void 0,
-              onMouseEnter: c ? (w) => {
-                w.currentTarget.style.textDecoration = "underline";
+              onClick: c ? () => $g(w) : void 0,
+              onMouseEnter: c ? (x) => {
+                x.currentTarget.style.textDecoration = "underline";
               } : void 0,
-              onMouseLeave: c ? (w) => {
-                w.currentTarget.style.textDecoration = "";
+              onMouseLeave: c ? (x) => {
+                x.currentTarget.style.textDecoration = "";
               } : void 0,
-              style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: g(x.pct), cursor: c ? "pointer" : void 0 },
-              children: ld(x.pct)
+              style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: g(w.pct), cursor: c ? "pointer" : void 0 },
+              children: ld(w.pct)
             }
           ),
           c && (() => {
-            const w = u ? u.industry[x.code] : null, C = u ? u.concepts[x.code] || [] : [], S = C.slice(0, 2).join("·") || "--";
+            const x = u ? u.industry[w.code] : null, C = u ? u.concepts[w.code] || [] : [], S = C.slice(0, 2).join("·") || "--";
             return /* @__PURE__ */ D.jsxs(D.Fragment, { children: [
-              /* @__PURE__ */ D.jsx("span", { title: w || "", style: { textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: U.muted, fontSize: 11 }, children: w || "--" }),
+              /* @__PURE__ */ D.jsx("span", { title: x || "", style: { textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: U.muted, fontSize: 11 }, children: x || "--" }),
               /* @__PURE__ */ D.jsx("span", { title: C.join(" · ") || "", style: { textAlign: "center", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: U.muted, fontSize: 11 }, children: S })
             ] });
           })(),
-          l === "industry" && /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: U.muted, fontSize: 11 }, children: x.up_cnt != null && x.dn_cnt != null ? `${x.up_cnt}/${x.dn_cnt}` : "--" }),
+          l === "industry" && /* @__PURE__ */ D.jsx("span", { style: { textAlign: "center", fontVariantNumeric: "tabular-nums", color: U.muted, fontSize: 11 }, children: w.up_cnt != null && w.dn_cnt != null ? `${w.up_cnt}/${w.dn_cnt}` : "--" }),
           /* @__PURE__ */ D.jsx(
             "span",
             {
-              onClick: d ? () => a(x.code) : void 0,
-              title: d ? p ? "从曲线移除" : "加入曲线" : "个股无资金曲线",
+              onClick: p ? () => a(w.code) : void 0,
+              title: p ? d ? "从曲线移除" : "加入曲线" : "个股无资金曲线",
               style: {
                 textAlign: "center",
-                cursor: d ? "pointer" : "default",
-                color: p ? U.accent : d ? U.muted : U.dim,
-                fontWeight: p ? 700 : 400
+                cursor: p ? "pointer" : "default",
+                color: d ? U.accent : p ? U.muted : U.dim,
+                fontWeight: d ? 700 : 400
               },
-              children: p ? "●" : d ? "+" : "—"
+              children: d ? "●" : p ? "+" : "—"
             }
           )
-        ] }, x.code);
+        ] }, w.code);
       })
     ] })
   ] });
 }
-function Yg(e) {
+function Gg(e) {
   const t = Math.abs(e) / 1e8;
   return (t >= 100 ? t.toFixed(0) : t >= 1 ? t.toFixed(1) : t.toFixed(2)) + "亿";
 }
@@ -9363,31 +9414,31 @@ function ud(e, t, n, r, l, o) {
   e.beginPath(), e.moveTo(t, n + l), e.lineTo(t, n + i), e.arcTo(t, n, t + i, n, i), e.lineTo(t + r - i, n), e.arcTo(t + r, n, t + r, n + i, i), e.lineTo(t + r, n + l), e.closePath();
 }
 function ss(e) {
-  const { title: t, note: n, bars: r, sel: l, selColors: o, onOpen: i, pal: a, night: s } = e, u = X.useRef(null), d = X.useRef(null), f = X.useRef(null), c = X.useRef(null), h = X.useRef(-1), g = X.useRef(i);
+  const { title: t, note: n, bars: r, sel: l, selColors: o, onOpen: i, pal: a, night: s } = e, u = X.useRef(null), p = X.useRef(null), f = X.useRef(null), c = X.useRef(null), h = X.useRef(-1), g = X.useRef(i);
   return g.current = i, X.useEffect(() => {
-    const m = d.current, x = f.current;
+    const m = p.current, w = f.current;
     function v() {
-      const T = d.current;
+      const T = p.current;
       if (!T) return;
-      const _ = T.getBoundingClientRect(), F = Math.max(window.devicePixelRatio || 1, 1.5), I = _.width > 0 ? _.width : 320, k = _.height > 0 ? _.height : 140;
-      T.width = Math.round(I * F), T.height = Math.round(k * F);
+      const _ = T.getBoundingClientRect(), b = Math.max(window.devicePixelRatio || 1, 1.5), I = _.width > 0 ? _.width : 320, k = _.height > 0 ? _.height : 140;
+      T.width = Math.round(I * b), T.height = Math.round(k * b);
       const P = T.getContext("2d");
-      P.setTransform(F, 0, 0, F, 0, 0);
-      const b = r.filter((Q) => Q.v != null && !isNaN(Q.v)), ue = 36, H = 8, N = 4, te = 18, L = I - ue - H, M = k - N - te, R = k - te;
-      if (c.current = b.length ? { bars: b, slot: L / b.length, padL: ue } : null, !b.length) {
+      P.setTransform(b, 0, 0, b, 0, 0);
+      const F = r.filter((Q) => Q.v != null && !isNaN(Q.v)), ue = 36, H = 8, N = 4, ne = 18, L = I - ue - H, M = k - N - ne, R = k - ne;
+      if (c.current = F.length ? { bars: F, slot: L / F.length, padL: ue } : null, !F.length) {
         P.fillStyle = a.muted, P.font = "12px sans-serif", P.textAlign = "center", P.textBaseline = "middle", P.fillText("暂无数据", I / 2, k / 2);
         return;
       }
-      const B = L / b.length, W = Math.max(...b.map((Q) => Math.abs(Q.v))) || 1, fe = (M - 13) / W;
+      const B = L / F.length, W = Math.max(...F.map((Q) => Math.abs(Q.v))) || 1, fe = (M - 13) / W;
       P.textBaseline = "middle";
-      for (const Q of h0(0, W, 4)) {
+      for (const Q of m0(0, W, 4)) {
         if (Q <= 0) continue;
         const Y = R - Q * fe;
         P.strokeStyle = a.gridSoft, P.beginPath(), P.moveTo(ue, Y), P.lineTo(I - H, Y), P.stroke(), P.fillStyle = a.muted, P.font = "9px sans-serif", P.textAlign = "right", P.fillText((Q / 1e8).toFixed(Q / 1e8 >= 10 ? 0 : 1) + "亿", ue - 4, Y);
       }
-      P.strokeStyle = a.axisLine, P.beginPath(), P.moveTo(ue - 2, R + 0.5), P.lineTo(I - H, R + 0.5), P.stroke(), b.forEach((Q, Y) => {
-        const ne = Q.v, $ = Math.min(B * 0.62, 34), se = ue + Y * B + (B - $) / 2, Ne = Math.max(2, Math.abs(ne) * fe), Ce = R - Ne, ve = ne >= 0 ? U.up : U.down, q = P.createLinearGradient(0, Ce, 0, R);
-        if (q.addColorStop(0, ve), q.addColorStop(1, ne >= 0 ? "rgba(239,68,68,.30)" : "rgba(34,197,94,.30)"), P.fillStyle = q, ud(P, se, Ce, $, Ne, 3), P.fill(), h.current === Y && (P.strokeStyle = a.hoverStroke, P.lineWidth = 1, ud(P, se + 0.5, Ce + 0.5, $ - 1, Ne, 3), P.stroke()), P.fillStyle = ve, P.font = "9.5px sans-serif", P.textAlign = "center", P.fillText(Yg(ne), se + $ / 2, Ce - 7), Q.pct != null && !isNaN(Q.pct)) {
+      P.strokeStyle = a.axisLine, P.beginPath(), P.moveTo(ue - 2, R + 0.5), P.lineTo(I - H, R + 0.5), P.stroke(), F.forEach((Q, Y) => {
+        const re = Q.v, $ = Math.min(B * 0.62, 34), se = ue + Y * B + (B - $) / 2, Ne = Math.max(2, Math.abs(re) * fe), Ce = R - Ne, ve = re >= 0 ? U.up : U.down, q = P.createLinearGradient(0, Ce, 0, R);
+        if (q.addColorStop(0, ve), q.addColorStop(1, re >= 0 ? "rgba(239,68,68,.30)" : "rgba(34,197,94,.30)"), P.fillStyle = q, ud(P, se, Ce, $, Ne, 3), P.fill(), h.current === Y && (P.strokeStyle = a.hoverStroke, P.lineWidth = 1, ud(P, se + 0.5, Ce + 0.5, $ - 1, Ne, 3), P.stroke()), P.fillStyle = ve, P.font = "9.5px sans-serif", P.textAlign = "center", P.fillText(Gg(re), se + $ / 2, Ce - 7), Q.pct != null && !isNaN(Q.pct)) {
           const ge = (Q.pct >= 0 ? "+" : "") + Q.pct.toFixed(2) + "%";
           Q.pct >= 0;
           const we = R - Ce;
@@ -9403,35 +9454,35 @@ function ss(e) {
         P.fillText(J, se + $ / 2, R + 12);
       });
     }
-    function p(T) {
+    function d(T) {
       const _ = c.current;
       if (!_) return -1;
-      const F = d.current, I = F.getBoundingClientRect(), k = Math.floor((T.clientX - I.left - _.padL) / _.slot);
+      const b = p.current, I = b.getBoundingClientRect(), k = Math.floor((T.clientX - I.left - _.padL) / _.slot);
       return k >= 0 && k < _.bars.length ? k : -1;
     }
     function y(T) {
-      const _ = p(T);
+      const _ = d(T);
       if (_ !== h.current && (h.current = _, v()), _ < 0) {
-        x.style.display = "none";
+        w.style.display = "none";
         return;
       }
-      const F = c.current.bars[_], I = F.v, k = I >= 0 ? "#ef4444" : "#22c55e";
-      x.innerHTML = '<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + F.name + '</span><span style="color:' + a.muted + ';font-size:10px">' + F.code + '</span></div><div style="font-variant-numeric:tabular-nums;color:' + k + '">' + Lc(I) + (F.pct != null && !isNaN(F.pct) ? '<span style="color:' + a.muted + '"> · 涨跌幅 </span><span style="color:' + (F.pct >= 0 ? "#f04438" : "#12b76a") + '">' + (F.pct >= 0 ? "+" : "") + F.pct.toFixed(2) + "%</span>" : "") + "</div>" + (F.ratio != null ? '<div style="font-variant-numeric:tabular-nums;margin-top:2px"><span style="color:' + a.muted + '">主力净流入占比 </span><span style="color:' + k + '">' + F.ratio.toFixed(2) + "%</span></div>" : ""), x.style.display = "block";
-      const P = d.current, b = P.getBoundingClientRect(), ue = x.offsetWidth, H = x.offsetHeight;
-      let N = T.clientX - b.left + 12, te = T.clientY - b.top - H - 8;
-      N + ue > b.width - 6 && (N = T.clientX - b.left - ue - 12), N < 4 && (N = 4), te < 4 && (te = T.clientY - b.top + 16), te + H > b.height - 2 && (te = b.height - H - 2), te < 2 && (te = 2), x.style.left = N + "px", x.style.top = te + "px";
+      const b = c.current.bars[_], I = b.v, k = I >= 0 ? "#ef4444" : "#22c55e";
+      w.innerHTML = '<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + b.name + '</span><span style="color:' + a.muted + ';font-size:10px">' + b.code + '</span></div><div style="font-variant-numeric:tabular-nums;color:' + k + '">' + Lc(I) + (b.pct != null && !isNaN(b.pct) ? '<span style="color:' + a.muted + '"> · 涨跌幅 </span><span style="color:' + (b.pct >= 0 ? "#f04438" : "#12b76a") + '">' + (b.pct >= 0 ? "+" : "") + b.pct.toFixed(2) + "%</span>" : "") + "</div>" + (b.ratio != null ? '<div style="font-variant-numeric:tabular-nums;margin-top:2px"><span style="color:' + a.muted + '">主力净流入占比 </span><span style="color:' + k + '">' + b.ratio.toFixed(2) + "%</span></div>" : ""), w.style.display = "block";
+      const P = p.current, F = P.getBoundingClientRect(), ue = w.offsetWidth, H = w.offsetHeight;
+      let N = T.clientX - F.left + 12, ne = T.clientY - F.top - H - 8;
+      N + ue > F.width - 6 && (N = T.clientX - F.left - ue - 12), N < 4 && (N = 4), ne < 4 && (ne = T.clientY - F.top + 16), ne + H > F.height - 2 && (ne = F.height - H - 2), ne < 2 && (ne = 2), w.style.left = N + "px", w.style.top = ne + "px";
     }
-    function w() {
-      h.current !== -1 && (h.current = -1, v()), x.style.display = "none";
+    function x() {
+      h.current !== -1 && (h.current = -1, v()), w.style.display = "none";
     }
     function C() {
       const T = c.current;
       T && h.current >= 0 && g.current(T.bars[h.current]);
     }
-    v(), m.addEventListener("mousemove", y), m.addEventListener("mouseleave", w), m.addEventListener("click", C);
+    v(), m.addEventListener("mousemove", y), m.addEventListener("mouseleave", x), m.addEventListener("click", C);
     const S = new ResizeObserver(v);
     return u.current && S.observe(u.current), () => {
-      m.removeEventListener("mousemove", y), m.removeEventListener("mouseleave", w), m.removeEventListener("click", C), S.disconnect();
+      m.removeEventListener("mousemove", y), m.removeEventListener("mouseleave", x), m.removeEventListener("click", C), S.disconnect();
     };
   }, [r, l, o, a]), /* @__PURE__ */ D.jsxs("div", { style: { flex: "1 1 0", minHeight: 0, display: "flex", flexDirection: "column", background: U.card, border: "1px solid " + U.borderSoft, borderRadius: 10, overflow: "hidden" }, children: [
     /* @__PURE__ */ D.jsxs("div", { style: { flex: "none", display: "flex", alignItems: "center", gap: 6, padding: "5px 10px", borderBottom: "1px solid " + U.borderSoft }, children: [
@@ -9440,7 +9491,7 @@ function ss(e) {
       /* @__PURE__ */ D.jsx("span", { style: { marginLeft: "auto", fontSize: 10, color: U.muted }, children: n })
     ] }),
     /* @__PURE__ */ D.jsxs("div", { ref: u, style: { position: "relative", flex: "1 1 auto", minHeight: 0 }, children: [
-      /* @__PURE__ */ D.jsx("canvas", { ref: d, style: { display: "block", width: "100%", height: "100%", cursor: "pointer" } }),
+      /* @__PURE__ */ D.jsx("canvas", { ref: p, style: { display: "block", width: "100%", height: "100%", cursor: "pointer" } }),
       /* @__PURE__ */ D.jsx("div", { ref: f, style: {
         display: "none",
         position: "absolute",
@@ -9457,7 +9508,7 @@ function ss(e) {
     ] })
   ] });
 }
-function Gg() {
+function Xg() {
   const [e, t] = X.useState(() => {
     try {
       const E = localStorage.getItem("moneyflow.curveKind");
@@ -9472,14 +9523,14 @@ function Gg() {
     } catch {
     }
     return "stock";
-  }), [l, o] = X.useState([]), [i, a] = X.useState({}), [s, u] = X.useState(0), [d, f] = X.useState(""), [c, h] = X.useState(() => {
+  }), [l, o] = X.useState([]), [i, a] = X.useState({}), [s, u] = X.useState(0), [p, f] = X.useState(""), [c, h] = X.useState(() => {
     try {
       const E = JSON.parse(sessionStorage.getItem("moneyflow.boardMap") || "null");
       if (E && E.date === as() && E.industry) return { industry: E.industry, concepts: E.concepts };
     } catch {
     }
     return null;
-  }), [g, m] = X.useState({ stock: null, industry: null, concept: null }), [x, v] = X.useState("local"), [p, y] = X.useState(() => {
+  }), [g, m] = X.useState({ stock: null, industry: null, concept: null }), [w, v] = X.useState("local"), [d, y] = X.useState(() => {
     try {
       return JSON.parse(localStorage.getItem("moneyflow.sel") || "{}") || {};
     } catch {
@@ -9488,11 +9539,11 @@ function Gg() {
   });
   X.useEffect(() => {
     try {
-      localStorage.setItem("moneyflow.sel", JSON.stringify(p));
+      localStorage.setItem("moneyflow.sel", JSON.stringify(d));
     } catch {
     }
-  }, [p]);
-  const [w, C] = X.useState(() => {
+  }, [d]);
+  const [x, C] = X.useState(() => {
     try {
       return JSON.parse(localStorage.getItem("moneyflow.curveHide") || "{}") || {};
     } catch {
@@ -9501,11 +9552,11 @@ function Gg() {
   });
   X.useEffect(() => {
     try {
-      localStorage.setItem("moneyflow.curveHide", JSON.stringify(w));
+      localStorage.setItem("moneyflow.curveHide", JSON.stringify(x));
     } catch {
     }
-  }, [w]);
-  const [S, T] = X.useState(""), [_, F] = X.useState(!1), [I, k] = X.useState(!1), P = X.useRef({}), b = X.useRef(0), ue = X.useRef(!1), H = X.useRef({ industry: null, concept: null }), N = X.useRef(null), [te, L] = X.useState(null), [M, R] = X.useState(null), [B, W] = X.useState(() => {
+  }, [x]);
+  const [S, T] = X.useState(""), [_, b] = X.useState(!1), [I, k] = X.useState(!1), P = X.useRef({}), F = X.useRef(0), ue = X.useRef(!1), H = X.useRef({ industry: null, concept: null }), N = X.useRef(null), [ne, L] = X.useState(null), [M, R] = X.useState(null), [B, W] = X.useState(() => {
     try {
       const E = localStorage.getItem("moneyflow.theme");
       if (E === "dark" || E === "light") return E;
@@ -9514,16 +9565,16 @@ function Gg() {
     return "host";
   }), fe = X.useRef(0);
   function Q(E) {
-    P.current[E] || (P.current[E] = nd[b.current++ % nd.length]);
+    P.current[E] || (P.current[E] = nd[F.current++ % nd.length]);
   }
   function Y(E) {
     o(E.samples), a(E.names), u(E.count), f(E.date), k(E.trading);
   }
-  async function ne(E, A = !1) {
+  async function re(E, A = !1) {
     if (A) {
-      const re = H.current[E];
-      if (re) {
-        Y(re);
+      const le = H.current[E];
+      if (le) {
+        Y(le);
         return;
       }
     }
@@ -9538,31 +9589,31 @@ function Gg() {
   }
   const $ = X.useRef(!1), se = X.useRef({ industry: null, concept: null }), Ne = X.useRef({});
   async function Ce(E, A) {
-    const j = l.length ? l[l.length - 1] : null, G = A.filter((re) => !(j && j.data[re] != null) && !Ne.current[re]);
+    const j = l.length ? l[l.length - 1] : null, G = A.filter((le) => !(j && j.data[le] != null) && !Ne.current[le]);
     if (G.length) {
-      G.forEach((re) => {
-        Ne.current[re] = !0;
+      G.forEach((le) => {
+        Ne.current[le] = !0;
       });
       try {
         const ze = (await Promise.all(G.map(async (ae) => {
-          const le = await qr("/em/fflow?secid=90." + ae + "&klt=5&lmt=200", 15e3).catch(() => null);
-          return { code: ae, rows: le && le.rows || [] };
+          const oe = await qr("/em/fflow?secid=90." + ae + "&klt=5&lmt=200", 15e3).catch(() => null);
+          return { code: ae, rows: oe && oe.rows || [] };
         }))).filter((ae) => ae.rows.length);
         if (!ze.length) return;
         o((ae) => {
-          const le = {};
+          const oe = {};
           ae.forEach((_t) => {
-            le[_t.t] = { ..._t.data };
+            oe[_t.t] = { ..._t.data };
           });
           const Qt = od();
           return ze.forEach(({ code: _t, rows: Jr }) => {
             Jr.forEach((Yn) => {
-              const Sn = String(Yn.date || "");
-              if (!Sn.startsWith(Qt)) return;
-              const rn = Math.floor(new Date(Sn.replace(" ", "T")).getTime() / 1e3);
-              le[rn] || (le[rn] = {}), le[rn][_t] = Number(Yn.main) || 0;
+              const En = String(Yn.date || "");
+              if (!En.startsWith(Qt)) return;
+              const rn = Math.floor(new Date(En.replace(" ", "T")).getTime() / 1e3);
+              oe[rn] || (oe[rn] = {}), oe[rn][_t] = Number(Yn.main) || 0;
             });
-          }), Object.keys(le).map(Number).sort((_t, Jr) => _t - Jr).map((_t) => ({ t: _t, data: le[_t] }));
+          }), Object.keys(oe).map(Number).sort((_t, Jr) => _t - Jr).map((_t) => ({ t: _t, data: oe[_t] }));
         });
       } catch {
       }
@@ -9571,7 +9622,7 @@ function Gg() {
   async function ve(E) {
     if ($.current) return;
     const A = [.../* @__PURE__ */ new Set([
-      ...Object.keys(p).filter((re) => re.startsWith("BK")),
+      ...Object.keys(d).filter((le) => le.startsWith("BK")),
       ...zt,
       ...Tt
     ])];
@@ -9588,24 +9639,24 @@ function Gg() {
         return { code: Qe, rows: Gn && Gn.rows || [] };
       }))).filter((Qe) => Qe.rows.length);
       if (!ze.length) return;
-      const ae = String(ze[0].rows[ze[0].rows.length - 1].date).slice(0, 10), le = {};
+      const ae = String(ze[0].rows[ze[0].rows.length - 1].date).slice(0, 10), oe = {};
       ze.forEach(({ code: Qe, rows: Gn }) => {
         Gn.forEach((zc) => {
           const Dc = String(zc.date || "");
           if (!Dc.startsWith(ae)) return;
-          const Fa = Math.floor(new Date(Dc.replace(" ", "T")).getTime() / 1e3);
-          le[Fa] || (le[Fa] = {}), le[Fa][Qe] = Number(zc.main) || 0;
+          const ba = Math.floor(new Date(Dc.replace(" ", "T")).getTime() / 1e3);
+          oe[ba] || (oe[ba] = {}), oe[ba][Qe] = Number(zc.main) || 0;
         });
       });
-      const Qt = Object.keys(le).map(Number).sort((Qe, Gn) => Qe - Gn);
+      const Qt = Object.keys(oe).map(Number).sort((Qe, Gn) => Qe - Gn);
       if (!Qt.length) return;
-      const _t = Qt.filter((Qe) => ze.every(({ code: Gn }) => le[Qe][Gn] != null)), Yn = (_t.length >= 2 ? _t : Qt).map((Qe) => ({ t: Qe, data: le[Qe] })), Sn = {}, rn = g[E];
+      const _t = Qt.filter((Qe) => ze.every(({ code: Gn }) => oe[Qe][Gn] != null)), Yn = (_t.length >= 2 ? _t : Qt).map((Qe) => ({ t: Qe, data: oe[Qe] })), En = {}, rn = g[E];
       (rn ? [...rn.rowsIn, ...rn.rowsOut] : []).forEach((Qe) => {
-        Qe.name && (Sn[Qe.code] = Qe.name);
+        Qe.name && (En[Qe.code] = Qe.name);
       });
       const Bl = {
         samples: Yn,
-        names: Sn,
+        names: En,
         count: Yn.length,
         date: ae.replace(/-/g, ""),
         trading: !1
@@ -9632,17 +9683,17 @@ function Gg() {
   }
   async function K() {
     const E = ["stock", "industry", "concept"], A = (j, G) => {
-      const re = {};
+      const le = {};
       E.forEach((ze, ae) => {
-        const le = j[ae * 2], Qt = j[ae * 2 + 1];
-        re[ze] = {
-          total: le.total,
-          ts: le.ts,
-          metric: G ? G(ae) : String(le.metric || "f62"),
-          rowsIn: le.rows || [],
+        const oe = j[ae * 2], Qt = j[ae * 2 + 1];
+        le[ze] = {
+          total: oe.total,
+          ts: oe.ts,
+          metric: G ? G(ae) : String(oe.metric || "f62"),
+          rowsIn: oe.rows || [],
           rowsOut: Qt.rows || []
         };
-      }), m(re);
+      }), m(le);
     };
     try {
       const j = await Promise.all(E.flatMap((G) => [
@@ -9651,17 +9702,17 @@ function Gg() {
       ]));
       return A(j), k(!!j[0].trading), v("local"), "local";
     } catch {
-      let G = await Promise.all(E.flatMap((re) => [hi(re, "1"), hi(re, "0")]));
-      return G.every((re) => !(re.rows || []).some((ze) => ze.main != null)) && G.some((re) => (re.rows || []).some((ze) => ze.main5 != null)) ? (G = await Promise.all(E.flatMap((re) => [hi(re, "1", "f164"), hi(re, "0", "f164")])), A(G, () => "f164")) : A(G, () => "f62"), k(!1), v("jsonp"), "jsonp";
+      let G = await Promise.all(E.flatMap((le) => [mi(le, "1"), mi(le, "0")]));
+      return G.every((le) => !(le.rows || []).some((ze) => ze.main != null)) && G.some((le) => (le.rows || []).some((ze) => ze.main5 != null)) ? (G = await Promise.all(E.flatMap((le) => [mi(le, "1", "f164"), mi(le, "0", "f164")])), A(G, () => "f164")) : A(G, () => "f62"), k(!1), v("jsonp"), "jsonp";
     }
   }
   const J = X.useRef(!1);
   async function ge(E = e) {
     if (!J.current) {
-      J.current = !0, F(!0);
+      J.current = !0, b(!0);
       try {
         await Promise.all([
-          ne(E),
+          re(E),
           K().catch(() => {
           })
         ]), c || await q();
@@ -9670,19 +9721,19 @@ function Gg() {
         });
         {
           const j = g[E], G = [];
-          j && (j.rowsIn.slice(0, 10).forEach((re) => {
-            re.main != null && G.push(re.code);
-          }), j.rowsOut.slice(0, 10).forEach((re) => {
-            re.main != null && G.push(re.code);
-          })), Object.keys(p).forEach((re) => {
-            G.includes(re) || G.push(re);
+          j && (j.rowsIn.slice(0, 10).forEach((le) => {
+            le.main != null && G.push(le.code);
+          }), j.rowsOut.slice(0, 10).forEach((le) => {
+            le.main != null && G.push(le.code);
+          })), Object.keys(d).forEach((le) => {
+            G.includes(le) || G.push(le);
           }), G.length && await Ce(E, G);
         }
         T(""), fe.current = 0;
       } catch (A) {
         fe.current = Date.now(), T(String((A == null ? void 0 : A.message) || A) + " — 请启动 moneyflow_service.py (双击 启动资金流服务.bat)");
       } finally {
-        J.current = !1, F(!1);
+        J.current = !1, b(!1);
       }
     }
   }
@@ -9703,7 +9754,7 @@ function Gg() {
   const we = X.useRef(() => {
   });
   we.current = () => {
-    if (!jg(N.current)) return;
+    if (!Hg(N.current)) return;
     if (rd()) {
       ge();
       return;
@@ -9718,7 +9769,7 @@ function Gg() {
       clearInterval(E), document.removeEventListener("visibilitychange", A);
     };
   }, []);
-  const Le = te ?? !0, V = X.useMemo(() => B === "host" && M ? M : Le ? d0 : p0, [B, M, Le]);
+  const Le = ne ?? !0, V = X.useMemo(() => B === "host" && M ? M : Le ? p0 : h0, [B, M, Le]);
   function ee() {
     let E = !0;
     try {
@@ -9732,8 +9783,8 @@ function Gg() {
       if (j) {
         const G = getComputedStyle(j).getPropertyValue("--tf-bg").trim();
         if (G) {
-          const re = Og(G);
-          re != null && re < 0.5 === E && (A = Ag(E, j));
+          const le = jg(G);
+          le != null && le < 0.5 === E && (A = Og(E, j));
         }
       }
     } catch {
@@ -9768,7 +9819,7 @@ function Gg() {
     };
   }, [B]);
   function Ae() {
-    const E = prompt("数据代理地址 (如 http://192.168.1.10:8911, 留空恢复默认面板主机)", zo);
+    const E = prompt("数据代理地址 (如 http://192.168.1.10:8911, 留空恢复默认面板主机)", Do);
     if (E != null)
       try {
         const A = E.trim().replace(/\/+$/, "");
@@ -9789,7 +9840,7 @@ function Gg() {
     } else
       R(null), L(E === "dark");
   }
-  const je = te == null ? {} : {
+  const je = ne == null ? {} : {
     "--mf-border": V.border,
     "--mf-border-soft": V.borderSoft,
     "--mf-chip": V.chip,
@@ -9807,10 +9858,10 @@ function Gg() {
       localStorage.setItem("moneyflow.curveKind", E);
     } catch {
     }
-    P.current = {}, b.current = 0, ue.current = !1;
+    P.current = {}, F.current = 0, ue.current = !1;
     const A = H.current[E];
     A ? (Y(A), A.count || await ve(E).catch(() => {
-    }), rd() && ne(E).catch(() => {
+    }), rd() && re(E).catch(() => {
     })) : ge(E);
   }
   function We(E) {
@@ -9822,8 +9873,8 @@ function Gg() {
     g[E] || ge();
   }
   function ke(E) {
-    if (p[E]) {
-      at(E);
+    if (d[E]) {
+      st(E);
       return;
     }
     C((A) => {
@@ -9835,12 +9886,12 @@ function Gg() {
       return j;
     });
   }
-  function at(E) {
+  function st(E) {
     y((A) => {
       const j = { ...A };
       if (j[E]) delete j[E];
       else {
-        if (Object.keys(j).length >= Rg) return A;
+        if (Object.keys(j).length >= Ag) return A;
         j[E] = !0, Q(E);
       }
       try {
@@ -9859,7 +9910,7 @@ function Gg() {
     fontSize: 12,
     cursor: "pointer",
     whiteSpace: "nowrap"
-  }), nt = {
+  }), rt = {
     background: U.card,
     border: "1px solid " + U.border,
     color: U.text,
@@ -9868,27 +9919,27 @@ function Gg() {
     fontSize: 12,
     cursor: "pointer",
     whiteSpace: "nowrap"
-  }, _e = Object.keys(p), zt = [], Tt = [], Je = g[e];
+  }, _e = Object.keys(d), zt = [], Tt = [], Je = g[e];
   Je && (Je.rowsIn.slice(0, 10).forEach((E) => {
     E.main != null && zt.push(E.code);
   }), Je.rowsOut.slice(0, 10).forEach((E) => {
     E.main != null && Tt.push(E.code);
   }));
-  const mt = [];
+  const vt = [];
   [...zt, ...Tt, ..._e].forEach((E) => {
-    !w[E] && !mt.includes(E) && mt.push(E);
-  }), mt.forEach((E) => Q(E));
+    !x[E] && !vt.includes(E) && vt.push(E);
+  }), vt.forEach((E) => Q(E));
   const de = g[n];
-  function vt(E, A) {
+  function gt(E, A) {
     const j = g[E];
     if (!j) return [];
-    const G = j.metric === "f164", re = (ae) => G ? ae.main5 : ae.main, ze = (ae) => ae.slice(0, A).map((le) => ({ code: le.code, name: le.name, v: re(le), ratio: le.ratio, pct: le.pct })).filter((le) => le.v != null && !isNaN(le.v));
+    const G = j.metric === "f164", le = (ae) => G ? ae.main5 : ae.main, ze = (ae) => ae.slice(0, A).map((oe) => ({ code: oe.code, name: oe.name, v: le(oe), ratio: oe.ratio, pct: oe.pct })).filter((oe) => oe.v != null && !isNaN(oe.v));
     return [...ze(j.rowsIn), ...ze(j.rowsOut)];
   }
   const Vt = (E, A) => {
     var j;
     return "净流入/净流出 前" + A + (((j = g[E]) == null ? void 0 : j.metric) === "f164" ? " · 5日" : "");
-  }, ie = (E) => (A) => is({ code: A.code, name: A.name }, E), Se = S ? { bg: "rgba(239,68,68,.12)", bc: "rgba(239,68,68,.4)", fg: "#ef4444" } : de ? { bg: "rgba(34,197,94,.10)", bc: "rgba(34,197,94,.35)", fg: "#22c55e" } : { bg: U.chip, bc: U.border, fg: U.muted }, st = { stock: "个股", industry: "行业", concept: "概念" }[n], Ct = (de == null ? void 0 : de.metric) === "f164", nn = x === "jsonp" ? " · 浏览器直连push2test(无曲线)" : "", Qn = S || (de ? _ ? "刷新中…" : `${st} ${de.total} 个 · 曲线${d && d !== od() ? `(${d.slice(4, 6)}-${d.slice(6, 8)} 上一交易日)` : ""} ${s} 点` + (Ct ? " · 今日未生成(按5日主力)" : "") + nn : "初始化…");
+  }, ie = (E) => (A) => is({ code: A.code, name: A.name }, E), Se = S ? { bg: "rgba(239,68,68,.12)", bc: "rgba(239,68,68,.4)", fg: "#ef4444" } : de ? { bg: "rgba(34,197,94,.10)", bc: "rgba(34,197,94,.35)", fg: "#22c55e" } : { bg: U.chip, bc: U.border, fg: U.muted }, ut = { stock: "个股", industry: "行业", concept: "概念" }[n], Ct = (de == null ? void 0 : de.metric) === "f164", nn = w === "jsonp" ? " · 浏览器直连push2test(无曲线)" : "", Qn = S || (de ? _ ? "刷新中…" : `${ut} ${de.total} 个 · 曲线${p && p !== od() ? `(${p.slice(4, 6)}-${p.slice(6, 8)} 上一交易日)` : ""} ${s} 点` + (Ct ? " · 今日未生成(按5日主力)" : "") + nn : "初始化…");
   return /* @__PURE__ */ D.jsxs("div", { ref: N, style: { ...je, height: "100vh", display: "flex", flexDirection: "column", background: U.bg, color: U.text, overflow: "hidden", fontFamily: "inherit" }, children: [
     /* @__PURE__ */ D.jsxs("div", { style: { display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: U.card, borderBottom: "1px solid " + U.border, flex: "none", overflowX: "auto", whiteSpace: "nowrap" }, children: [
       /* @__PURE__ */ D.jsx("span", { style: { fontWeight: 700, fontSize: 15, color: U.text, flex: "none" }, children: "实时资金流" }),
@@ -9925,21 +9976,21 @@ function Gg() {
       /* @__PURE__ */ D.jsx(
         "button",
         {
-          style: { ...nt, ...B === "host" ? { borderColor: V.accent, color: V.text, background: V.chip } : {} },
+          style: { ...rt, ...B === "host" ? { borderColor: V.accent, color: V.text, background: V.chip } : {} },
           title: "主题: 跟随TSP面板 → 夜间 → 白天 循环切换 (独立于面板, 不影响面板)",
           onClick: Oe,
           children: B === "host" ? "🖥 跟随面板" : Le ? "🌙 夜间" : "☀️ 白天"
         }
       ),
-      /* @__PURE__ */ D.jsx("button", { style: nt, title: "数据代理地址 (面板与代理可分属局域网不同主机; 留空恢复默认)", onClick: Ae, children: "⚙ 代理" }),
-      /* @__PURE__ */ D.jsx("button", { style: nt, disabled: _, onClick: () => ge(), children: "立即刷新" })
+      /* @__PURE__ */ D.jsx("button", { style: rt, title: "数据代理地址 (面板与代理可分属局域网不同主机; 留空恢复默认)", onClick: Ae, children: "⚙ 代理" }),
+      /* @__PURE__ */ D.jsx("button", { style: rt, disabled: _, onClick: () => ge(), children: "立即刷新" })
     ] }),
     /* @__PURE__ */ D.jsxs("div", { style: { flex: "1 1 auto", minHeight: 0, margin: "8px 12px 0", display: "flex", gap: 8 }, children: [
       /* @__PURE__ */ D.jsx(
-        Qg,
+        Yg,
         {
           samples: l,
-          selKeys: mt,
+          selKeys: vt,
           colors: P.current,
           names: i,
           pal: V,
@@ -9953,8 +10004,8 @@ function Gg() {
           {
             title: "行业资金流",
             note: Vt("industry", 5),
-            bars: vt("industry", 5),
-            sel: p,
+            bars: gt("industry", 5),
+            sel: d,
             selColors: P.current,
             onOpen: ie("industry"),
             pal: V,
@@ -9966,8 +10017,8 @@ function Gg() {
           {
             title: "概念资金流",
             note: Vt("concept", 5),
-            bars: vt("concept", 5),
-            sel: p,
+            bars: gt("concept", 5),
+            sel: d,
             selColors: P.current,
             onOpen: ie("concept"),
             pal: V,
@@ -9981,8 +10032,8 @@ function Gg() {
       {
         title: "个股资金流",
         note: Vt("stock", 15),
-        bars: vt("stock", 15),
-        sel: p,
+        bars: gt("stock", 15),
+        sel: d,
         selColors: P.current,
         onOpen: ie("stock"),
         pal: V,
@@ -9997,9 +10048,9 @@ function Gg() {
           rows: de.rowsIn,
           metric: de.metric,
           kind: n,
-          sel: p,
+          sel: d,
           colors: P.current,
-          onToggle: at,
+          onToggle: st,
           boardMap: c,
           onOpen: (E) => is(E, n)
         }
@@ -10011,9 +10062,9 @@ function Gg() {
           rows: de.rowsOut,
           metric: de.metric,
           kind: n,
-          sel: p,
+          sel: d,
           colors: P.current,
-          onToggle: at,
+          onToggle: st,
           boardMap: c,
           onOpen: (E) => is(E, n)
         }
@@ -10021,12 +10072,12 @@ function Gg() {
     ] }) : /* @__PURE__ */ D.jsx("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid " + U.borderSoft, borderRadius: 10, background: U.card, color: U.muted, fontSize: 13 }, children: S ? "数据不可用" : "加载中…" }) }),
     /* @__PURE__ */ D.jsxs("div", { style: { flex: "none", textAlign: "center", color: U.muted, fontSize: 10.5, padding: "3px 0 5px", opacity: 0.85 }, children: [
       "数据源: 东方财富(emdatah5 现役接口) · 板块曲线为交易时段 30s 采样 · 经数据代理",
-      /* @__PURE__ */ D.jsx("span", { title: "数据代理地址 (面板与代理可分属局域网不同主机; 留空恢复默认)", style: { cursor: "pointer", textDecoration: "underline dotted" }, onClick: Ae, children: zo }),
+      /* @__PURE__ */ D.jsx("span", { title: "数据代理地址 (面板与代理可分属局域网不同主机; 留空恢复默认)", style: { cursor: "pointer", textDecoration: "underline dotted" }, onClick: Ae, children: Do }),
       "礼貌取数 · 仅供个人研究, 不构成投资建议"
     ] })
   ] });
 }
-const Xg = {
+const Jg = {
   id: "local.moneyflow.live",
   apiVersion: 1,
   routes: [
@@ -10035,7 +10086,7 @@ const Xg = {
       path: "/moneyflow",
       mount: (e) => {
         const t = Sh(e);
-        return zg(e), t.render(/* @__PURE__ */ D.jsx(Gg, {})), () => {
+        return Dg(e), t.render(/* @__PURE__ */ D.jsx(Xg, {})), () => {
           try {
             closeSparkModal();
           } catch {
@@ -10054,5 +10105,5 @@ const Xg = {
   ]
 };
 export {
-  Xg as default
+  Jg as default
 };
