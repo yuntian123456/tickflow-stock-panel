@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 # 单次请求最坏 4×30s + 退避 ≈ 127s。日志中标注此值, 便于在卡死时对照耗时。
 
 _sync_client: TickFlow | None = None
+_minute_client: TickFlow | None = None
 _async_client: AsyncTickFlow | None = None
 _paid_realtime_client: TickFlow | None = None
 
@@ -53,6 +54,11 @@ def _base_url() -> str | None:
     return secrets_store.load().get("tickflow_base_url") or None
 
 
+def paid_endpoint() -> str:
+    """Configured paid server, including accounts with individually granted capabilities."""
+    return (_base_url() or PAID_ENDPOINT).rstrip("/")
+
+
 def get_client() -> TickFlow:
     """同步客户端。能力探测、盘后管道用。"""
     global _sync_client
@@ -66,6 +72,19 @@ def get_client() -> TickFlow:
             _sync_client = TickFlow(api_key=key, base_url=_base_url())
             logger.info("创建同步 SDK 客户端 (付费端点=%s, SDK超时=30s×重试3)", current_endpoint())
     return _sync_client
+
+
+def get_minute_client() -> TickFlow:
+    """分钟历史每次重试都要经过源内限速，不能沿用共享客户端的自动重试。"""
+    global _minute_client
+    if _minute_client is None:
+        if _should_use_free_server():
+            _minute_client = TickFlow.free(max_retries=0)
+        else:
+            _minute_client = TickFlow(
+                api_key=secrets_store.get_tickflow_key(), base_url=_base_url(), max_retries=0,
+            )
+    return _minute_client
 
 
 def get_async_client() -> AsyncTickFlow:
@@ -100,8 +119,9 @@ def get_paid_realtime_client() -> TickFlow | None:
 
 def reset_clients() -> None:
     """Key 变化后调用 — 让下一次 get_client() 拿新实例。"""
-    global _sync_client, _async_client, _paid_realtime_client
+    global _sync_client, _minute_client, _async_client, _paid_realtime_client
     _sync_client = None
+    _minute_client = None
     _async_client = None
     _paid_realtime_client = None
 
@@ -131,7 +151,4 @@ def current_endpoint() -> str:
     if _should_use_free_server():
         return FREE_ENDPOINT
     # 自定义端点(付费模式测速切换后):优先返回
-    base = _base_url()
-    if base:
-        return base.rstrip("/")
-    return PAID_ENDPOINT
+    return paid_endpoint()
