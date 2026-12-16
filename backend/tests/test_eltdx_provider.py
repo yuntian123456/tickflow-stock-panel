@@ -95,6 +95,7 @@ class FakeTdxClient:
         bars_get_fn=None,
         series_by_adjust=None,
         depths=None,
+        shares=None,
         connect_fail_times=0,
     ):
         self._series = series
@@ -108,7 +109,10 @@ class FakeTdxClient:
         self._bars_get_fn = bars_get_fn
         self._series_by_adjust = series_by_adjust
         self._depths = depths or []
+        self._shares = shares or []
         self.depth_calls: list[list[str]] = []
+        self.snapshot_kwargs: list[dict] = []
+        self.finance_kwargs: list[dict] = []
         self._connect_fail_times = connect_fail_times
         self.connect_calls = 0
         self.codes_calls = 0
@@ -123,6 +127,9 @@ class FakeTdxClient:
             all_etfs=self.codes_all_etfs,
             all_indices=self.codes_all_indices,
             all=self.codes_all_market,
+        )
+        self.corporate = SimpleNamespace(
+            finance_batch=self._corporate_finance_batch,
         )
         self.helpers = SimpleNamespace(
             factors=self._helpers_factors,
@@ -184,20 +191,26 @@ class FakeTdxClient:
     def _helpers_xdxr(self, code):
         return self._xdxr
 
-    def _quotes_get_snapshots(self, codes):
+    def _quotes_get_snapshots(self, codes, **kwargs):
+        self.snapshot_kwargs.append(kwargs)
         return self._snapshots
 
     def _quotes_get_depth(self, codes):
         self.depth_calls.append(list(codes))
         return SimpleNamespace(records=self._depths)
 
+    def _corporate_finance_batch(self, codes, fields=None, **kwargs):
+        self.finance_kwargs.append(kwargs)
+        return self._shares
+
 
 @pytest.fixture
 def fake_eltdx(monkeypatch):
     """注入假的 eltdx 模块: TdxClient() 返回 FakeTdxClient 实例。"""
 
-    def _inject(fake: FakeTdxClient) -> None:
+    def _inject(fake: FakeTdxClient, *, version: str = "3.3.8") -> None:
         mod = types.ModuleType("eltdx")
+        mod.__version__ = version
         mod.TdxClient = lambda *a, **k: fake
         monkeypatch.setitem(sys.modules, "eltdx", mod)
 
@@ -246,6 +259,15 @@ def test_availability_ok(fake_eltdx):
     ok, reason = eltdx_bridge.availability()
     assert ok is True
     assert reason == "ok"
+
+
+def test_availability_rejects_old_version(fake_eltdx):
+    """3.3.2 起才有 on_missing 参数, 低版本必须明确判不可用并提示升级。"""
+    fake_eltdx(FakeTdxClient(), version="3.1.0")
+    ok, reason = eltdx_bridge.availability()
+    assert ok is False
+    assert "3.3.2" in reason
+    assert "3.1.0" in reason
 
 
 # ---- symbol 转换 ----
@@ -410,9 +432,12 @@ def test_get_realtime(fake_eltdx):
             change_pct=-0.5,
         ),
     ]
-    fake_eltdx(FakeTdxClient(codes=codes, snapshots=snapshots))
+    fake = FakeTdxClient(codes=codes, snapshots=snapshots)
+    fake_eltdx(fake)
     provider = EltdxProvider()
     rows = provider.get_realtime()
+    # eltdx >=3.3.2 默认 on_missing="raise" 会因单只无快照丢弃整批, 必须显式 skip
+    assert fake.snapshot_kwargs and all(k == {"on_missing": "skip"} for k in fake.snapshot_kwargs)
     assert len(rows) == 2
     assert rows[0]["symbol"] == "000001.SZ"
     assert rows[0]["last_price"] == 12.0
@@ -461,9 +486,14 @@ def test_get_instruments(fake_eltdx):
             full_code="sh510300", name="沪深300ETF", code="510300", exchange="sh", category="etf"
         ),
     ]
-    fake_eltdx(FakeTdxClient(codes_all=codes_all))
+    shares = [
+        {"full_code": "sz000001", "流通股本": 1.0e9, "总股本": 2.0e9},
+    ]
+    fake = FakeTdxClient(codes_all=codes_all, shares=shares)
+    fake_eltdx(fake)
     provider = EltdxProvider()
     rows = provider.get_instruments("stock")
+    assert fake.finance_kwargs and all(k == {"on_missing": "skip"} for k in fake.finance_kwargs)
     assert len(rows) == 2  # etf 被过滤
     assert {r["symbol"] for r in rows} == {"000001.SZ", "600000.SH"}
     by_symbol = {r["symbol"]: r for r in rows}
@@ -473,6 +503,7 @@ def test_get_instruments(fake_eltdx):
     assert row["exchange"] == "SZ"
     assert row["region"] == "CN"
     assert row["type"] == "stock"
+    assert row["ext"] == {"float_shares": 1.0e9, "total_shares": 2.0e9}
     assert by_symbol["600000.SH"]["exchange"] == "SH"
     rows_etf = provider.get_instruments("etf")
     assert [r["symbol"] for r in rows_etf] == ["510300.SH"]

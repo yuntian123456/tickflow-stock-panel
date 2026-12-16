@@ -3,4 +3,6 @@
 #  corporate.finance_batch / corporate.adjustment_factors)。
 # 注意: eltdx 3.1.0 起移除 helpers.factors/xdxr 与 equity.build_factor_response,
 # 并把 bars.all 并入 bars.get(..., all_pages=True); 本 provider 已适配。
-eltdx>=3.1.0
+# 3.3.2 起 get_snapshots/finance_batch 默认 on_missing="raise", provider 已显式传 skip,
+# 需 >=3.3.2 才支持该参数。
+eltdx>=3.3.2

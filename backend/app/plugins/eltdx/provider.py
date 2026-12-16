@@ -21,7 +21,10 @@ total_hand 同口径(手); update_time_raw 为服务端行情墙钟 HHMMSS, 组�
 仅修复轮 60s, 见 get_intraday_batch); get_realtime_indices(快照已含受管指数,
 实现会被 quote_service 重复追加拉取)。
 
-接口选型实测审计(2026-09, eltdx 3.1.0):
+接口选型实测审计(2026-09, 2026-12 对齐 eltdx 3.3.8):
+- 批量缺失: eltdx >=3.3.2 起 quotes.get_snapshots / corporate.finance_batch 默认
+  on_missing="raise", 混入无数据代码会抛 MissingCodesError 使整批失败。全市场代码表
+  难免含无快照/财务缺失的代码, 必须显式传 on_missing="skip" 保留有效部分。
 - adj_factor 保持「服务端 qfq/raw 比值推导」而非 corporate.adjustment_factors
   (0x000f 事件返回仿射参数 qfq_scale/qfq_offset, 与项目乘法因子契约不匹配;
   capital_changes/GBBX 事件含每10股分红但缺昨收价, 仍需配日K才能算 ex_factor,
@@ -690,7 +693,9 @@ class EltdxProvider:
 
             def fetch_one(cc, group) -> list[dict]:
                 out: list[dict] = []
-                quotes = cc.quotes.get_snapshots(list(group))
+                # eltdx >=3.3.2 默认 on_missing="raise": 任一只无快照会令整组 80 只
+                # 全部失败; 显式 skip 返回有效部分(缺失仅告警), 保持全市场快照完整。
+                quotes = cc.quotes.get_snapshots(list(group), on_missing="skip")
                 for q in quotes or []:
                     pct = getattr(q, "change_pct", None) or 0.0
                     last = q.last_price
@@ -872,7 +877,10 @@ class EltdxProvider:
         share_map: dict[str, dict] = {}
         for chunk in chunked(full_codes, _FINANCE_BATCH):
             try:
-                batch = c.corporate.finance_batch(list(chunk), fields=["流通股本", "总股本"])
+                # 同快照: 默认 on_missing="raise" 会因单只缺财务记录丢弃整批股本。
+                batch = c.corporate.finance_batch(
+                    list(chunk), fields=["流通股本", "总股本"], on_missing="skip",
+                )
             except Exception as e:  # noqa: BLE001
                 logger.warning("eltdx finance_batch 失败(跳过该批): %s", e)
                 continue
