@@ -723,6 +723,10 @@ class EltdxProvider:
                             "amount": getattr(q, "amount", None),
                             "change_pct": float(pct) / 100.0,  # 百分数 → 小数制
                             "change_amount": change,
+                            # 快照行情墙钟 time_raw(HHMMSS) → timestamp, 下游映射为
+                            # quote_ts 供行情时效校验/停牌过滤; 缺失退本地当前时间
+                            # (与 depth5 的 _depth_timestamp_ms 同口径)。
+                            "timestamp": _depth_timestamp_ms(getattr(q, "time_raw", None)),
                         }
                     )
                 return out
