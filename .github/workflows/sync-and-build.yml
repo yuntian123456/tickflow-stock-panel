@@ -12,15 +12,19 @@ jobs:
   sync-and-build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write    # 赋予向 origin/main 强制 push 的权限
+      contents: read
+    concurrency:
+      group: sync-and-build
+      cancel-in-progress: false   # 已有任务在跑时排队等待，不取消正在进行的构建
 
     steps:
-      # 1. 检出 main 分支的代码（非 docker 分支本身）
+      # 1. 检出 main 分支的代码（非 docker 分支本身），使用带 workflow 权限的 PAT
       - name: Checkout Main Branch
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
 
       # 2. 将本地 main 分支强行重置为上游 upstream/main 并推送到 GitHub
       - name: Sync Main Branch with Upstream
@@ -28,15 +32,15 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          
-          # 添加上游仓库源
-          git remote add upstream https://github.com/shy3130/tickflow-stock-panel.git
+
+          # 添加上游仓库源（仓库已由 tickflow-stock-panel 改名为 tick-stock-panel）
+          git remote add upstream https://github.com/shy3130/tick-stock-panel.git
           git fetch upstream main
-          
+
           # 比对当前 main 与上游 upstream/main 的 SHA
           LOCAL_SHA=$(git rev-parse HEAD)
           UPSTREAM_SHA=$(git rev-parse upstream/main)
-          
+
           if [ "$LOCAL_SHA" != "$UPSTREAM_SHA" ]; then
             echo "发现上游更新，重置 main 分支与上游 100% 一致..."
             git reset --hard upstream/main
@@ -52,24 +56,16 @@ jobs:
             fi
           fi
 
-      # 3. 读取根目录 VERSION 文件内容用于 Docker 镜像 Tag
+      # 3. 读取版本号（上游权威源为 frontend/package.json，VERSION 由 sync_versions.py 派生）
       - name: Get Version
         if: env.has_updates == 'true'
         id: vars
         run: |
-          # 读取根目录 VERSION 文件并过滤换行符与空格
-          if [ ! -f "VERSION" ] || [ ! -s "VERSION" ]; then
-            echo "错误：未找到 VERSION 文件或文件为空，无法生成版本标签。"
-            exit 1
-          fi
-
-          APP_VER=$(cat VERSION | tr -d '\r\n ')
-
+          APP_VER=$(python3 -c "import json;print(json.load(open('frontend/package.json'))['version'])")
           if [ -z "$APP_VER" ]; then
-            echo "错误：VERSION 文件内容为空，无法生成版本标签。"
+            echo "错误：frontend/package.json 未提供 version，无法生成版本标签。"
             exit 1
           fi
-
           echo "app_version=${APP_VER}" >> $GITHUB_OUTPUT
           echo "读取到的项目版本号为: ${APP_VER}"
 
@@ -97,14 +93,15 @@ jobs:
         with:
           context: .              # 当前工作区（已检出并同步为最新的 main 分支代码）
           file: ./Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64  # 需要 ARM 服务器可加 linux/arm64
           push: true
-          # 开启 stock-sdk，并禁用国内镜像源（避免海外 Runner 访问国内源超时）
+          # 上游 Dockerfile 已无 INCLUDE_STOCKSDK 参数；Runner 在海外，关闭国内镜像源
           build-args: |
-            INCLUDE_STOCKSDK=1
             USE_CN_MIRROR=0
-          # 仅推送来自 VERSION 文件的版本号标签（如 1.2.0），不推送 latest
+          # 固定 tag + 版本号 tag + 提交 SHA tag
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:${{ steps.vars.outputs.app_version }}
+            ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:original_latest
+            ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:v${{ steps.vars.outputs.app_version }}
+            ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
