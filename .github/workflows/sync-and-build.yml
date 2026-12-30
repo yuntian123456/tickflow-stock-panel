@@ -98,10 +98,10 @@ jobs:
           # 上游 Dockerfile 已无 INCLUDE_STOCKSDK 参数；Runner 在海外，关闭国内镜像源
           build-args: |
             USE_CN_MIRROR=0
-          # 固定 tag + 版本号 tag + 提交 SHA tag
+          # 固定 tag + 版本号 tag + # 提交 SHA tag
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:original_latest
             ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:v${{ steps.vars.outputs.app_version }}
-            ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:${{ github.sha }}
+          # ${{ secrets.DOCKER_USERNAME }}/tickflow-stock-panel:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
